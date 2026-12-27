@@ -1,6 +1,7 @@
 # Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model
 
 Tohid Atashbar. Version 1.0, 26 December 2026. Not yet peer reviewed.
+DOI: https://doi.org/10.5281/zenodo.25672814 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25672815
 
 **Work in progress.** This text is still being revised. The latest version is always in this repository: check here
 for updates.
@@ -8,9 +9,9 @@ for updates.
 Uniqueness and Dynamics in the Aiyagari Model, Research Series, Paper 3. The series has three papers, all work in progress; for the most recent version of
 each, check its GitHub repository:
 
-- Paper 1: [A Unique Steady State Does Not Guarantee Convergence in the Aiyagari Model](https://github.com/tatashbar/aiyagari-unique-steady-state-no-convergence)
-- Paper 2: [A Unique Steady State Does Not Determine the Future in the Aiyagari Model](https://github.com/tatashbar/aiyagari-unique-steady-state-dynamic-multiplicity)
-- Paper 3 (this repository): [Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model](https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence)
+- Paper 1: [A Unique Steady State Does Not Guarantee Convergence in the Aiyagari Model](https://github.com/tatashbar/aiyagari-unique-steady-state-no-convergence), https://doi.org/10.5281/zenodo.25672721
+- Paper 2: [A Unique Steady State Does Not Determine the Future in the Aiyagari Model](https://github.com/tatashbar/aiyagari-unique-steady-state-dynamic-multiplicity), https://doi.org/10.5281/zenodo.25672812
+- Paper 3 (this repository): [Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model](https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence), https://doi.org/10.5281/zenodo.25672814
 
 ## What this is
 
@@ -125,5 +126,9 @@ Board, or IMF management.
 ## Licence
 
 Paper, saved outputs and text: CC BY 4.0. Programs: MIT License. See `LICENSE`.
+
+## How to cite
+
+Atashbar, T. (2026). *Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model.* Version 1.0, 26 December 2026. Zenodo. https://doi.org/10.5281/zenodo.25672814 (all versions); https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence.
 
 > This repository is part of the **experiments** I run in [my AI Studio](https://github.com/tatashbar/Economic-Modeling-Studio) using different AI models. I choose each problem, propose an approach, and guide the work step by step. I follow the main reasoning and decide whether to accept it, reject it, or suggest an alternative. I generally review the text and code at a high level, looking more closely when needed. So if you ask me about a specific detail later, I'll probably need to revisit it to refresh my memory. Any errors are mine. The results have not yet been peer reviewed.
