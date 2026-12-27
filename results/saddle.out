@@ -1,0 +1,10 @@
+$ python3 -B code/certificates/saddle.py
+Clearing derivative in x3: 217041681/1743715000
+trace, determinant: -5687855/144694454 -410205/578777816
+-1 -9999/10000 signs - +
+47/1000 6/125 signs + -
+1053/1000 527/500 signs - +
+Remaining sum and product ranges (decimal display only):
+-0.14140941955798803 -0.13930941955798803
+0.014009002886310799 0.014322085944106644
+PASS: four stable eigenvalues, one unstable, none zero.

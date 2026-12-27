@@ -1,0 +1,4 @@
+$ python3 -B code/certificates/cycle.py
+row 0 shift bound 46541003/1000000000000000000000000 row sum bound 1663068649872521953/125000000000000000000000
+row 1 shift bound 9829389/200000000000000000000000 row sum bound 968906741362022249/50000000000000000000000
+PASS: strict self-map and contraction, feasible interior spells, ratio in (1.00638,1.00639)

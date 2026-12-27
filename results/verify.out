@@ -1,0 +1,40 @@
+$ python3 -B code/verify.py
+bounds
+PASS risky log sufficient test with exact coefficient 108708159361505229791/478294083084302455950
+PASS three-state critical capital share 1/3
+PASS temporary earnings, budgets and prefix resets
+PASS core bounds, endpoint margins, derivative bounds and eventual entry
+
+unique
+R in [10,249]/1000: 404 leaves, maximum depth 13
+R in [249,251]/1000: 18 leaves, maximum depth 5
+R in [251,600]/1000: 120 leaves, maximum depth 13
+PASS: unique stationary clearing at 1/4 for every b in [0.11628,0.11631].
+
+cycle
+row 0 shift bound 46541003/1000000000000000000000000 row sum bound 1663068649872521953/125000000000000000000000
+row 1 shift bound 9829389/200000000000000000000000 row sum bound 968906741362022249/50000000000000000000000
+PASS: strict self-map and contraction, feasible interior spells, ratio in (1.00638,1.00639)
+
+saddle
+Clearing derivative in x3: 217041681/1743715000
+trace, determinant: -5687855/144694454 -410205/578777816
+-1 -9999/10000 signs - +
+47/1000 6/125 signs + -
+1053/1000 527/500 signs - +
+Remaining sum and product ranges (decimal display only):
+-0.14140941955798803 -0.13930941955798803
+0.014009002886310799 0.014322085944106644
+PASS: four stable eigenvalues, one unstable, none zero.
+
+audit_saddle
+Characteristic coefficients (descending powers): [Fraction(1, 1), Fraction(5687855, 144694454), Fraction(-3651758573, 3472666896), Fraction(-57429655, 578777816), Fraction(-4408409, 578777816), Fraction(410205, 578777816)]
+Routh first-column signs: ['+', '+', '+', '+', '+', '-']
+PASS: four roots inside the unit disk and one positive real root above one.
+
+transient
+271/20000 -79798783541058500080468573779416795117541/6761412344054587562085386738728960000000000000000000
+1357/100000 254658000306271220961838000290905793930114057/21129413575170586131516833558528000000000000000000000000
+PASS opposite determinant signs and strictly positive leading minor
+
+PASS all six computational checks

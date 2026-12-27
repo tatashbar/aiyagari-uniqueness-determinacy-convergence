@@ -1,0 +1,5 @@
+$ python3 -B code/certificates/unique.py
+R in [10,249]/1000: 404 leaves, maximum depth 13
+R in [249,251]/1000: 18 leaves, maximum depth 5
+R in [251,600]/1000: 120 leaves, maximum depth 13
+PASS: unique stationary clearing at 1/4 for every b in [0.11628,0.11631].

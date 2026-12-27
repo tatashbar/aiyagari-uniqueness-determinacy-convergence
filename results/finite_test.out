@@ -1,0 +1,4 @@
+$ python3 -B code/tools/finite_test.py code/tools/separation.json --solve
+unsat
+$ python3 -B code/tools/finite_test.py code/tools/excursion.json --solve
+unsat

@@ -1,0 +1,5 @@
+$ python3 -B code/certificates/bounds.py
+PASS risky log sufficient test with exact coefficient 108708159361505229791/478294083084302455950
+PASS three-state critical capital share 1/3
+PASS temporary earnings, budgets and prefix resets
+PASS core bounds, endpoint margins, derivative bounds and eventual entry

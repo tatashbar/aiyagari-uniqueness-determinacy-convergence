@@ -1,0 +1,745 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model},pdfauthor={Tohid Atashbar}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newcommand{\prog}[1]{\expandafter\nolinkurl\expandafter{\detokenize{#1}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ce}{\operatorname{CE}}
+\newcommand{\m}{\mathfrak m}
+\renewcommand{\labelitemi}{$\bullet$}
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\allowdisplaybreaks[1]
+\title{{\normalsize Uniqueness and Dynamics in the Aiyagari Model --- Research Series, Paper 3\thanks{This paper is Paper~3 of the research series \emph{Uniqueness and Dynamics in the Aiyagari Model}. All three papers of the series are work in progress; for the most recent version of each, readers should check its GitHub repository: Paper~1, \emph{A Unique Steady State Does Not Guarantee Convergence in the Aiyagari Model}, \url{https://github.com/tatashbar/aiyagari-unique-steady-state-no-convergence}; Paper~2, \emph{A Unique Steady State Does Not Determine the Future in the Aiyagari Model}, \url{https://github.com/tatashbar/aiyagari-unique-steady-state-dynamic-multiplicity}; Paper~3, \emph{Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model}, \url{https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence}.}}\\[1.2ex] Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 26 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence}.}}
+
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent Does a unique steady state determine the transition to it? We distinguish three properties of the Aiyagari model. Global convergence to a common stationary equilibrium implies stationary uniqueness. Every other pairwise implication fails on a domain that includes an economy without income risk and initial laws with a nonstationary labor mix. In one economy all equilibrium paths converge to the same wealth distribution, yet two paths begin at one initial joint law. In another, a continuum of paths leaves the unique stationary distribution and returns to it. We derive an exact stationary criterion that distinguishes uniqueness of prices from uniqueness of the wealth distribution. Under stationary uniqueness, convergence of capital implies convergence of prices and of the joint law in first Wasserstein distance. The dynamic criteria use infinite families of finite household problems. We also give a directly checkable sufficient condition for all three properties under income risk, with log utility and full depreciation. The examples of multiple paths use extreme parameters, with discount factors below $10^{-4}$, and the dynamic criteria give no finite decision procedure. This is Paper 3 of the series ``Uniqueness and Dynamics in the Aiyagari Model'', which has three papers; the footnote on page 1 lists them with their repositories. The paper has not yet been peer reviewed.
+\end{abstract}
+
+\noindent\textbf{JEL:} C62, D52, E21. \quad \textbf{Keywords:} Aiyagari model, incomplete markets, determinacy, stationary equilibrium, wealth dynamics, global convergence.
+
+\section{Introduction}\label{sec:intro}
+A steady state describes an economy that can remain where it is. A transition calculation asks which paths households can sustain from a given distribution. A long-run forecast asks where those paths lead. In the one-asset model of Aiyagari (1994), each question calls for a separate test.
+
+\paragraph{S: stationary uniqueness.} Exactly one stationary competitive equilibrium exists, including the joint law of assets and productivity.
+
+\paragraph{D: dynamic determinacy.} Each admissible initial joint law admits exactly one competitive equilibrium path.
+
+\paragraph{G: global convergence.} All equilibrium paths from all admissible laws converge to the same stationary equilibrium in capital, prices and the joint law.
+
+\paragraph{Four examples.} The table gives, for one example in each row, which of the three properties hold.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Example & S & D & G\\\midrule
+Log utility with risk, Theorem~\ref{risk} & Yes & Yes & Yes\\
+One state, Theorem~\ref{det} & No & Yes & No\\
+Five states, Theorem~\ref{open} & Yes & No & No\\
+Transitory differences, Theorem~\ref{transient} & Yes & No & Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+Constant paths show that G implies S. On the domain defined below, the examples rule out every other pairwise implication. Two rows use the edges of that domain. The one-state case has no income risk: it is a deterministic economy with equally patient households, and it is the only example here in which D holds without S or without G. The final row permits a nonstationary initial productivity marginal, held fixed across the two paths. The paper does not settle whether D implies S or G when there is income risk, or whether G implies D when every initial productivity marginal is stationary. The table makes no claim to classify all possible triples.
+\subsection{The economy}
+There is a unit mass of households. A finite productivity chain has levels $e_i>0$, irreducible aperiodic transition matrix $P$ and stationary law $\pi$ with $L=\pi e$. The initial joint law $\mu_0$ of assets and productivity is arbitrary with $0<K_0=\int a\,d\mu_0<\infty$. The marginal $p_t=p_0P^t$ gives $L_t=p_te$. If one requires stationary initial labor, set $p_0=\pi$ in the tests below. The example in Section~\ref{trans} uses the larger domain. With $A>0$, $0<\alpha,\beta<1$, $\gamma>0$, $d=1-\delta\in[0,1]$, define
+\[
+ Y_t=A K_t^\alpha L_t^{1-\alpha},\qquad
+ R_t=d+\alpha Y_t/K_t,\qquad w_t=(1-\alpha)Y_t/L_t.
+\]
+Households maximize $\E\sum_{t\ge0}\beta^t u(c_t)$ with $u'(c)=c^{-\gamma}$, $u(1)=0$, subject to
+\[
+ c_t+a_{t+1}=R_t a_t+w_t e_{i_t},\quad c_t>0,\quad a_{t+1}\ge0.
+\]
+Saving precedes the next shock. We use finite household values and unrestricted adapted choices. Equilibrium requires individually optimal plans almost everywhere, forward propagation by the policy and $P$, and $K_t=\int a\,d\mu_t$ at all dates. Plans that differ only on null histories are identified. The price path is deterministic. All bounds on capital and individual choices below are deductions. The positive-income convention matters. A household with zero wealth and zero current income cannot consume positively.
+
+We measure convergence of joint laws using first Wasserstein distance $W_1$ with cost $|a-b|+\ind_{i\ne j}$ between $(a,i)$ and $(b,j)$. In particular, convergence of the law controls mean wealth. Theorem~\ref{limthm} proves a converse along equilibrium paths under S.
+
+\paragraph{The role of scale.} Changing $A$ to $\tilde A$ multiplies every capital stock, asset, wage and consumption by $(\tilde A/A)^{1/(1-\alpha)}$, leaving returns unchanged. Scaling initial assets accordingly gives a bijection by CRRA homogeneity and preserves joint $W_1$ convergence, since the scaling and its inverse are Lipschitz. Thus S, D and G are independent of $A$.
+
+\paragraph{Economic mechanisms.} A stationary saving curve answers a question about a constant return. Along a transition, a household saving across several future income declines also responds to the order of returns. In Section~\ref{sec:five}, two future capital stocks can vary while the initial allocation stays fixed. Convergence back to the steady state restricts just one combination of them. In Section~\ref{trans}, several initial decisions are consistent with later market clearing. Once the labor mix is close to its invariant distribution, saving by two common income groups controls the long-run dynamics. These constructions distinguish a forecast about long-run wealth from a forecast of the route taken to get there.
+
+\paragraph{How to read the results.} Theorem~\ref{existence} establishes existence from every admissible law. Theorems~\ref{thm:stat}--\ref{testsThm} give necessary and sufficient tests. For relative risk aversion at most one, the stationary test reduces to a capital-share threshold. The dynamic tests have no established finite stopping bound. Theorem~\ref{risk} gives sufficient conditions, for log utility and full depreciation, that can be checked directly. Theorems~\ref{det}--\ref{transient} explain the failures of implication in the table.
+
+\paragraph{Relation to the other papers of the series.} Theorem~2 of Paper~1 (Atashbar, 2026b) establishes that a unique steady state can coexist with a cycle, so that S does not imply G. Theorems~\ref{thm:saddle} and~\ref{open} below show that the same economy also admits distinct transitions back to its steady state from its stationary law. In a different calibration, with discount factor $.96$ and relative risk aversion $2$, Theorem~1 of Paper~2 (Atashbar, 2026c) constructs a continuum of paths that leave the stationary law and return to it, and two further paths from that law that approach opposite phases of a two-cycle. Theorem~\ref{transient} here asks whether transition paths can differ even when every path converges to the same steady state. 
+
+\paragraph{Earlier work.} That a unique steady state need not settle the dynamics is known in other models. In the deterministic one-sector model with borrowing constraints and unequal patience there is a unique stationary equilibrium (Becker, 1980) and there can be a two-cycle of capital (Becker and Foias, 1987). Several equilibrium paths under income or production risk are known from Calvet (2001) and Angeletos and Calvet (2005). Section~\ref{sec:lit} describes these results and says what differs here.
+
+\section{Prices, existence and finite planning}
+\label{exist}
+\begin{theorem}[Existence and uniform bounds]\label{existence}
+Every admissible initial law has an equilibrium. Across equilibria with $K_0$ in any compact subinterval of $(0,\infty)$ there are constants $l,u,B$ with
+\begin{equation}\label{eq:bounds}
+ 0<l\le K_t\le u,\qquad
+ \prod_{k=s+1}^{t}\beta R_k\le B\quad(0\le s<t).
+\end{equation}
+The same bounds hold up to the last consumption date in finite economies with no terminal reward.
+\end{theorem}
+\begin{proof}
+Put $F_t(x)=dx+A L_t^{1-\alpha}x^\alpha$ and $C_t=\int c_t$. Bounds with subscripts $-$ and $+$ use minimum and maximum labor. A one-step variation gives
+$c_t\le(\beta R_{t+1})^{-1/\gamma}\ce_{i_t}(c_{t+1})$,
+where $\ce_i(v)=(\sum_jP_{ij}v_j^{-\gamma})^{-1/\gamma}$ is at most the arithmetic mean. Equality holds at positive saving. Hence
+\[
+ F_t(K_t)\le K_{t+1}+(\beta R_-(K_{t+1}))^{-1/\gamma}F_+(K_{t+1}).
+\]
+The right side at $x$ is $o(x^\alpha)$ as $x\downarrow0$. A sufficiently small $l$ below initial capital therefore excludes a new downward record at or below $l$.
+
+For finite horizon $T$, fix trial $K_1,\ldots,K_T$ in boxes $[l,U_t]$ with $U_{t+1}>F_+(U_t)$ and $U_0\ge K_0$. Use household optima at these prices and propagate an auxiliary law starting from the given one. If mean desired saving is $s$, assign next assets $K_{t+1}(a'+\epsilon)/(s+\epsilon)$ with $\epsilon>0$ and pass the productivity shock as usual. Map each trial coordinate to the projection of $s$ on its box. The finite household choices are continuous by strict concavity and backward induction (the marginal utility at zero is infinite). For fixed $\epsilon$, integrable affine growth bounds give continuity of all integrals. Brouwer gives a fixed point. Upper clipping is impossible by the mean budget. Lower clipping would imply $s\le l$, so integrating the one-step Euler bound with \emph{desired} next assets gives
+$F_-(l)-l\le(\beta R_-(l))^{-1/\gamma}F_+(l)$, impossible by construction. Thus $s=K_{t+1}\ge l$. Let $\epsilon\downarrow0$ along a converging subsequence. The normalizations converge to identity and integrable bounds follow from $s\ge l$. This proves finite existence.
+
+If $d<1$, iteration of $F_+$ bounds capital above. For $d=1,\gamma>1$, cash $x$ can finance consumption $(1-r)r^j x$ at successive dates, $r=\beta^{1/\gamma}$, even ignoring future wages. Comparing the sum of negative powers to this plan gives $c\ge (1-r)^{\gamma/(\gamma-1)}x$. This again bounds capital above. For $d=1,0<\gamma\le1$, cut current saving by a fraction $\epsilon$ and consume the proceeds, scaling all future choices by $1-\epsilon$ and consuming surplus income. Differentiating the resulting utility lower bound gives, after H\"older's inequality,
+\begin{equation}\label{eq:saving}
+ K_{t+1}\le C_t^\gamma\sum_{j\ge1}\beta^j C_{t+j}^{1-\gamma}.
+\end{equation}
+Indeed the individual bound uses $c_t^\gamma\E_t c_{t+j}^{1-\gamma}$ in each summand, with exponent zero interpreted as one. Finite horizons truncate the sum. Feasibility and concavity of $x^{1-\alpha}$ give $K_{t+j}^{1-\alpha}\le K_t^{1-\alpha}+j(1-\alpha)A L_+^{1-\alpha}$, also justifying summability of the comparison. At any upward step with $K_t\ge1$, $C_t\le A L_+^{1-\alpha}K_t^\alpha$. The right side of \eqref{eq:saving} is then $O(K_t^{1-\gamma(1-\alpha)})$ with uniform constant, precluding upward steps at large capital.
+
+We now have a positive wage-income floor $y_-$ and bounded aggregate resources. For $\gamma>1$ comparison with consuming wages forever gives $c_t\ge y_-(1-\beta)^{1/(\gamma-1)}$. For $\gamma\le1$ apply \eqref{eq:saving}, valid also for $d<1$, with the upper resource bound and $K_{t+1}\ge l$. At the terminal date all cash is consumed. Thus $C_t$ has both bounds. Multiplying the integrated Euler inequalities proves \eqref{eq:bounds}.
+
+\paragraph{Passage to infinite time.} For any trial price strings obeying \eqref{eq:bounds} and the factor formulas, a household with starting assets $a$ has cash at offset $j$ at most $D_0(1+a)\beta^{-j}$ by expanding the budget, with $D_0$ uniform. On compact starting sets the discounted positive utility tail is uniformly summable, using $\beta^{\gamma j}$ for $\gamma<1$, $\beta^j(1+j)$ for log and bounded utility above otherwise. A continuation consuming cash then wages has a uniform lower bound on discounted tail utility of order $-\beta^j$.
+
+Consequently along price strings converging coordinatewise with horizons tending to infinity, optimal first choices converge to the unique infinite optimum, also for converging initial assets. Extract a diagonal limit of choices at all positive-probability nodes, initially permitting zero consumption. Upper semicontinuity of utility at zero with its extended value, and the positive tail bound, bound the limsup of values by the limit plan's utility. Any finite prefix of a finite-value competitor can be approximated by keeping its saving fractions of cash on the varying trees and then consuming all cash and subsequent wages. The lower tail bound gives the reverse comparison on taking longer prefixes. Thus the limit is optimal. For $0<\gamma<1$, mixing a plan with a zero-consumption node with a strictly positive finite-value plan improves utility for small mixture weight $\lambda$, by a gain of order $\lambda^{1-\gamma}$ at that node against losses at most of order $\lambda$ elsewhere by concavity. For $\gamma\ge1$ such a node already gives minus infinity. Strict concavity and budgets give uniqueness. The same argument applies to infinite strings and proves continuity on compact sets. Extracting a diagonal subsequence of the finite equilibria now proves infinite existence, since cash at each fixed date is bounded by an integrable multiple of $1+a_0$ and clearing passes to the limit.
+\end{proof}
+
+\section{Stationary uniqueness and the critical return}\label{sec:stat}
+Use stationary wages as numeraire in this section, so that assets and consumption are in wage units. CRRA homogeneity permits this change. Write
+\[
+ R_*=\beta^{-1},\quad t=\frac{\alpha}{1-\alpha},\quad
+ D(R)=\frac{tL}{R-d},\quad h=\beta(I-\beta P)^{-1}e,\quad H=\max_i h_i.
+\]
+Firm demand in wage units is $D(R)$ at gross return $R>d$. The level $A$ of productivity cancels. Say that income is \emph{spanned at $R_*$} if $h_j$ is constant over the successors of each $i$, equivalently $P(h^2)=(Ph)^2$ componentwise. This is a test of predictability of discounted income, which can hold with distinct earnings and a primitive transition matrix.
+
+\paragraph{Finite calculations.} For $d<R<R_*$ put $\theta=(\beta R)^{1/\gamma}$, $q=\min\{R,\theta\}$, $m=\min_i e_i$, $M=\max_i e_i$, and $x=Ra+e_i$. Define $(Tf)_i(a)$ as the largest $c\in[0,x]$ satisfying
+\[
+ \theta c\le \ce_i\big((f_j(x-c))_j\big),\qquad
+ \ce_i(v)=\Big(\sum_j P_{ij}v_j^{-\gamma}\Big)^{-1/\gamma}.
+\]
+Starting from assets zero and productivity law $\pi$, compute the expected assets after $n$ steps using saving $x-(T^k f^+)_i(a)$, where $f_i^+(a)=x$. Call this $\ell_{n,k}(R)$. Denote by $u_{n,k}(R)$ the same calculation with $f_i^-(a)=m$. These are finite sums over shock histories with monotone scalar inversions. Define
+\[
+ S(R)=\lim_{n\to\infty}\lim_{k\to\infty}\ell_{n,k}(R),
+ \qquad J(R)=(R-d)S(R)/L,\qquad J(d)=0,
+\]
+\[
+ J(R_*)=J_*=
+ \begin{cases}
+ (R_*-d)(H-\pi h)/L &\text{if spanned at }R_*,\\
+ +\infty &\text{otherwise}.
+ \end{cases}
+\]
+
+\begin{theorem}[Stationary uniqueness]\label{thm:stat}
+For strictly positive earnings a stationary equilibrium exists. It is unique exactly when $t\le J_*$ and, for all rational $d<u<v<R_*$,
+\[
+ t>\max_{[d,u]}J \qquad\text{or}\qquad t<\min_{[v,R_*]}J.
+\]
+Thus the excluded capital shares in odds form are a countable union of closed intervals and the upper tail $t>J_*$. Their endpoints are independent of $\alpha$. For $0<\gamma\le1$ the sole exclusion is $t>J_*$. For every $\gamma>0$ that tail gives a continuum of stationary wealth laws at a single common return $R_*$.
+\end{theorem}
+
+\begin{proof}
+\emph{Interior policy and bounds.}
+The operator preserves order. It preserves increasing (weakly), concave rules and gives slopes in $[0,R]$, since one additional unit of cash increases consumption by between zero and one. For concavity the feasible set in $(a,c)$ is convex. Indeed $\ce_i$ is increasing and concave, as its second directional derivative divided by its value equals $-(1+\gamma)$ times the variance of $dv_j/v_j$ under weights proportional to $P_{ij}v_j^{-\gamma}$.
+
+Lower iterates increase and upper iterates decrease since $\theta<1$. Their limits solve the Euler inequality with equality at positive saving by equicontinuity on compact asset intervals. Both are optimal. Positive utility parts are summable by an affine bound and $\beta R<1$. Concavity and the conditional Euler inequalities telescope to bound any competitor's utility gain through date $n$ by
+\[
+ \beta^n \E[c_n^{-\gamma}a_{n+1}]
+ \le m^{-\gamma}\beta^n\Big(R^{n+1}a_0+M\sum_{j=0}^n R^j\Big)\longrightarrow0.
+\]
+Strict concavity identifies the two limits. Finite iterates are jointly continuous in $(a,R)$ by the monotone inversion. Squeezing gives continuity of the common limit and Dini's theorem gives uniform convergence on compact subsets.
+
+For $R>\theta$ upper iterates dominate $(R-\theta)a$ by induction, since this consumption leaves at least $\theta a$ to save. Thus optimal saving is increasing, convex and bounded above by $qa+M$ for all interior rates. By convexity on a half-line it is $q$-Lipschitz. Starting from zero in the remote past of a stationary shock chain gives an invariant law, since extending the horizon from $n$ to $n+1$ changes current assets by at most $Mq^n$. Coupling on common shocks conditional on initial productivity proves uniqueness. The support is bounded by $M/(1-q)$. By monotonicity and coupling, its mean is $S(R)$ and
+\[
+ \ell_{n,k}(R)\le S(R)\le u_{n,k}(R)+Mq^n/(1-q).
+\]
+Widths can be made uniformly small on compact interior intervals by taking $n$ large and then $k$ large for that $n$. Thus $J$ is continuous there and at $d$ since $q$ stays below one uniformly near $d$.
+
+\emph{Critical return.}
+On a stationary path put $z_s=c_s^{-\gamma}$. Apply the bounded, strictly increasing, strictly concave function $z/(1+z)$ to $z_s\ge\beta R\,\E_s z_{s+1}$ and use conditional Jensen and stationarity. This excludes $\beta R>1$ and forces $c_s=c_0$ almost surely when $\beta R=1$. Consumption is positive by Inada and positive income. Stationarity and finite mean bound expected discounted positive utility, while consuming cash then earnings gives a finite lower option, so first-order comparisons apply almost surely.
+
+At $R_*$ unroll the budget in conditional expectation. The discounted terminal asset vanishes in $L^1$ by stationarity, giving
+\[
+ a_s+h_{i_s}=c_s/(R_*-1)=B.
+\]
+Next assets are chosen before the shock, so spanning is necessary. Since $B$ is constant along paths, conditioning on any positive-probability event in $B$ leaves the state law invariant for $P$, hence equal to $\pi$. Therefore $B$ is independent of productivity and $B\ge H$. Conversely under spanning any independent integrable $B\ge H$ yields invariant optimal choices
+\[
+ a=B-h_i,\qquad c=(R_*-1)B,\qquad a'=B-(Ph)_i.
+\]
+The Euler equality and vanishing discounted terminal assets verify optimality. Clearing requires $\E B=D(R_*)+\pi h$. This gives no law below $H$, one at $H$, and a continuum above $H$.
+
+\emph{Limit from below.}
+Along any sequence $R\uparrow R_*$ with bounded invariant means, tightness on finite windows and diagonal extraction give a stationary limit of assets, states and consumption with finite mean. Budget identities and conditional shock laws pass to the limit, the latter by bounded continuous tests of the history including current consumption and next assets. Conditional Euler inequalities pass by the same tests since consumption is at least $m$. The critical-return argument applies. Thus without spanning $S(R)\to\infty$.
+
+Under spanning put $\varepsilon=R_*-R$, $b=a+h_i$, so that $b'=Rb+\varepsilon h_i-c\ge(Ph)_i$. Near $R_*$ we have $R>1>\theta$. For $b\ge H$ upper consumption iterates dominate
+\[
+ C(b)=(R-\theta)(b-H)+(R-1)H+\varepsilon\min h.
+\]
+Indeed this choice leaves $b'=H+\theta(b-H)+\varepsilon(h_i-\min h)\ge H$, hence is affordable, and $C(b')\ge\theta C(b)$ proves the induction. Monotonicity below $H$ then gives
+\[
+ b'\le H+\theta(b-H)_++\varepsilon(H-\min h).
+\]
+Invariant supports are uniformly bounded since $(1-\theta)/\varepsilon\to\kappa=1/(\gamma R_*)$. Every subsequential limit has $b=B\ge H$ independent of state.
+
+Define $Z^0_i=\min h-(1-\theta)H/\varepsilon$ and
+$Z^{n+1}=((R-\theta)h+PZ^n)/R$. For fixed $n$ and $s>0$, uniformly on every bounded interval with $b\ge H+s$,
+\[
+ c_i(b-h_i)\ge (R-\theta)b+\varepsilon Z_i^n-O(\varepsilon^2).
+\]
+The base case follows from $C$. If $b'\le H+s/2$, the budget gives the next bound with slack for small $\varepsilon$. Otherwise saving is positive and $b'$ is bounded. Apply the induction hypothesis at $s/2$ and expand $\ce_i$ at common positive consumption, where its derivative is $P_i$. This gives
+$\theta c\ge(R-\theta)b'+\varepsilon(PZ^n)_i-O(\varepsilon^2)$, proving the step by substitution.
+
+For $\phi(b)=(b-H-s)_+^2$, below the cutoff the bound on $b'$ gives $\phi(b')-\phi(b)\le O(\varepsilon^2)$. Above it use $b'\le\theta b+\varepsilon(h_i-Z_i^n)+O(\varepsilon^2)$, monotonicity and Lipschitz continuity of $\phi'$ to bound the change from above. Divide its stationary expectation by $\varepsilon$ and pass to the limit. Independence gives
+\[
+ 0\le \E\big[\phi'(B)(-\kappa B+\pi h-\pi Z_*^n)\big],
+ \qquad \pi h-\pi Z_*^n=R_*^{-n}(\pi h-\pi Z_*^0),
+\]
+where stars denote limits. Taking $n$ large forces $B\le H+s$. Hence $B=H$, and uniform boundedness gives $S(R)\to H-\pi h$.
+
+\emph{Counting and monotonicity.}
+For $t\le J_*$, continuity in the extended sense gives a root of $J=t$, each root giving exactly one stationary law. A violation of the displayed test yields two roots by continuity. Conversely two roots can be separated by rational cuts. For $t>J_*$ the critical-return construction applies.
+
+For $\gamma\le1$, at fixed cash upper consumption iterates are nonincreasing in $R$. Indeed terminal consumption is cash. At fixed trial saving, next cash increases by a factor at most $R_2/R_1$ for $R_2>R_1$. By induction and concavity in cash (extend the recursion to all nonnegative cash, with zero consumption at zero), continuation consumption increases by at most that factor, offset by $\theta_2/\theta_1\ge R_2/R_1$. Thus current consumption weakly falls. Saving rises weakly at fixed cash, hence also at fixed assets. Coupling gives nondecreasing $S$, so $J$ increases strictly wherever positive.
+\end{proof}
+
+\paragraph{Verification and scope.} For $t<J_*$ an equivalent test requires that for each pair of disjoint rational compact interior intervals at least one has its $J$ range strictly separated from $t$. For $t=J_*$ require separation on every such single interval. Each strict separation admits a finite witness by the mean bounds, continuity and subdivision with outward enclosures for computable inputs. This countable test for arbitrary curvature need not terminate. The scalar threshold for $\gamma\le1$ has no such interval quantifier.
+
+\paragraph{A nonconstant example.} Let $\beta=\delta=1/2$, $e=(1,1/2,2)^\top$ and
+\[
+ P=\begin{pmatrix}1/2&1/2&0\\0&0&1\\1&0&0\end{pmatrix}.
+\]
+Then $\pi=(1/2,1/4,1/4)$, $h=(1,1,3/2)^\top$, $L=9/8$ and $H-\pi h=3/8$. Thus $J_*=1/2$. For $\gamma\le1$ the unique stationary return is interior if $\alpha<1/3$ and critical if $\alpha=1/3$. For $\alpha>1/3$ a continuum of stationary laws share the critical return.
+
+\section{When convergence of capital suffices}\label{limit}
+Restore goods units, write $L=\pi e$, $F(x)=dx+A L^{1-\alpha}x^\alpha$ and define $K_*$ by $F'(K_*)=R_*$. The associated wage is $w_*$. In particular $K_*/w_*=D(R_*)$ in the notation of Section~\ref{sec:stat}.
+
+\begin{theorem}[From capital to the joint law]\label{limthm}
+Under S, along any equilibrium, convergence of $K_t$ implies convergence of prices and joint laws in $W_1$ to the stationary equilibrium. No initial moment above the first is needed. In addition, if $\alpha/(1-\alpha)<J_*$, then for initial capital in any fixed compact subinterval of $(0,\infty)$ there exist $D_1<\infty$ and $\rho<1$ with
+\[
+ \prod_{j=1}^n\beta R_{s+j}\le D_1\rho^n\qquad(s\ge0,\ n\ge1)
+\]
+on every equilibrium path, even without S or convergence.
+\end{theorem}
+
+\begin{proof}
+\textbf{Limits at constant prices.} Whenever shifts to dates tending to infinity have $K$ tending to a common constant $k$ at every fixed integer offset, the productivity marginals tend to $\pi$ and the prices tend to $R=F'(k)$ and the corresponding $w$. This argument also applies to shifts from different economies with the same primitives and uniformly bounded initial capital bounded away from zero. Theorem~\ref{existence} gives $0<k<\infty$ and $\beta R\le1$. The shifted laws are tight by the mean bound. Along a diagonal subsequence their weak limits $\nu_s$ at all integer offsets have productivity marginal $\pi$ and asset means at most $k$. They obey $\nu_{s+1}=\nu_s Q$ for the constant-price household transition kernel $Q$. Indeed the policies converge uniformly on compact sets by Section~\ref{exist}, and tightness then suffices for bounded continuous tests. The kernel is Feller by the same continuity. In particular any weak limit of $N^{-1}\sum_{j=1}^N\nu_{-j}$ is invariant and has mean at most $k$, by telescoping and lower semicontinuity. Such limits exist by tightness.
+
+\paragraph{Critical return.} If $k=K_*$, the invariant-law argument in Section~\ref{sec:stat}, which does not require clearing, forces spanning and
+\[
+ K_*/w_*+\pi h\ \ge\ H,\qquad\text{equivalently}\qquad
+ \alpha/(1-\alpha)\ge J_* .
+\]
+Under S equality is necessary. To see why even the unaveraged limit has the correct mean, use $b=a/w_*+h_i$ at these fixed prices. Spanning gives $b'=R_*b-c/w_*$, with $b'$ known before the next shock. The optimal policy has $b'\ge b$ everywhere. Indeed terminal consumption in wage units is at most $R_*b$. If the next consumption bound is $M b'$, today's Euler inequality bounds consumption by $M b'$ and hence by $R_* M b/(1+M)$. Iterating the coefficient from $R_*$ gives limit $R_*-1$, proving the claim by finite planning. Consequently the $b$ law under $\nu_0$ stochastically dominates every backward average and its weak limits. Those invariant limits satisfy $b\ge H$ almost surely. Under S the upper mean bound now forces $b=H$ almost surely under $\nu_0$. This identifies the stationary law and excludes loss of first moment.
+
+\paragraph{Subcritical return.} Suppose $K_t\to k$ and $\beta R<1$. There are constants $r<1$ and $B_0<\infty$ such that every sufficiently late saving rule is $r$-Lipschitz in assets and satisfies $a'\le r a+B_0$. For $R<1$ this follows from monotonicity of both consumption and saving in cash, obtained by backward Euler inversion. For $R\ge1$ put $\theta_t=(\beta R_t)^{1/\gamma}$. Choose late bounds $R_-\le R_t\le R_+$ and $\theta_t\le\theta_+$ close enough to the limits that $R_->\theta_+$ and $R_+\theta_+/R_-<1$. In finite planning consumption has lower slope $R_--\theta_+$ in assets. This holds at the terminal date. Given that bound tomorrow, the unconstrained Euler expression for consumption as a function of saving has lower slope $(R_--\theta_+)/\theta_+$ by superadditivity of the homogeneous concave mean $\ce_i$. Inverting cash equal to saving plus this expression, with saving clipped at zero, gives a saving slope at most $\theta_+/R_-$ in cash. This also maintains the asserted lower consumption slope in assets. Pass to infinite planning and use bounded income at zero assets.
+
+Thus from some fixed date $T$ onward, $a_t\le B_0/(1-r)+r^{t-T}a_T$. This gives uniform integrability and bounds every shifted limiting support by $B_0/(1-r)$. Couple $\nu_{-n}$ and the fixed-price invariant law of Section~\ref{sec:stat} conditional on common productivity, then apply common shocks for $n$ dates. The expected asset difference contracts by $r^n$ from a uniformly bounded starting value, so $\nu_0$ is that invariant law. Its mean is $k$ by uniform integrability, proving clearing. In both return cases all subsequential limits under S are the same stationary law and first moments converge. This is precisely joint $W_1$ convergence.
+
+\paragraph{Uniform decay.} Write $d_s=(\beta R_{s+1})^{1/\gamma} C_s/C_{s+1}\le1$ by the aggregate Euler bound. If for some block length the supremum of products of $d_s$ over all starting dates and paths is strictly below one, splitting into such blocks and using the uniform consumption bounds proves the assertion. Otherwise take blocks of lengths tending to infinity whose products tend to one. At every fixed offset from their centers $d_s$ tends to one. Diagonal limits of capital and consumption give a compact, strictly positive two-sided sequence satisfying
+\[
+ C_s+K_{s+1}=F(K_s),\qquad C_s=(\beta F'(K_s))^{1/\gamma} C_{s-1}.
+\]
+At a maximum of capital, $C_s\ge F(K_s)-K_s\ge C_{s-1}$, so $K_s\le K_*$. At a minimum the inequalities reverse. If extrema are not attained, take further translated subsequential limits attaining the supremum and infimum separately. Hence the sequence is constant at $K_*$. The critical-return argument for these centered shifts implies $\alpha/(1-\alpha)\ge J_*$, a contradiction.
+\end{proof}
+
+The product estimate limits long stretches of high returns. It does not rule out persistent fluctuations of capital at returns below the critical level.
+
+\section{Tests based only on finite household problems}\label{tests}
+There is an exact, though infinite, way to state the two dynamic conditions. It eliminates unknown initial measures, infinite household programs and equilibrium paths from the inequalities. It does not supply a finite decision algorithm. The distinction matters particularly for slow divergence of two paths or very infrequent excursions.
+
+\paragraph{Finite inputs.} Choose an integer $b\ge2$ and a nondecreasing list of positive integers $M_1,\ldots,M_n$. A trial consists of one or two strings $K_0,\ldots,K_n$ with common $K_0$, and a common initial probability vector on at most $|P|+3n+3$ atoms $(a,i)$, where $|P|$ denotes the number of states. Asset locations are free nonnegative real variables. Require mean $K_0$ and
+\begin{equation}\label{eq:tails}
+ \int(a-M_j)_+\le 1/j\quad (1\le j\le n).
+\end{equation}
+Compute $L_t$ from this vector and $P$. Require $K_t,R_t,w_t e_i\in[1/b,b]$ and the product bound \eqref{eq:bounds} with $B=b$ in each string. For each atom compute optimal saving through date $n$ with terminal saving zero. This uses only finite budgets and the Euler inequalities with equality at positive saving, which suffice by concavity. Write $A_t^n$ for mean assets at $t$ propagated by these plans. No restrictions are placed on individual asset values along the trees beyond their budgets and nonnegativity.
+
+\paragraph{An explicit tolerance.} Define
+\begin{align*}
+ D_b&=b^3(2+1/(1-\beta)),\qquad p=\max(1/2,1-\gamma),\qquad H_n=D_b(1+2n),\\
+ V_n&=\frac{H_n^p\beta^{(1-p)(n+1)}}{p(1-\beta^{1-p})}
+       +\frac{b^\gamma\beta^{n+1}}{1-\beta},\qquad
+ j_n=\max(\{j\le n:M_j\le n\}\cup\{0\}),\\
+ E_{nt}&=b\beta^{-t}\sum_{k=0}^{t-1}
+ \sqrt{4 V_n (H_n\beta^{-k})^{1+\gamma}/(\gamma\beta^k)}
+ +4 D_b\beta^{-t} \rho_n,\qquad
+ \rho_n=\begin{cases}1/j_n&j_n>0,\\1+b&j_n=0.\end{cases}
+\end{align*}
+In each string impose $|K_t-A_t^n|\le E_{nt}$ for $1\le t\le n$. Empty lists of additional restrictions impose nothing. The following two tests refer to feasibility of these explicit finite inequalities.
+\begin{itemize}
+\item \textbf{Separation test.} For every $b$, positive integers $r,k$, and every infinite nondecreasing integer list $M$, some $n\ge r$ makes the two-string test infeasible with $|K_r^1-K_r^2|\ge 1/k$.
+\item \textbf{Excursion test.} For every $b,k,M$ as above and every ordered list of integer pairs $0\le s_1<t_1<s_2<t_2<\cdots$, some $n\ge1$ makes the one-string test infeasible with $|K_{s_j}-K_{t_j}|\ge1/k$ for all $j$ with $t_j\le n$.
+\end{itemize}
+\begin{theorem}[Tests for the dynamic properties]\label{testsThm}
+D is equivalent to the separation test. G is equivalent to S and the excursion test. All three properties hold exactly when the stationary criterion in Theorem~\ref{thm:stat} and both tests hold.
+\end{theorem}
+\begin{proof}
+Take genuine paths with the same initial law. Their prices, capital and products fit some $b$ by Theorem~\ref{existence}. Integrability supplies a common list in \eqref{eq:tails}. For $a_0\le2n$ cash at $k$ is at most $H_n\beta^{-k}$ by expanding the budget. Since $u^+(c)\le c^p/p$, the infinite optimum's utility through $n$ falls short of the finite maximum by at most $V_n$. Indeed append consumption of wages to the finite optimum, use $u(1/b)\ge-b^\gamma$ and bound the infinite optimum's remaining positive tail by the geometric sum displayed above.
+
+The midpoint of the finite optimum and the infinite prefix is feasible allowing unconsumed terminal assets (which can always be consumed). On the cash interval at $k$, $-u''\ge\gamma(H_n\beta^{-k})^{-1-\gamma}$. Strong concavity of the midpoint objective thus bounds the expected squared consumption difference at $k$ by $4V_n(H_n\beta^{-k})^{1+\gamma}/(\gamma\beta^k)$. Unroll the asset difference and use Cauchy--Schwarz and \eqref{eq:bounds} to obtain the sum in $E_{nt}$. For $a_0>2n$ the two holdings are each at most $D_b(1+a_0)\beta^{-t}$. Their absolute difference is bounded by the same number. Since $1+a_0\le4(a_0-n)_+$ there, the second term suffices by \eqref{eq:tails} or the mean bound.
+
+Replace the common initial law by a finite one matching the state probabilities, initial mean, $n$ tail integrals and up to $2n$ expected asset coordinates. Each coordinate is a function of the initial atom at the fixed trial prices. The barycenter belongs to the convex hull of the range of this integrable vector. Indeed it belongs to the closed hull by separation, and on a relative boundary a supporting hyperplane contains the vector almost surely, reducing dimension until the barycenter is in the relative interior. Carath\'eodory's theorem now gives the stated atom bound. Thus a genuine pair differing at date $r$, or a non-Cauchy capital path, makes every required finite system feasible for suitable common indices. If two paths have identical capital, then prices coincide and strict household optimality identifies the paths.
+
+Conversely, choose feasible trials along $n\to\infty$ for fixed infinite lists. The tail bounds guarantee uniform integrability along this sequence, since for $n\ge j$ the integral of $a$ above $2M_j$ is at most $2/j$. Extract a common initial $W_1$ limit and coordinatewise limits of the trial strings. Product bounds pass to the limit. At each fixed date $t$, $E_{nt}\to0$ since $j_n\to\infty$ and $V_n$ decays exponentially up to a polynomial. By the finite-planning result in Section~\ref{exist}, finite optimal holdings converge locally uniformly as functions of the initial atom on each fixed shock history. Their common linear growth bound at fixed $t$ and uniform integrability pass the means to the limit. This proves exact clearing at all dates. Separation survives at the specified date or at every specified pair. The result now follows from existence and the preceding reduction from convergence of capital to convergence of joint laws under S.
+\end{proof}
+
+\paragraph{What can be checked.} For rational $\alpha,\gamma$ and algebraic remaining inputs each finite test is a real polynomial feasibility question by introducing positive roots. Even the Euler conditions require only finitely many variables on finite shock trees. One can view the universal tests as absence of an infinite branch in trees of finite lists, keeping nodes only if all applicable earlier trials were feasible. For the excursion tree encode each next pair as a whole and check all horizons up to its end. For a bounded initial support the $M_j$ can all be that integer bound. In general there is no fixed rate of decay of integrable wealth tails, and the excursion dates need not have bounded gaps. No finite bound on the depth of either search is proved. These tests give a reduction to primitive inequalities, with a substantial gap to inexpensive economic thresholds.
+
+\section{A joint sufficient region with income risk}
+The following conditions control the entire path through the sensitivity of saving to expected future capital. They are conservative. Let $\gamma=\delta=1$ and choose a minimum-income state $l$. Define
+\[
+ p=\min_iP_{il}>0,\qquad \ell=\frac{(1-\alpha)e_l}{\alpha\min_i(Pe)_i},\quad
+ Q=\frac{p-\ell}{1+\beta p}>0,\qquad M=\frac1{p^2(1-\beta)^2},
+\]
+\[
+ U=\ell/p+(1-p)M(1+\ell)/Q+\beta M/Q,\qquad
+ V=\beta\big[M(1+1/\alpha)+\ell/p+(1-p)M(1+\ell)\big].
+\]
+\begin{theorem}[A sufficient region with income risk]\label{risk}
+S, D and G hold if
+\[
+ V<1,\qquad 2\alpha/Q+2U/(1-V)<1.
+\]
+For instance take $\alpha=1/10,\ \beta=1/1000$, two iid productivity levels $(.0001,99.9901)$ with probabilities $(.99,.01)$. The strict tests persist for small changes in the transition matrix.
+\end{theorem}
+\begin{proof}
+Normalize wealth by $h=a/K_t$, income by $v_{it}=(1-\alpha)e_i/L_t$, cash by $y=\alpha h+v_{it}$ and saving by $a'=\beta Y_t r$. Write $q_t=K_{t+1}/(\beta Y_t)$. Then $h'=r/q_t$, consumption in output units is $c=y-\beta r$, and in equilibrium $\E h=\E y=1$, $\E r=q_t$. The log saving bound in \eqref{eq:saving} applied individually gives $r\le y$, so $q_t\le1$. With $\mathcal H_i(z)=(\sum_j P_{ij}/z_j)^{-1}$, Euler gives
+\[
+ y\le\beta r+\mathcal H_i(q_t c_{t+1})/\alpha
+ \le\beta r+(r+q_t\ell)/p.
+\]
+The last step retains only the low state and uses $v_{l,t+1}\le\alpha\ell$. Integration gives $q_t\ge Q$. For any such forecast the log capital recursion has coefficient $\alpha$ and bounded forcing, so log output normalization subtracts a finite exogenous term.
+
+\paragraph{Forecast sensitivity.} Given next rules $f_j$ for $r$, today's rule solves
+\[
+ y=F(r)=\beta r+\mathcal H_i(z)/\alpha,\qquad
+ z_j=q[x_j-\beta f_j(x_j)],\qquad x_j=\alpha r/q+v_{j,t+1},
+\]
+with $q=q_t$ and zero chosen if $F(0)\ge y$. Work on nonnegative, nondecreasing, 1-Lipschitz rules vanishing at zero. Each $z_j$ increases by at least $(1-\beta)\alpha$ times the increase of $r$, and $\sum_j\partial_j\mathcal H_i=\mathcal H_i^2\sum_jP_{ij}/z_j^2\ge1$. Thus $F$ increases at least one for one, and the new rule belongs to the same class.
+
+Use the norm $\|f\|=\sup_{j,x}|f_j(x)|/(1+x)$ for differences. We claim the new rules differ by at most $U|\Delta q|+V\|\Delta f\|$ in this norm. Compare $F$ at the same $0\le r\le y$ and use its slope bound, including clipping. Write $H_j=\partial_j\mathcal H_i$. Since $(1-\beta)(\alpha r+qv_j)\le z_j\le\alpha r+qv_j$, suppressing time indices,
+\[
+ \sum_j H_j\le M,\qquad H_l\le1/p,\qquad
+ \sum_{j\ne l}H_j v_j/\alpha\le(1-p)M(r+q\ell)/q .
+\]
+Indeed $H_j\le P_{ij}(z_l/z_j)^2/p^2$ and $(z_l/z_j)^2\le(\alpha r+qv_l)/[(1-\beta)^2(\alpha r+qv_j)]$. At fixed rules,
+\[
+ \partial_q z_j=v_j-\beta f_j(x_j)+\beta(x_j-v_j)f'_j(x_j)
+\]
+has absolute value at most $v_j+\beta\alpha r/q$ almost everywhere. This suffices by Lipschitz continuity, with $r=0$ immediate. At fixed $q$, linear interpolation of the rules gives $|dz_j|\le\beta q(1+x_j)\|\Delta f\|$ per unit interpolation. Substitution and division by $1+y$ give the stated bounds.
+
+On sequences of these rules with supremum over dates of the weighted norm, the backward update is a contraction with factor $V$ on a complete space. Its unique fixed policy satisfies the Euler conditions. The log supporting-line comparison with any competitor has terminal upper bound $\beta^T\E[\beta r_T/c_T]\le\beta^{T+1}/(1-\beta)$, which proves optimality. Consumption is bounded below by $(1-\beta)\min_{i,t}v_{it}>0$ and positive log parts are summable by at most geometric growth of feasible cash. Thus the optimal policies for two forecasts satisfy
+\[
+ D:=\sup_t\|\Delta r_t\|\le U\|\Delta q\|_\infty/(1-V).
+\]
+
+\paragraph{Comparing economies.} Existence follows from Theorem~\ref{existence}. Couple two equilibria from the same initial law on identical histories and put $X_t=\E|h_t-\tilde h_t|$. Then
+\[
+ |\Delta q_t|\le\E|\Delta r_t^{\rm realized}|\le\alpha X_t+2D,\qquad
+ X_{t+1}\le2(\alpha X_t+2D)/Q .
+\]
+The latter follows by comparing $r/q$ and $\tilde r/\tilde q$ using $\E\tilde r=\tilde q$. As $X_0=0$ and $X_t\le2$, taking suprema yields $\|\Delta q\|_\infty\le2D/(1-2\alpha/Q)$. The strict hypothesis forces equality of forecasts and laws.
+
+\paragraph{Convergence.} Since $h_{t+1}\le(\alpha h_t+\sup v)/Q$, normalized laws are uniformly integrable. Shift time by any sequence tending to infinity and extract a diagonal limit at all integer offsets in $q$ and joint $W_1$. Productivity marginals tend to $\pi$. The limiting system satisfies the same policy, clearing and propagation equations. Indeed $n$ backward iterations from zero have weighted error at most $V^n$, and finite iterations are continuous in prices and wages on compact cash sets. The integrals pass by uniform integrability. Two such entire solutions obey the same comparison, now with $X_t$ the minimum expected distance among couplings matching productivity at $t$. Common next shocks give the same upper bound for $X_{t+1}$. Suprema over all integers require only $X_t\le2$. Hence the limits coincide and agree with their time shifts. The normalized path converges to a constant solution. The log capital recursion then gives a unique positive limit and multiplication by capital preserves joint $W_1$ convergence. The constant solution at this capital is stationary and every stationary solution is among these limits.
+\end{proof}
+
+\paragraph{Size of the region.} The hypotheses require impatient households. Since $2\alpha/Q<1$ and $Q\le p/(1+\beta p)<1$, they imply $\alpha<1/2$. Since $M\ge(1-\beta)^{-2}$, the condition $V<1$ implies $\beta(1+1/\alpha)<(1-\beta)^2$. Hence $3\beta<(1-\beta)^2$, and $\beta<.21$. The theorem therefore does not reach annual calibrations with patient households.
+
+\section{A unique path need not select a unique distribution}
+\begin{theorem}[Dynamic determinacy without stationary uniqueness]\label{det}
+With one productivity state $e=1$, log utility and full depreciation, D holds for all $A,\alpha,\beta$. Every path converges in $W_1$, but S and G fail.
+\end{theorem}
+\begin{proof}
+Put $m_0=1$, $m_{t+1}/m_t=K_{t+1}/(\alpha\beta Y_t)$, $b_t=\alpha m_t a_t/K_t$, $x_t=m_t c_t/Y_t$ and $v_t=(1-\alpha)m_t$. Budgets become $x_t+\beta b_{t+1}=b_t+v_t$. The Euler inequality makes $x_t$ nondecreasing, constant at steps with $b_{t+1}>0$. Cutting current saving proportionally as in \eqref{eq:saving} gives $b_{t+1}\le x_t/(1-\beta)$, hence $m_{t+1}\le m_t/\alpha$ after aggregation. Put $D_t=\E x_t=m_t-\alpha\beta m_{t+1}$. As $D$ is nondecreasing and the remainder is at most $\beta^n m_t$,
+\[
+ m_t=\sum_{j\ge0}(\alpha\beta)^jD_{t+j}
+\]
+is nondecreasing too.
+
+After wealth reaches zero the household consumes $v_t$ forever. Otherwise the first positive saving out of zero requires $x_t<v_t$, and constant consumption in these units then forces exploding normalized wealth by the budget and rising $v$, contradicting the saving bound. Before the first zero, consumption is constant at $q=x_0$. Thus $x_t=\max(q,v_t)$, and $b_t\le q/(1-\beta)$ for $t\ge1$. Since $\E q\le1$ and $\E b_t=\alpha m_t$, $m$ is bounded. Telescoping gives
+\[
+ b_t=\sum_{j\ge0}\beta^j(q-v_{t+j})_+ .
+\]
+
+For any bounded nonnegative nondecreasing $m$ with $m_0$ free, solve the last equation at zero for $q\ge v_0$ using the given $b_0=\alpha a_0/K_0$. The first term is strictly increasing on that domain, and $q\le b_0+v_0$. Shifting the trial $q$ by the maximal change of $v$ shows that $q$, hence also $\E\max(q,v_t)$, changes by at most $(1-\alpha)\|\Delta m\|_\infty$. The displayed series for $m$ with $D_t=\E\max(q,v_t)$ defines a self-map of this complete cone with Lipschitz constant $(1-\alpha)/(1-\alpha\beta)<1$. Consequently there is at most one equilibrium, and Theorem~\ref{existence} gives existence. The fixed point is explicit. For constant $m=1$ the formula for $b_0$ gives $q=(1-\beta)b_0+1-\alpha\ge v_0$, so $\E q=1-\alpha\beta$ and the series equals one. Thus $K_{t+1}=\alpha\beta Y_t$ on the unique path.
+
+Since $m_t$ converges to a finite positive limit, $K_{t+1}=\alpha\beta Y_t m_{t+1}/m_t$ implies $K_t\to K_*=(\alpha\beta A)^{1/(1-\alpha)}$ by the log recursion. Dominated convergence in the formula for $b_t$ gives $W_1$ convergence. At $K_*$ every asset law of that mean is stationary by holding assets constant, since $\beta R_*=1$ and constant consumption is optimal. This separation uses the one-state boundary of the stated finite-chain class. The economy is then deterministic, and the stationary equilibria differ only in the distribution of wealth. Whether D can hold without S, or without G, when there is genuine earnings risk is not settled here.
+\end{proof}
+
+\section{One stationary law, multiple paths and a cycle}
+\label{sec:five}
+We use the calibration, stationary uniqueness argument and certified cycle of Theorem~2 of Paper~1 (Atashbar, 2026b), including the programs \prog{code/certificates/unique.py} and \prog{code/certificates/cycle.py}. The two phases of that cycle begin with different joint laws. Theorem~\ref{thm:saddle} fixes the entire stationary distribution and varies only households' forecasts, producing a curve of equilibrium paths converging back to the steady state.
+
+\paragraph{Primitives.} The chain follows $0\to1\to2\to3$, then goes to $0$ or $Z$ with probabilities $1/2,1/2$, and $Z\to0$. It is irreducible and aperiodic, with return times four and five. The four numbered states each have mass $\m=2/9$ and $Z$ has mass $\m/2$ at all dates. Set
+\[
+ d=.01,\quad b=.1163,\quad \gamma=1/b,\quad\beta=4^{1-1/b},
+ \qquad S=41/1000,\qquad K_*=\m S .
+\]
+Write $Y_i$ in this section for individual earnings at $K_*$, indexed by labor state. Define
+\[
+ (Y_0,Y_1,Y_2,Y_3,Y_Z)=(8004,2003,819,45,6000)/8000,\qquad
+ \bar Y=\m\left(\sum_{h=0}^3Y_h+Y_Z/2\right).
+\]
+Take $e_i=Y_i/\bar Y$, $\alpha=.24K_*/(\bar Y+.24K_*)=1968/348743$ and $A=.24K_*^{1-\alpha}/\alpha$. Labor is one. For relative capital $x=K/K_*$ the earnings multiplier, return and consumption growth under an interior deterministic transition are
+\[
+ W(x)=x^\alpha,\qquad R(x)=.01+.24x^{\alpha-1},
+ \qquad G(x)=(\beta R(x))^{1/\gamma}=(4R(x))^b/4.
+\]
+At $x=1$, incoming assets in states $0,1,2,3,Z$ are $(0,1/2000,1/2000,1/25,0)$ and sum to $S$. Consumption is $4^{-h}$ in numbered states $h$ and $Y_Z$ at $Z$. The budgets hold with zero saving at $3,Z$, and each feasible transition from these states satisfies $G(x_{\rm next})c_{\rm now}<c_{\rm next}$.
+
+\paragraph{The household check.} Throughout the constructions, the numbered states use the deterministic Euler equality $c_{\rm next}=G(x_{\rm next})c_{\rm now}$ whenever saving is positive. At each zero-saving date, the weak inequality in the direction just given for every successor implies the conditional Euler inequality. For any adapted alternative coupled to the same shocks, concavity and the budget imply
+\[
+ \E\sum_{t=0}^T\beta^t[u(\tilde c_t)-u(c_t)]
+ \le \E\sum_{t=0}^T\beta^t c_t^{-\gamma}(R_t\Delta a_t-\Delta a_{t+1})
+ \le \beta^T\E[c_T^{-\gamma}a_{T+1}],
+\]
+where $\Delta a=\tilde a-a$. At a strict Euler inequality $\Delta a_{t+1}\ge0$ and $\Delta a_0=0$ initially. The final bound vanishes because proposed holdings are bounded and consumption is bounded away from zero. Utility is bounded above since $\gamma>1$. This proves optimality even against plans carrying assets past arbitrarily many dates at which the proposed policy saves zero.
+
+\subsection{Global stationary uniqueness}
+Divide individual quantities by $x^\alpha$ at a constant trial capital. With $\bar a$ denoting mean assets in these units, stationary clearing requires
+\begin{equation}\label{eq:fiveclear}
+ (R-.01)\bar a/\m=.24 S=.00984,\qquad R>.01.
+\end{equation}
+Write $g=(4R)^b/4$. At state 0 the certain next state implies $c_1\ge g c_0$. If savings are $s$, then $c_0\ge Y_0-s$ and $c_1\le Y_1+Rs$. Thus for $R\ge.6$ the left side of \eqref{eq:fiveclear} is at least
+\[
+ (R-.01)\frac{gY_0-Y_1}{R+g}.
+\]
+This is increasing in $R$ and $g$ in the indicated range. Since $b>1/9$ and $1.1^9<2.4$, $g(.6)>.275$. Substitution of $.6,.275$ already exceeds $.00984$.
+
+For $.01\le R\le.6$ the fixed-price policy contracts assets with factor at most $R$ by monotonicity of consumption and saving in cash. The invariant law is therefore unique. To construct it, split the four numbered states into consecutive blocks with zero assets at both ends. For a block of length $n$ relabel its incomes $y_0,\ldots,y_{n-1}$ and put
+\[
+ D=\sum_{j=0}^{n-1}g^jR^{n-1-j},\qquad
+ C=\frac{\sum_{j=0}^{n-1}y_jR^{n-1-j}}{D},\qquad c_j=Cg^j.
+\]
+Starting at state 0 choose a prefix minimizing $C$ among all available prefixes, then repeat on the remaining suffix. Each internal prefix can finance the chosen consumption because its own ratio is at least $C$. Joining two consecutive blocks gives a ratio that is a weighted mean of $C$ and $C_{\rm next}/g^n$. Minimality implies $C_{\rm next}\ge g^n C$, exactly the boundary Euler inequality. Here $g<.28$ since $b<1/8$ and $1.12^8>2.4$. The initial $c_0$ exceeds $.25$ because every $Y_j/g^j$ does for $0\le j\le3$. Also
+\[
+ c_3\le Y_3+.6Y_2+.6^2Y_1+.6^3Y_0<.4 .
+\]
+Consequently $gc_3<\min(c_0,Y_Z)$ and $gY_Z<c_0$. The household check proves the proposed resets at $3,Z$ and the entire plan optimal.
+
+Substitution of $C$ in the accumulated budget and cancellation of terms with both indices in the prefix give outgoing assets at $k<n-1$ equal to
+\[
+ D^{-1}\sum_{0\le j\le k<h<n}(y_jg^h-y_hg^j)R^{k-j+n-1-h}.
+\]
+For every return interval \prog{code/certificates/unique.py} enumerates all eight partitions. It discards a partition only if an upper asset bound is negative or a lower bound for $g$ times a block's last consumption exceeds the next initial consumption's upper bound. At least one partition survives. For each survivor it evaluates $F=(R-.01)\sum s-.00984$, summing the four outgoing assets. The checks enclose $b=.1163$ in $[.11628,.11631]$.
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+Return interval&Leaves&Max.\ depth&Certified condition\\\midrule
+$[.01,.249]$&404&13&$F<0$\\
+$[.249,.251]$&18&5&Unsplit only, $\partial_R F>0$\\
+$[.251,.6]$&120&13&$F>0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The derivative uses $g'=bg/R$. The exact central root $R=1/4$ was verified above, so no other stationary price or invariant distribution clears.
+
+Each split shares its integer midpoint between the child intervals. Bounds for $g$ use monotonicity in $R$. Reduce $4R$ by powers of two to $x\in[1,2]$. For $\log x=2\operatorname{atanh}((x-1)/(x+1))$ the first 24 terms leave error at most $2/(49\cdot3^{49}(1-1/9))$. For the exponential on $[-.4,.4]$ the degree-20 error is at most $3(.4)^{21}/21!$. Both errors are below $10^{-24}$. Arithmetic rounds outward on that lattice. Thus the check covers continuous returns, including changes of which constraints bind.
+
+\subsection{A nonconvergent path}
+For a start in phase $i$ and opposite phase $j$, put $(x_0,x_1,x_2,x_3)=(x_i,x_j,x_i,x_j)$. From zero initial wealth choose the unique consumption sequence growing at $G(x_h)$ on entering step $h>0$ and leaving zero assets after step 3. Explicitly,
+\[
+ P_h=\prod_{k=1}^h R(x_k),\quad H_h=\prod_{k=1}^h G(x_k),\qquad
+ c_h=H_h\,\frac{\sum_{k=0}^3 Y_kW(x_k)/P_k}{\sum_{k=0}^3H_k/P_k}.
+\]
+Denote the resulting incoming holdings at steps 1 through 3 by $a_1^i,a_2^i,a_3^i$. Phase $i$ has holdings $(0,a_1^j,a_2^i,a_3^j,0)$ and maps to phase $j$. Define $E_i=a_1^j+a_2^i+a_3^j-Sx_i$. In high, low order take the closed sup-norm box of radius $r=10^{-12}$ about
+\[
+ x^0=(1.003139902969355721953,\ .996773381639908479725).
+\]
+With $B=\left(\begin{smallmatrix}-103716.332&101732.041\\109455.003&-107499.073\end{smallmatrix}\right)$, the checks in \prog{code/certificates/cycle.py} are
+\[
+ \det B\ne0,\quad
+ \|BE(x^0)\|_\infty<r/100,\qquad
+ \sup_{x\text{ in box}}\|I-BE'(x)\|_\infty<1/100 .
+\]
+Thus $x-BE(x)$ contracts into the interior, and its fixed point clears both markets. Each interior saving lies between $.0002$ and $.041$, each $c_0>.99$, each $c_3<.02$, $G<.26$ and $.99<W<1.01$. State $Z$ consumes $WY_Z$, so the two reset tests are strict. This is a competitive equilibrium with $1.00638<K_H/K_L<1.00639$. The verifier encloses $(1+z)^a$ for $|a|\le1$, $|z|\le.01$ using degree 13 and tail at most $.01^{14}/.99$ because every coefficient has magnitude at most one. Derivatives use $a(1+z)^a/(1+z)$. Decimal inputs are exact, and interval rounding is outward on the same lattice.
+
+\subsection{A continuum of paths from the same stationary distribution}
+\begin{theorem}[Many paths from the stationary law, computer-assisted]\label{thm:saddle}
+At $b=1163/10000$ in the five-state example, a continuum of distinct competitive equilibrium paths start at the stationary joint law and converge back to it. Their first two future capital stocks trace a smooth curve through the stationary pair.
+\end{theorem}
+\begin{proof}
+Write $x_j=K_{t+j}/K_*$ within a given window. Use coordinates
+$z=(x_0,u,v,x_1,x_2)$, where incoming holdings in states $0,1,2,3,Z$ are respectively $0,u,v,Sx_0-u-v,0$. Keep the stationary labor masses. For $i=0,1,2$, let $s_i$ be first saving in the remaining deterministic sequence $i,\ldots,3$, calculated at $x_0,\ldots,x_{3-i}$ with incoming wealth $a_i$ given by these coordinates. Specifically, put $P_k=\prod_{j=1}^k R(x_j)$ and $H_k=4^{-k}\prod_{j=1}^k (4R(x_j))^b$. With empty products equal to one,
+\[
+ s_i=R(x_0)a_i+x_0^\alpha Y_i-
+ \frac{R(x_0)a_i+\sum_{k=0}^{3-i}x_k^\alpha Y_{i+k}/P_k}
+ {\sum_{k=0}^{3-i}H_k/P_k}.
+\]
+At the stationary point $z_*=(1,1/2000,1/2000,1,1)$, $x_3=1$. The clearing equation
+$g=s_0+s_1+s_2-Sx_1=0$ has derivative
+$g_{x_3}=217041681/1743715000$ there. Thus $x_3$ is a smooth function of $z$ locally and the forward map is
+\[
+ T(z)=(x_1,s_0,s_1,x_2,x_3).
+\]
+The new holding in state 3 is $Sx_1-s_0-s_1=s_2$. Future windows agree on overlapping prices. Reoptimizing a suffix gives the original remaining plan, since the remaining budgets, consumption ratios and terminal zero holding uniquely determine that suffix.
+
+\paragraph{Exact derivative.} The following details specify the rational calculation in \prog{code/certificates/saddle.py}. Write $R=1/4$ and use stationary holdings $a_h$ on the right below. For a perturbation of $(z,x_3)$ put
+\begin{align*}
+ r_k&=-.24(1-\alpha)\,dx_k,\qquad
+ D_k=b\sum_{j=1}^k r_j/R,\\
+ f_k&=a_{i+k}r_k+\alpha Y_{i+k}\,dx_k-R^{i+k}D_k
+       +\mathbf 1_{\{k=0\}}R\,da_i,\\
+ ds_i&= f_0-\frac{1}{4-i}\sum_{k=0}^{3-i}R^{-k}f_k .
+\end{align*}
+Indeed $D_k$ is the change in log consumption growth through step $k$. The discounted differential of the terminal budget gives the average subtracted in the last line, since $H_k/P_k=1$ at the stationary point. Substitute $dx_3=-g_z\,dz/g_{x_3}$ to obtain $J=DT(z_*)$.
+
+For $p(\lambda)=\det(\lambda I-J)$ the endpoint signs are $(-,+)$ on $[-1,-.9999]$, $(+,-)$ on $[.047,.048]$ and $(-,+)$ on $[1.053,1.054]$. Choose one real root in each interior. The trace and determinant are
+\[
+ -5687855/144694454,\qquad -410205/578777816.
+\]
+Subtracting the three roots from the trace and dividing the determinant by their product shows that the remaining two roots have a sum in $(-.15,.15)$ and product in $(.01,.02)$. The bounds use all eight box vertices, since each expression is monotone in each coordinate on these intervals. Their discriminant is negative and their modulus is below $\sqrt{.02}$. This certifies an invertible derivative with a four-dimensional stable space and one simple unstable eigenvalue.
+
+\paragraph{Holding the starting law fixed.} The local stable manifold theorem for a smooth local diffeomorphism gives a four-dimensional smooth manifold through $z_*$ tangent to the stable space. Its points sufficiently near $z_*$ stay in the chosen neighborhood and converge to $z_*$. A nonzero left eigenvector for the unstable eigenvalue $\lambda$ is normal to this tangent space. If it vanished on the last two coordinate directions, it would be $(l_1,l_2,l_3,0,0)$. The second row of $J$ can be computed from $s_0=Sx_1-s_1-s_2$ and the third from $s_1$. Neither $s_1$ nor $s_2$ uses $x_3$. Since $\partial_v s_2=1/8$ and $\partial_u s_1=1/6$, the $v$ and $u$ columns yield
+\[
+ \lambda l_3=-l_2/8,\qquad \lambda l_2=(l_3-l_2)/6.
+\]
+Thus $(\lambda^2+\lambda/6+1/48)l_2=0$. Since $\lambda>1$, both $l_2$ and $l_3$ vanish. The $x_0$ column forces $l_1=0$, a contradiction.
+
+Consequently the stable manifold intersects the plane fixing $(x_0,u,v)$ at their stationary values transversely in a smooth curve. This plane fixes the entire initial law, including state 3 wealth. Different points on the curve give different capital paths. Shrink the neighborhood so the three positive savings, positive consumption and both strict reset tests hold throughout, using adjacent windows for the reset tests. Consumption is uniformly bounded away from zero and holdings are bounded. The Euler inequalities and vanishing discounted terminal term then prove optimality against all adapted deviations. The forward map gives clearing and the exact law at every date. Convergence of its coordinates gives convergence of all five atoms and hence of their joint law in $W_1$.
+\end{proof}
+
+\paragraph{Speed of return.} The theorem proves convergence and says nothing about its speed. A high-precision computation, which is not part of the proof, gives about $-.99999$ for the stable root in $(-1,-.9999)$. It also gives this root a large weight along the curve. In that computation, paths on the curve near the steady state alternate around it, and their distance from it halves only about every 68,000 periods.
+
+
+\section{Robustness to full-support transition risk}\label{robust}
+The deterministic parts of the preceding chain simplify the calculation. One can remove its zero transition probabilities without losing the indeterminacy.
+\begin{theorem}[Full-support transition matrices, computer-assisted]\label{open}
+In a relative neighborhood of the example in Section~\ref{sec:five}, every economy has exactly one stationary equilibrium, a nonconstant two-cycle and a continuum of paths from its own stationary law converging back to that law. In particular these conclusions hold together on a nonempty open set of strictly positive transition matrices.
+\end{theorem}
+\begin{proof}
+Keep the five labels, normalize stationary labor to one and let $\theta$ denote all primitives in this normalization. Labor rescaling with the matching productivity adjustment is continuous. Write $\theta_0$ for the example. We first establish the regularity needed for the dynamics.
+
+\paragraph{A uniform household derivative.} Allow arbitrary capital strings close in supremum norm to the constant $K_*$, with stationary labor. Returns are below $.3$ and each budget starting with assets in $[0,2]$ has cash below 2. At the base constant prices consider all initial holdings in this interval. The optimal rule saves strictly in $0,1,2$ and zero in $3,Z$. Indeed first savings from zero in the three active states by the suffix formula are $1/2000,1/2400,639/16000$. Within each suffix increased initial assets raise each subsequent holding weakly, with first saving slope $R(1-1/(4-i))$ at label $i$. In the reset states even cash at assets 2 times $1/4$ is strictly below next consumption from zero on each allowed edge. These policies obey Euler and the terminal bound. All strict margins are uniform.
+
+Use the complete space of bounded arrays of proposed savings indexed by initial label, initial asset in $[0,2]$ and finite subsequent words, including words of probability zero. Require continuity in the initial asset for each word and use the supremum norm. Incoming holdings are the parent's saving or the given initial asset. Substitute consumption from the budget. Impose zero saving at reset nodes and
+\[
+ c^{-\gamma}-\beta R_{\rm next}\sum_jP_{ij}c_j^{-\gamma}=0
+\]
+at active nodes. This residual is continuously Fr\'echet differentiable in the array, capital string and parameters near the base solution, since consumption is uniformly separated from zero and every coordinate uses boundedly many smooth operations with uniform derivative bounds. For the implicit function theorem the entries of $P$ can temporarily vary freely.
+
+The derivative in the unknown array has a bounded inverse. To see this, write $v$ for a saving perturbation and $u$ for its incoming counterpart. At a reset $v$ equals the given residual perturbation. At an active node the only successor used by the base equation is the deterministic one. After division by the positive absolute current marginal-utility derivative the linear equation is
+\[
+ Ru-v=m_i(Rv-v_{\rm next})+f,\qquad m_i>0,
+\]
+where the coefficient and the rescaling of the forcing are uniformly bounded. Backward substitution from the next reset takes at most three steps. If $v_{\rm next}=qv+g$ with $0\le q\le R$, the slope on $u$ becomes $R/[1+m_i(R-q)]\in[0,R]$ and the new forcing is uniformly bounded by a constant times the residual norm. Propagate these affine equations forward on \emph{all} words starting with zero incoming perturbation. Since $R=1/4$ this gives a unique bounded solution and a bounded inverse.
+
+The implicit function theorem gives continuously differentiable savings in the uniform norm. For actual nearby primitives the reset inequalities persist by uniform slack and continuity, even on histories formerly assigned zero probability. The bounded terminal term verifies optimality. In particular the derivative of any dated saving with respect to the whole capital string is uniformly close in operator norm to its base counterpart at the same initial label, wealth and word.
+
+\paragraph{Averaging derivatives.} At constant nearby prices and stationary labor there is a unique invariant law. It is supported on $[0,2]$ and continuous in the parameters by the asset contraction and finite shock approximations of Section~\ref{sec:stat}. The same holds for two alternating prices, using the phase as an additional deterministic index and starting from a stationary labor history in the remote past. Indeed the one-step saving functions have Lipschitz constant at most $.3$ by monotonicity of both consumption and saving in cash, obtained by finite backward induction and passage to the limit. Any periodic law is supported on $[0,2]$ by iterating the affine cash bound.
+
+For a fixed initial law on this interval, mean outgoing savings at all dates are a bounded linear average of the household array, so the derivative in capital passes through the average. Suppose initial laws with stationary labor tend weakly to the base stationary law and transition matrices tend to the base matrix. As the capital string tends uniformly to $K_*$, these averaged derivatives tend in operator norm to the base derivative. Indeed the uniform household result lets us first replace the array derivative by its base value. On a history following base edges in its last five transitions there has been a reset among the previous five labels. Since reset saving is identically zero, the base derivative of current saving depends only on this short word and the capital perturbations from after that reset through at most three dates ahead. The probability of a forbidden edge in this window is uniformly $o(1)$ by a union bound. Each such word probability converges uniformly in the date. For the first five dates, the finite suffix formulas have coefficients continuous in the incoming initial asset, so weak convergence suffices.
+
+For stationary supply as a function of constant capital, start from zero wealth and stationary labor and let the observation date grow. The resulting supply functions converge uniformly by the asset contraction. Their derivatives, for all dates at least five and nearby parameters and capital, are uniformly close to the base stationary derivative by the same reset argument, which no longer uses the initial wealth. At the base the supply derivative after five steps is exactly the invariant one. Consequently the stationary excess has strictly negative secants near $K_*$ by the central derivative certificate and $R'(K_*)<0$. Indeed the derivative bound passes to secants by integration and uniform convergence. The excess in physical units differs from the return residual by a smooth positive factor, so the sign at the root is unchanged. This proves local stationary uniqueness and the opposite signs at the two sides imply existence.
+
+There are no distant roots nearby. In units $w/\bar Y$ with $\bar Y$ held at its base value, clearing requires $(R-d)\E a=\bar Y\alpha/(1-\alpha)$ at unit labor. For $R\ge.6$ the earlier lower bound on saving at 0 still applies using $g=(\beta R P_{01})^{1/\gamma}$, earnings $\bar Y e_i$ and the new mass of state 0. The strict margin at $.6$ and monotonicity exclude that entire range. Up to $.6$ the supply is continuous jointly including $R=d$ by the uniform contraction. Compactness and base uniqueness exclude roots outside the chosen neighborhood. Denote the resulting stationary capital and law by $K_\theta,\mu_\theta$. Both converge to their base values.
+
+The two-cycle persists as well. At its two base prices, the strict spell tests identify the local two-price residual and its nonsingular derivative by the box certificate. The two-phase invariant mean is continuous under perturbations as just proved. On a small closed ball around the root, subtracting the residual premultiplied by the inverse base Jacobian maps into the concentric half-ball at base parameters. This follows from the zero derivative of that map at the center. The self-map property survives by continuity. Brouwer gives a nearby root off the diagonal.
+
+\paragraph{Keeping the entire initial law fixed under perturbation.} Let $c_0$ here denote the Banach space of real sequences tending to zero. From initial law $\mu_\theta$ try $K_t=K_\theta+K_* h_t$, $h_0=0$, with $(h_t)_{t\ge1}\in c_0$ small. Define $\mathcal F_\theta(h)$ at $t\ge0$ as mean outgoing saving minus $K_{t+1}$, divided by $\m=2/9$. This is a continuously differentiable map into $c_0$. Indeed the bounded-array result gives differentiability into bounded sequences, and the image lies in the closed subspace $c_0$: the policies at late dates approach the constant-price ones uniformly on $[0,2]$ by the continuity argument in Section~\ref{exist}, and coupling to the stationary process gives a wealth discrepancy bounded at the next date by $.3$ times the present discrepancy plus a vanishing error. We have $\mathcal F_\theta(0)=0$ and the preceding averaging argument gives operator-norm convergence of the derivatives at zero.
+
+We show that $L_0=D\mathcal F_{\theta_0}(0)$ is onto with a one-dimensional kernel and bounded right inverse. For a prescribed residual $f_t$ tending to zero, repeat the linearized calculation in Theorem~\ref{thm:saddle} with $dg=f_t$. With $y_t=(h_t,du_t,dv_t,h_{t+1},h_{t+2})$ this is
+\[
+ y_{t+1}=Jy_t+B_0 f_t,\qquad y_0=(0,0,0,h_1,h_2),
+\]
+where $B_0=(0,(\partial_{x_3}s_0)/g_{x_3},0,0,1/g_{x_3})^\top$. This remains valid off clearing: state 3 holdings need not be the residual capital there, but state 3 saving is identically zero and its holdings enter none of $s_0,s_1,s_2$. Conversely any such solution tending to zero gives $L_0h=f$ by reading the overlapping coordinates and the two forward asset equations. For any $h\in c_0$ the associated asset perturbations also vanish, directly by the finite suffix formulas.
+
+If $l$ is the left unstable eigenvector, the unique choice for the unstable component is
+\[
+ l y_t=-\sum_{k\ge0}\lambda^{-k-1} l B_0 f_{t+k}.
+\]
+At zero this is one nontrivial linear restriction on the two free entries by transversality. Set one free entry to zero and solve for the other with nonzero coefficient. The stable part tends to zero by geometric decay of the restricted matrix powers convolved with $f$. These formulas are bounded in supremum norm. This proves the claimed right inverse and kernel dimension.
+
+On the closed complement of the kernel given by the range of this right inverse, the restriction of $L_0$ is an isomorphism. By the Neumann series the same restriction of $D\mathcal F_\theta(0)$ remains invertible nearby. The Banach implicit function theorem now produces a local curve of zeros parametrized by the original one-dimensional kernel, for each fixed nearby economy. Prices are distinct along distinct solutions and every path begins with $\mu_\theta$. Since $h_t\to0$, the preceding coupling gives joint $W_1$ convergence as well. This proves the result.
+\end{proof}
+
+\section{Global convergence with several paths from one law}\label{trans}
+\begin{theorem}[Global convergence without dynamic determinacy, computer-assisted]\label{transient}
+When initial productivity marginals can vary, G does not imply D.
+\end{theorem}
+\begin{proof}
+Use $\alpha=1968/348743,d=.01,A=.24/\alpha$, and $\gamma=1/b,\ \beta=4^{1-1/b}$ with $b\in[.01355,.01357]$ selected below. Divide consumption, saving and assets by $C=(1-\alpha)A\in(42,43)$ and put $q=K/C$. Earnings in these units are $e_i W$ with $W=(Cq/L)^\alpha$, return $R=.01+.24(Cq/L)^{\alpha-1}$, growth $g=(4R)^b/4$.
+
+The core states are $H,D$ with productivities $1.7,.3$. The transition $H\to D$ is certain. From $D$ go to $H$ with probability $1-\epsilon$, otherwise enter one of six deterministic sequences of six states each, with conditional probabilities $.1$ for each of five numbered sequences $j=-2,\ldots,2$ and $.5$ for the residual sequence. After step 5 the numbered sequences enter $H$, the residual enters $D$. Thus the chain is irreducible and aperiodic (return lengths two and seven). Take $\epsilon>0$ sufficiently small throughout.
+
+Start with those six conditional masses at step 0. Specify productivity multiplied by group mass at steps $t=0,\ldots,5$. For sequence $j$ use $Y_{t-j}$ from the five-state example when $0\le t-j\le3$, and $.05$ otherwise. Assign the residual sequence the difference needed for $L_t=C S_t$, where
+\[
+ (S_0,\ldots,S_5)=(82,82,82,82,81,80)/2000 .
+\]
+Its mass-weighted levels are $.280625,.325,.325,1.2755$ and two numbers in $(1.45,1.49)$. In mass-weighted units give sequences $-2,-1$ initial assets $.0005$ each and the residual $.04$, with zero elsewhere.
+
+\paragraph{Two initial segments.} Write $x_t=q_t/S_t$, so $x_0=1$. In each numbered sequence save through the remaining part of its numbered spell using the deterministic formula of Theorem~\ref{thm:saddle}, with zero saving at all other dates. The residual group saves zero through step 4. At all $x_t=1$, the numbered spells have mass-weighted consumptions $4^{-h}$ and holdings as in the five-state example at age $h=t-j$. This gives clearing at steps 1 through 5. The zero-saving Euler tests through step 3 are strict by direct comparison of successive consumptions, as are the tests at step 4 for the numbered groups. The remaining tests involving step 5 and the core are checked below.
+
+Let $F_t$ be $S_tx_t$ minus total preceding saving for $1\le t\le5$. For the Jacobian in $x_1,\ldots,x_5$, \prog{code/certificates/transient.py} applies the preceding proof's differential to each spell, propagating differentiated budgets to obtain all outgoing assets. The determinant is negative at $.01355$ and positive at $.01357$. The leading four-row principal minor exceeds $10^{-7}$ throughout. Indeed each column is affine in $b$ and this bound holds at all 16 choices assigning either endpoint independently to each of its four columns. Thus $F_1,\ldots,F_4=0$ can be solved smoothly near the unit vector for $x_1,\ldots,x_4$ given $b,x_5$, uniformly by compactness and local uniqueness. Along this solution the derivative of $F_5$ in $x_5$ at one equals the determinant divided by that minor. For any sufficiently small fixed $x_5-1>0$ the signs at the endpoints therefore differ. Choose $b$ by the intermediate value theorem. Both this perturbed solution and the unit vector clear from the same starting law.
+
+\paragraph{The core region.} For $t\ge6$ both core masses are within $.001$ of $.5$ and $.999<L_t<1.001$ for small $\epsilon$. Indeed the stationary marginal tends to equal core masses as $\epsilon\to0$, and the step 6 marginal is exactly equally split, so total variation contraction gives uniform closeness. These bounds also hold eventually from every initial law. Whenever $.14\le q\le1.2$ in this region,
+\[
+ 1<W<1.03,\quad .01<R<.053,\qquad .238<g<.25 .
+\]
+Assets up to 12 stay within 12 by budgets, since productivities are at most $10.005$. For any such future prices, optimal consumption at zero wealth in $D$ exceeds $.29$. Indeed consuming wages forever gives the lower bound
+$(\sum_{j\ge0}\beta^j\E[(W_{t+j}e_{i_{t+j}})^{1-\gamma}])^{1/(1-\gamma)}$
+on current consumption. At $\epsilon=0$ this is at least $.3(1-\beta)^{1/(\gamma-1)}$ and the lower bound using $W=1$ is continuous uniformly over the compact $b$ interval by positive minimum earnings. In every state consumption similarly exceeds $.04$. In $H$ monotonicity and Euler equality at positive saving give consumption at least $\min(1.7,.29/.25)=1.16$. Consequently $D$ always saves zero on the box. Its cash is below $.31+.053(12)<1$ and successor consumption at zero saving has certainty equivalent exceeding $1$ for small $\epsilon$. The last step of each numbered sequence always saves zero too, since its cash is at most $.515+.053(12)$ before entering $H$. Thus, after these transitions, $H$ starts with zero and its saving is
+\[
+ s(q,q')=\frac{1.7g'W-.3W'}{R'+g'},
+\]
+where primes denote next prices. Each rare sequence starts from zero. Its saving through the terminal $D$ reset for the residual sequence or the step 5 reset for a numbered sequence depends only on a finite price window. These choices are uniformly Lipschitz in that window. Indeed for each consecutive partition at zero savings the deterministic block formula is smooth with bounded derivatives on the box. The optimal choices are continuous by strict concavity and select among finitely many such formulas. Along a line segment these analytic candidates have finitely many crossings unless identical.
+
+\paragraph{Clearing and convergence.} Write $m_t$ for the mass in $H$ and $U_t$ for total saving in the rare sequences. On the stationary marginal, or from date 6 with equal starting core masses, $U_t$ is bounded and Lipschitz in the price window with both bounds $O(\epsilon)$ because all the sequence masses are $O(\epsilon)$. Define an update for $q'$ by solving
+\[
+ (R'+g')q'-m_t(1.7g'W-.3W')=(R'+g')U_t ,
+\]
+freezing the entire right side at trial prices. The left side has derivative at least $.01+.238(1-.014)>.24$ in $q'$ since $q'R'$ increases, $g'$ decreases and $W'$ increases. At $.14$ it is negative since $.14(.053+.25)<.499(1.7(.238)-.309)$. At $1.2$ it is positive. Its derivative magnitude in $q$ is below $.501(1.7)(.25)(1.03)\alpha/.14<.01$. Hence this is a strict sup-norm contraction on the box of sequences, both for bi-infinite stationary-marginal dates and for dates from 6 with given $q_6$. The unique bi-infinite solution is constant by translation.
+
+At date 5 only the residual group saves into $D$. Solve the same scalar equation with $U=0$, $m=.5$ and $1.7W$ replaced by its actual individual income in $(2.8,3.1)$. The endpoint signs remain strict. Consumption exceeds $1.16$, sufficient for the step 4 residual test since its preceding individual consumption is below $3.1$. The last numbered states reset into $H$ by the same strict comparison as above using their actual consumptions. This extends both initial segments to equilibrium. For clarity, at date 6 all numbered groups have entered $H$ with zero wealth and the residual group enters $D$ with wealth $2q_6<2.4$. Given a fixed point of the price update the household rules above therefore generate the proposed savings from that date on. The earlier Euler checks and bounded tail with positive consumption floor verify optimality over the complete horizon by the terminal comparison in Section~\ref{sec:five}.
+
+Finally, every path enters the box eventually. The aggregate budget gives $\limsup q<1.2$ by iteration. Indeed its upper map with $L=1.001$ is $.01q+1.001 W(q,1.001)/(1-\alpha)$, increasing and strictly below the diagonal at $1.2$ with decreasing output-to-capital ratio. At a subsequence approaching the positive lower limit $l$ of next capital in these units, put $z=l/W(l)$ using stationary labor. Integrating the Euler inequality over $H$ gives
+\[
+ (.01+g)z+.24L/C\ \ge\ .499(1.7g-.3).
+\]
+Indeed $g'$ times consumption of an $H$ household is at most $.3W'+R's$ for its saving $s$, while current consumption is at least $1.7W-s$. Summing gives $(R'+g')q'\ge m_t(1.7g'W-.3W')$. In the limit previous earnings are at least those at $l$, and $(R(l)-.01)l/W(l)=.24L/C$ (the stated mass lower bound is used when the right side is positive, otherwise the displayed inequality is automatic). If $l\le.14$, $g\ge.238$ so $z>.18$, impossible by monotonicity of $l/W(l)$. With strict eventual bounds, any shifted limit of the laws exists along subsequences in $W_1$ by $a_{t+1}\le.053a_t+10.31$ in scaled units, and is supported below 12. The household continuity argument in Section~\ref{exist} gives the same optimal decisions in the limit. The resulting full orbit must be the constant solution above, with its unique law fixed by the resets. Hence all paths converge to the same stationary law.
+
+\paragraph{Distinct productivity levels.} If required, vary the five numbered masses slightly while keeping their sum $.5$ and keeping all mass-weighted holdings and numbered spell earnings fixed. Use the new masses also as conditional entry probabilities. Perturb each mass-weighted $.05$ outside the spells independently and offset the changes at each date in the residual earnings. Thus $L_t=C S_t$ is unchanged. Every date has at least one such adjustable payment, and generic perturbations distinguish all state levels. Indeed the four within-spell levels are distinct within each sequence, ratios across sequences can vary with their masses, and residual levels vary inversely with at least one freely varying outside payment at their respective dates. All strict comparisons persist for sufficiently small perturbations. In the core bounds one can replace $10.005$ by $10.006$, $.515$ by $.516$, and $10.31$ by $10.32$. The five clearing equations are unchanged as functions in a neighborhood because each active spell scales exactly in its mass and all other savings through date 4 remain zero.
+\end{proof}
+
+\section{Related literature and scope}\label{sec:lit}
+\paragraph{Prices and distributions.} A\c{c}{\i}kg\"oz (2018) studies stationary existence and uniqueness in Bewley economies with production. The monotonicity argument for relative risk aversion at most one builds on Light (2020). At the critical gross return $R_*=\beta^{-1}$, uniqueness of the price can coexist with a continuum of stationary wealth laws. Theorem~\ref{thm:stat} identifies when this occurs, describes the laws at the boundary and determines the limiting mean wealth as the return rises to $R_*$.
+
+Chamberlain and Wilson (2000) and Stachurski and Toda (2019) explain the role of unpredictable discounted income. The finite-state condition in Section~\ref{sec:stat} asks whether tomorrow's discounted earnings are already known from today's labor state. Atashbar (2026a) uses predictability at selected returns to construct several positive-return steady states with three or more wage states. Liu and Tian (2026) certify stationary multiplicity with positive net returns in an economy with two income states. Walsh (2026) gives an analytical construction of an economy with at least three steady states. The criterion here treats both multiple prices and multiple laws at one price.
+
+\paragraph{Competing transitions.} Walsh and Young (2024) compute transitions between distinct steady states. The example in Section~\ref{sec:five} has a unique stationary equilibrium. Its cycle was established in Paper~1 (Atashbar, 2026b). The additional argument fixes the initial asset distribution conditional on each labor state and shows that a continuum of forecasts is consistent with households' decisions. Section~\ref{robust} extends this result to strictly positive transition matrices.
+
+Paper~2 (Atashbar, 2026c) obtains persistent separation as well as convergence back to stationarity from a common stationary law. The two persistent paths there approach opposite phases of one cycle. Theorem~\ref{transient} here isolates a different possibility. Two initial paths can differ even when every equilibrium from every initial law has the same limit. This example uses a predictable change in the labor mix. Whether the same separation holds with a stationary initial labor marginal remains open.
+
+\paragraph{Cycles and several paths in related models.} In the deterministic one-sector model with borrowing constraints and households of unequal patience, Becker (1980) proves that the stationary equilibrium is unique, and Becker and Foias (1987) construct an equilibrium two-cycle of capital. So S without G is known there. Becker and Foias also prove that every equilibrium converges to the stationary one when capital income increases with the capital stock, a condition that Cobb--Douglas production satisfies. Becker (1980) notes that with equal discount factors any distribution of the stationary capital stock among the households is consistent with a stationary equilibrium. This is also why S fails in Theorem~\ref{det}. Sorger (1994) shows that perfect-foresight equilibria in a model of this kind can be non-unique, locally indeterminate and periodic with an arbitrarily long period. In Sections~\ref{sec:five} and~\ref{trans} all households have the same preferences, production is Cobb--Douglas, and earnings are risky.
+
+Calvet (2001) studies an exchange economy with constant absolute risk aversion and normally distributed endowment risk, without capital and without a borrowing limit. Equilibrium is unique with a finite horizon. With finitely many infinitely lived agents the steady state is unique, and for an open set of parameters there is also a continuum of equilibria with deterministic prices, including a cycle of period two (his Theorems~6 and~7). So a unique steady state without determinacy and without convergence is known there under income risk. Angeletos and Calvet (2005) study production with idiosyncratic production risk. Depending on parameters, their steady state can be locally unique, unstable or locally indeterminate, and the equilibrium path can be attracted to a limit cycle. Toda and Walsh (2024) survey these results and note that uniqueness results for stationary equilibria in one such model do not rule out several nonstationary equilibria. The distinctions between S and D and between S and G are therefore not new. The examples here have constant relative risk aversion, a zero borrowing limit, a common return on capital and labor-income risk, and stationary uniqueness in them covers the joint law of assets and productivity as well as prices.
+
+\paragraph{Determinacy and uniqueness of transitions.} Auclert et al. (2026) give a winding-number test for existence and uniqueness of solutions to linearized heterogeneous-agent models, and note that it agrees with root counting for linear difference equations. Theorem~\ref{thm:saddle} counts roots for a system with five coordinates. Hagedorn (2026) gives a criterion for local determinacy in incomplete-markets models with government bonds, stated in aggregate marginal propensities to consume and elasticities of asset demand; it concerns the linearized economy near a steady state and not cycles or global convergence. Property D is global and concerns the nonlinear economy. Ndiaye (2026) studies transitions in a continuous-time Huggett economy and observes that arguments for stationary uniqueness do not extend directly to them. Without borrowing and with an elasticity of intertemporal substitution of at least one, uniqueness is proved there if aggregate consumption satisfies intertemporal gross substitutes. Theorem~\ref{risk} is a different sufficient condition, for an economy with capital.
+
+\paragraph{Existence.} Existence of sequential equilibria in production economies with idiosyncratic and aggregate shocks is studied by Miao (2006) and Cao (2020). H\"ofer and H\"ofer (2026) prove existence in continuous time without aggregate risk for arbitrary initial distributions, and state that their theorem asserts neither uniqueness nor long-time behavior. Theorem~\ref{existence} is an existence result of this kind in discrete time. The later proofs use its uniform bounds~\eqref{eq:bounds}.
+
+\paragraph{Limits of the criteria.} Theorem~\ref{testsThm} reduces the dynamic questions to families of finite problems. A terminating decision procedure or an economically interpretable sharp dynamic threshold would go further. The examples use extreme parameters and establish no frequency of indeterminacy in applied models. Allowing zero earnings would require separate treatment of feasible initial laws, utility at zero and continuation bounds.
+
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of three AI systems,
+\mbox{Astra~6.3} (OpenAI), \mbox{Claude Fable~5.2} and \mbox{Claude Opus~5.6} (Anthropic), along with his own AI modeling tool,
+Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under
+the author's direction and step-by-step guidance. The author chose the problem, directed the work at each
+stage, decided which results to pursue and set the standards of verification. Under that direction the
+results, their proofs, the programs and the first version of the text were obtained with \mbox{Astra~6.3}. With the
+Claude systems the programs were run again and gave the same output, and the proofs and the text were checked
+separately. These checks left the theorems and the numbers unchanged. They led to corrections of the text: it now
+states on which domain the implications fail, names log utility and full depreciation where the sufficient
+condition is summarized, bounds the region of Theorem~\ref{risk}, reports the slow return in the example of
+Theorem~\ref{thm:saddle}, and describes earlier work on cycles, determinacy and existence. The author is responsible for the content
+and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the results:} Every numbered statement is proved in the text. The three statements marked
+computer-assisted also rest on exact finite computations that the text describes and the programs carry out,
+in rational arithmetic or in interval arithmetic with outward rounding. No proof has been checked with a proof
+assistant.
+\begin{itemize}
+\item Theorem~\ref{existence}: proved, by a fixed-point argument for finite horizons and a passage to the limit.
+\item Theorem~\ref{thm:stat}: proved. For relative risk aversion at most one the test is an explicit threshold,
+and the monotonicity argument there builds on Light (2020). The critical share $1/3$ of the three-state example
+is confirmed by \prog{code/certificates/bounds.py}.
+\item Theorem~\ref{limthm}: proved. It takes convergence of capital as given and does not establish it.
+\item Theorem~\ref{testsThm}: proved. The tests are infinite families of finite problems.
+\item Theorem~\ref{risk}: proved. The inequality for the stated parameters is confirmed in rational arithmetic
+by \prog{code/certificates/bounds.py}.
+\item Theorem~\ref{det}: proved.
+\item Theorem~\ref{thm:saddle} (computer-assisted): the characteristic polynomial, the root bounds and the
+determinant are computed in rational arithmetic by \prog{code/certificates/saddle.py}. A second program,
+\prog{code/certificates/audit_saddle.py}, differentiates the system in another way and counts the roots with a
+Routh array. Both find four stable directions and one unstable direction. Stationary uniqueness of the example
+and its cycle are Theorem~2 of Paper~1 and rest on \prog{code/certificates/unique.py} and
+\prog{code/certificates/cycle.py}.
+\item Theorem~\ref{open} (computer-assisted): the perturbation argument is analytical and starts from the
+computations behind Theorem~\ref{thm:saddle}. The neighborhood exists, but its size is not given.
+\item Theorem~\ref{transient} (computer-assisted): the signs of the two determinants and the bound on the minor
+are computed in rational arithmetic by \prog{code/certificates/transient.py}, and the numerical margins by
+\prog{code/certificates/bounds.py}. The value of $b$ and the transition probability $\epsilon$ exist, but they
+are not given explicitly.
+\end{itemize}
+
+\textbf{What remains open:} Whether global convergence without dynamic determinacy can occur when the initial
+labor marginal is stationary; whether dynamic determinacy implies stationary uniqueness or global convergence
+when there is genuine earnings risk; whether the dynamic tests can be replaced by a procedure that always stops, or by a sharp
+threshold with an economic interpretation; and how large the neighborhood in Theorem~\ref{open} is.
+
+\textbf{Limits:} The results are for positive earnings, a finite irreducible aperiodic productivity chain,
+constant relative risk aversion, Cobb--Douglas production, a zero borrowing limit and no aggregate shocks. The
+separating examples use extreme parameters: a relative risk aversion of about $8.6$ with a discount factor
+near $3\times10^{-5}$ in Section~\ref{sec:five}, a relative risk
+aversion of about $74$ with a discount factor of order $10^{-44}$ in Section~\ref{trans},
+and one productivity state in Theorem~\ref{det}. In Section~\ref{sec:five} depreciation is $99$ percent and the
+stationary gross return is $1/4$. These examples are counterexamples, not calibrations, and say nothing
+about how often indeterminacy occurs in applied models. The return to the steady state in
+Theorem~\ref{thm:saddle} is extremely slow: the distance halves about every 68,000 periods, a computed number and
+not a proved one. The sufficient condition of Theorem~\ref{risk} is conservative. It covers only log utility and
+full depreciation, its hypotheses force $\beta<.21$, and its numerical example has $\beta=1/1000$.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are in Python~3 and are in the folder \prog{code/} of
+\url{https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence}. The command
+\texttt{python3}~\prog{code/verify.py} runs the six programs of \prog{code/certificates/} in a few seconds. They
+use the standard library only, recompute every check from the constants in the text and stop with a failed
+assertion if a check fails. Their outputs are saved in \prog{results/}. The separate program
+\prog{code/tools/finite_test.py} writes out single systems of Section~\ref{tests} for rational inputs. It needs
+the package z3-solver, and no proof uses it. The limiting and perturbation arguments rely on the analytical
+proofs, not on the programs.\par}
+
+\textbf{Earlier work:} The model is that of Aiyagari (1994). Stationary existence and uniqueness with production
+were studied by A\c{c}{\i}kg\"oz (2018), and uniqueness of the stationary return for relative risk aversion at
+most one is due to Light (2020). The role of unpredictable discounted income at the critical return is known from
+Chamberlain and Wilson (2000) and Stachurski and Toda (2019). Existence of
+sequential equilibria in related economies is due to Miao (2006), Cao (2020) and H\"ofer and H\"ofer (2026). A unique
+steady state together with a two-cycle is known in the deterministic model with unequal patience (Becker, 1980;
+Becker and Foias, 1987), and indeterminacy or cycles are known from Sorger (1994), Calvet (2001) and Angeletos and
+Calvet (2005). Several steady states were constructed by
+Walsh (2026), Liu and Tian (2026) and Atashbar (2026a). The example of Section~\ref{sec:five}, its stationary
+uniqueness and its cycle, also on an open set that includes strictly positive transition matrices, are
+Theorem~2 of Paper~1 (Atashbar, 2026b).
+
+{\sloppy\textbf{The series:} This text is Paper~3 of the series ``Uniqueness and Dynamics in the Aiyagari Model'',
+which has three papers, all work in progress: Paper~1, ``A Unique Steady State Does Not Guarantee Convergence in
+the Aiyagari Model'' (Atashbar, 2026b; \url{https://github.com/tatashbar/aiyagari-unique-steady-state-no-convergence});
+Paper~2, ``A Unique Steady State Does Not Determine the Future in the Aiyagari Model'' (Atashbar, 2026c;
+\url{https://github.com/tatashbar/aiyagari-unique-steady-state-dynamic-multiplicity}); and Paper~3, ``Stationary
+Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model'' (this text;
+\url{https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence}).\par}
+
+{\sloppy\begin{thebibliography}{99}\small
+\bibitem{acik} A\c{c}{\i}kg\"oz, \"O. T. (2018). On the existence and uniqueness of stationary equilibrium in {Bewley} economies with production. \emph{Journal of Economic Theory} 173, 18--55. \href{https://doi.org/10.1016/j.jet.2017.10.006}{doi:10.1016/j.jet.2017.10.006}.
+\bibitem{ai} Aiyagari, S. R. (1994). Uninsured idiosyncratic risk and aggregate saving. \emph{Quarterly Journal of Economics} 109(3), 659--684. \href{https://doi.org/10.2307/2118417}{doi:10.2307/2118417}.
+\bibitem{angcal} Angeletos, G.-M. and Calvet, L.-E. (2005). Incomplete-market dynamics in a neoclassical production economy. \emph{Journal of Mathematical Economics} 41(4--5), 407--438. \href{https://doi.org/10.1016/j.jmateco.2004.09.005}{doi:10.1016/j.jmateco.2004.09.005}.
+\bibitem{ata} Atashbar, T. (2026a). Multiple Stationary Equilibria with Positive Interest Rates in the Aiyagari Model. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/aiyagari-positive-return-multiplicity}. \href{https://doi.org/10.5281/zenodo.25306843}{doi:10.5281/zenodo.25306843}.
+\bibitem{cycles} Atashbar, T. (2026b). A Unique Steady State Does Not Guarantee Convergence in the Aiyagari Model. Uniqueness and Dynamics in the Aiyagari Model, Paper 1. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/aiyagari-unique-steady-state-no-convergence}.
+\bibitem{dynamic} Atashbar, T. (2026c). A Unique Steady State Does Not Determine the Future in the Aiyagari Model. Uniqueness and Dynamics in the Aiyagari Model, Paper 2. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/aiyagari-unique-steady-state-dynamic-multiplicity}.
+\bibitem{auclert} Auclert, A., Majic, E., Rognlie, M. and Straub, L. (2026). Determinacy and large-scale solutions in the sequence space. \emph{Journal of Political Economy Macroeconomics}, published online 18 November 2026. The passages cited are from the version of December 2025. \href{https://doi.org/10.1086/745015}{doi:10.1086/745015}.
+\bibitem{becker} Becker, R. A. (1980). On the long-run steady state in a simple dynamic model of equilibrium with heterogeneous households. \emph{Quarterly Journal of Economics} 95(2), 375--382. \href{https://doi.org/10.2307/1885506}{doi:10.2307/1885506}.
+\bibitem{bf} Becker, R. A. and Foias, C. (1987). A characterization of {Ramsey} equilibrium. \emph{Journal of Economic Theory} 41(1), 173--184. \href{https://doi.org/10.1016/0022-0531(87)90011-1}{doi:10.1016/0022-0531(87)90011-1}.
+\bibitem{calvet} Calvet, L. E. (2001). Incomplete markets and volatility. \emph{Journal of Economic Theory} 98(2), 295--338. \href{https://doi.org/10.1006/jeth.2000.2720}{doi:10.1006/jeth.2000.2720}.
+\bibitem{cao} Cao, D. (2020). Recursive equilibrium in {Krusell} and {Smith} (1998). \emph{Journal of Economic Theory} 186, 104978. \href{https://doi.org/10.1016/j.jet.2019.104978}{doi:10.1016/j.jet.2019.104978}.
+\bibitem{cw} Chamberlain, G. and Wilson, C. A. (2000). Optimal intertemporal consumption under uncertainty. \emph{Review of Economic Dynamics} 3(3), 365--395. \href{https://doi.org/10.1006/redy.2000.0098}{doi:10.1006/redy.2000.0098}.
+\bibitem{hag} Hagedorn, M. (2026). Local determinacy in incomplete-markets models. \emph{Journal of Economic Dynamics and Control} 190, 105390. \href{https://doi.org/10.1016/j.jedc.2026.105390}{doi:10.1016/j.jedc.2026.105390}. Cited from the working-paper version of 13 November 2023.
+\bibitem{hofer} H\"ofer, F. and H\"ofer, F. (2026). Existence of dynamic equilibria in continuous-time heterogeneous-agent economies. \href{https://arxiv.org/abs/2612.06193v1}{arXiv:2612.06193v1}.
+\bibitem{light} Light, B. (2020). Uniqueness of equilibrium in a {Bewley}--{Aiyagari} model. \emph{Economic Theory} 69(2), 435--450. \href{https://doi.org/10.1007/s00199-018-1167-z}{doi:10.1007/s00199-018-1167-z}.
+\bibitem{liuTian} Liu, Z. and Tian, C. (2026). A certified counterexample to the negative-return necessity conjecture in the {Aiyagari} model. Preprint, 12 December 2026. \href{https://doi.org/10.5281/zenodo.25034754}{doi:10.5281/zenodo.25034754}.
+\bibitem{miao} Miao, J. (2006). Competitive equilibria of economies with a continuum of consumers and aggregate shocks. \emph{Journal of Economic Theory} 128(1), 274--298. \href{https://doi.org/10.1016/j.jet.2005.01.005}{doi:10.1016/j.jet.2005.01.005}.
+\bibitem{ndiaye} Ndiaye, A. (2026). Debt overhang versus liquidity: Equilibrium transitions in heterogeneous-agent economies. \href{https://arxiv.org/abs/2612.10055v1}{arXiv:2612.10055v1}.
+\bibitem{sorger} Sorger, G. (1994). On the structure of {Ramsey} equilibrium: Cycles, indeterminacy, and sunspots. \emph{Economic Theory} 4(5), 745--764. \href{https://doi.org/10.1007/BF01212028}{doi:10.1007/BF01212028}.
+\bibitem{st} Stachurski, J. and Toda, A. A. (2019). An impossibility theorem for wealth in heterogeneous-agent models with limited heterogeneity. \emph{Journal of Economic Theory} 182, 1--24. \href{https://doi.org/10.1016/j.jet.2019.04.001}{doi:10.1016/j.jet.2019.04.001}.
+\bibitem{tw} Toda, A. A. and Walsh, K. J. (2024). Recent advances on uniqueness of competitive equilibrium. \emph{Journal of Mathematical Economics} 113, 103008. \href{https://doi.org/10.1016/j.jmateco.2024.103008}{doi:10.1016/j.jmateco.2024.103008}.
+\bibitem{walsh} Walsh, K. J. (2026). Proof of steady-state multiplicity in {Aiyagari}. \href{https://arxiv.org/abs/2609.03730v1}{arXiv:2609.03730v1}.
+\bibitem{wa} Walsh, K. J. and Young, E. R. (2024). Equilibrium multiplicity in {Aiyagari} and {Krusell}-{Smith}. Working Paper 24-13, Federal Reserve Bank of Cleveland. \href{https://doi.org/10.26509/frbc-wp-202413}{doi:10.26509/frbc-wp-202413}.
+\end{thebibliography}}
+\end{document}
