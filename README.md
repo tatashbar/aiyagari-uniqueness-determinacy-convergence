@@ -1,8 +1,7 @@
 # Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model
 
 Tohid Atashbar. Version 1.4, 27 December 2026. Not yet peer reviewed.
-Version 1.4: DOI (to come)
-DOI: https://doi.org/10.5281/zenodo.25672814 (all versions). Version 1.3: https://doi.org/10.5281/zenodo.25695682
+DOI: https://doi.org/10.5281/zenodo.25672814 (all versions). Version 1.4: https://doi.org/10.5281/zenodo.25699952
 
 **Work in progress.** This text is still being revised. The latest version is always in this repository: check here
 for updates.
