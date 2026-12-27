@@ -1,6 +1,7 @@
 # Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model
 
-Tohid Atashbar. Version 1.3, 27 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version 1.4, 27 December 2026. Not yet peer reviewed.
+Version 1.4: DOI (to come)
 DOI: https://doi.org/10.5281/zenodo.25672814 (all versions). Version 1.3: https://doi.org/10.5281/zenodo.25695682
 
 **Work in progress.** This text is still being revised. The latest version is always in this repository: check here
@@ -21,7 +22,8 @@ one file with the reference list inside), the programs behind its computer-assis
 saved outputs (`results/`).
 
 Version 1.2 added Proposition 3 (the four-state economy with two cycles), cycles of any prescribed period above two, the count
-of periodic prices by an index, and the curvature thresholds at the critical capital share. Version 1.3 names Paper 4 of the series and changes nothing else.
+of periodic prices by an index, and the curvature thresholds at the critical capital share. Version 1.3 names Paper 4 of the series and changes nothing else. Version 1.4 corrects sentences
+on cited work (Angeletos and Calvet, 2005; Aiyagari, 1994) and brings the sentences on Paper 4 in line with its Version 1.1. No theorem, proof, number or program changed.
 
 ## The question
 
@@ -204,6 +206,6 @@ Paper, saved outputs and text: CC BY 4.0. Programs: MIT License. See `LICENSE`.
 
 ## How to cite
 
-Atashbar, T. (2026). *Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model.* Version 1.3, 27 December 2026. Zenodo. https://doi.org/10.5281/zenodo.25672814 (all versions); https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence.
+Atashbar, T. (2026). *Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model.* Version 1.4, 27 December 2026. Zenodo. https://doi.org/10.5281/zenodo.25672814 (all versions); https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence.
 
 > This repository is part of the **experiments** I run in [my AI Studio](https://github.com/tatashbar/Economic-Modeling-Studio) using different AI models. I choose each problem, propose an approach, and guide the work step by step. I follow the main reasoning and decide whether to accept it, reject it, or suggest an alternative. I generally review the text and code at a high level, looking more closely when needed. So if you ask me about a specific detail later, I'll probably need to revisit it to refresh my memory. Any errors are mine. The results have not yet been peer reviewed.
