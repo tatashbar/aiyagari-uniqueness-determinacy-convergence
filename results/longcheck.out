@@ -1,0 +1,2 @@
+$ python3 -B code/certificates/longcheck.py
+PASS: exact algebra for prescribed periods 3 through 24

@@ -1,0 +1,5 @@
+$ python3 -B code/certificates/glob_audit.py
+extra reset False index 1 determinant [5232323952266654906116904863,5232360209983150690066885134] / 10^35
+extra reset False index -1 determinant [-10458829297556659956003298872,-10458792143244064247703756023] / 10^35
+extra reset True index 1 determinant [18541909393729100945692206965548,18541909469849137391447890929012] / 10^35
+PASS two distinct alternating orbits. Determinant signs +1,-1,+1.

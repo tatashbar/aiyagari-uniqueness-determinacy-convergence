@@ -8,6 +8,7 @@
 \urlstyle{tt}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
 \newcommand{\prog}[1]{\expandafter\nolinkurl\expandafter{\detokenize{#1}}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\R}{\mathbb R}
@@ -21,14 +22,14 @@
 \allowdisplaybreaks[1]
 \title{{\normalsize Uniqueness and Dynamics in the Aiyagari Model --- Research Series, Paper 3\thanks{This paper is Paper~3 of the research series \emph{Uniqueness and Dynamics in the Aiyagari Model}. All three papers of the series are work in progress; for the most recent version of each, readers should check its GitHub repository: Paper~1, \emph{A Unique Steady State Does Not Guarantee Convergence in the Aiyagari Model}, \url{https://github.com/tatashbar/aiyagari-unique-steady-state-no-convergence}; Paper~2, \emph{A Unique Steady State Does Not Determine the Future in the Aiyagari Model}, \url{https://github.com/tatashbar/aiyagari-unique-steady-state-dynamic-multiplicity}; Paper~3, \emph{Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model}, \url{https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence}.}}\\[1.2ex] Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model}
 \author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version 1.1, 26 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence}.}}
+\date{Version 1.2, 27 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence}.}}
 
 \begin{document}
 \lefthyphenmin=2 \righthyphenmin=3
 \maketitle
 
 \begin{abstract}
-\noindent In an Aiyagari economy with stationary labor and genuine earnings risk, does a unique steady state determine the path or its limit? We establish five of the six logically possible combinations of stationary uniqueness, dynamic determinacy and common convergence. Every pairwise implication except convergence implying stationary uniqueness fails. The five examples have positive depreciation and uncertain next earnings in at least one productivity state; two of them are shown only for transition matrices with zero entries. Whether the two uniqueness properties together imply convergence remains open. We rule out two-cycles in capital for risk aversion at most one and prove common convergence for any fixed risky earnings chain at sufficiently small discount factors. With the other inputs fixed, a finite procedure counts stationary prices outside capital-share intervals of arbitrarily small total length. No fixed finite list of polynomial tests decides any of the three properties on all rational inputs. The examples of multiple paths use extreme parameters, with discount factors below $10^{-4}$. This is Paper 3 of the series ``Uniqueness and Dynamics in the Aiyagari Model'', which has three papers; the footnote on page 1 lists them with their repositories. The paper has not yet been peer reviewed.
+\noindent Can a unique stationary equilibrium and a unique equilibrium path from every initial law coexist with persistent fluctuations? We establish five of the six possible combinations of stationary uniqueness, dynamic determinacy and common convergence. The remaining case is open: whether the two uniqueness properties together imply convergence. The five examples have positive depreciation and uncertain next earnings in at least one productivity state; two of them are shown only for transition matrices with zero entries. We prove, with computer assistance, that one four-state economy with a unique stationary equilibrium has at least two distinct two-period cycles, in which capital rises by 51.25 and 53.94 percent from trough to peak and output by about 0.3 percent. A periodic price index reveals a second cycle, and also one in a five-state economy. We construct economies with one stationary equilibrium and cycles of any prescribed period above two; each phase also admits a converging path. With full support every phase of a nonconstant capital cycle requires infinitely many wealth levels. For specified families, with the other inputs fixed, we count stationary equilibrium prices outside intervals whose square roots of lengths have arbitrarily small sum. When discounted earnings are predictable, stationary uniqueness at the critical capital share holds below a finite curvature threshold and fails above it. The threshold can be computed to any accuracy, and a possible equality case is unresolved. No fixed finite list of polynomial tests decides any of the three properties on all rational inputs. The examples with cycles or several paths use extreme parameters and are not calibrations. This is Paper 3 of the series ``Uniqueness and Dynamics in the Aiyagari Model'', which has three papers; the footnote on page 1 lists them with their repositories. The paper has not yet been peer reviewed.
 \end{abstract}
 
 \noindent\textbf{JEL:} C62, D52, E21. \quad \textbf{Keywords:} Aiyagari model, incomplete markets, determinacy, stationary equilibrium, wealth dynamics, global convergence.
@@ -61,6 +62,8 @@ The five examples have stationary labor, earnings risk and positive depreciation
 
 \paragraph{Where the examples live.} All five examples belong to the domain defined below. The initial labor marginal is stationary, depreciation is positive, and at least one productivity state has uncertain next earnings. On this domain G implies S, and every other pairwise implication among S, D and G fails. Three examples also cover strictly positive transition matrices. In the example of Theorem~\ref{thm:partial} all transitions are positive, and Theorems~\ref{open} and~\ref{thm:sink} hold on open sets that contain such matrices. The other two examples use transition matrices with zero entries. In Theorem~\ref{thm:spanned} next earnings are uncertain in every state, but their discounted sum is predictable, and this is impossible when all transitions are positive and earnings are not constant. In Theorem~\ref{sta_trans} only one of the five states has uncertain next earnings. So if one requires strictly positive transition matrices, the paper does not show that D fails to imply S or G, or that G fails to imply D. If one requires uncertain next earnings in every state, it does not show that G fails to imply D.
 
+\paragraph{One steady state and two cycles in the same economy.} Proposition~\ref{prop:fourindices} concerns one four-state economy at fixed parameters. It has exactly one stationary equilibrium and at least two distinct two-period cycles, counting the two phases of a cycle once. Capital rises from trough to peak by $51.25$ percent on the first cycle and by $53.94$ percent on the second, while output rises by about $.3$ percent on each. The uniqueness of the steady state and the first cycle are Theorem~10 of Paper~1 (Atashbar, 2026b). That a second cycle exists is proved here in two ways, by a degree argument and by an interval enclosure, which also gives its size. Both cycles persist on a neighborhood that contains strictly positive transition matrices and partial depreciation; its size is not given. From each phase of the first cycle there are also several paths, so this economy belongs to the third row of the table and not to the open row. The parameters are extreme, with a capital share of $1/138$ and a steady gross return near $.04$, and are not a calibration.
+
 \subsection{The economy}
 There is a unit mass of households. A finite productivity chain has levels $e_i>0$, irreducible aperiodic transition matrix $P$ and stationary law $\pi$ with $L=\pi e$. The initial joint law $\mu_0$ has $0<K_0=\int a\,d\mu_0<\infty$. In the main results admissibility requires $p_0=\pi$, where $p_t$ is the productivity marginal, so $L_t=p_te=L$. We assume at least one label admits two different next earnings with positive probability and $0<\delta\le1$. All workers can save at the riskless gross return. Predictability of the discounted sum of earnings is a separate condition from one-period risk. Some examples impose uncertainty even conditional on every label.
 
@@ -90,7 +93,9 @@ We measure convergence of joint laws using first Wasserstein distance $W_1$ with
 
 \paragraph{What can be decided in finite time?} Theorems~\ref{thm:shortintervals}--\ref{thm:finiteoracle} count stationary prices with the other inputs fixed and allow a prescribed total length of unresolved capital shares. An individual rational share can lie in that remainder. Theorem~\ref{thm:allpoly} shows that no fixed finite list of polynomial comparisons decides S, D or G on all rational inputs. Section~\ref{sec:oracle} treats observations at successively finer precision. Neither result settles the existence of a general terminating algorithm on fractions supplied exactly.
 
-\paragraph{How the three papers fit together.} Paper~1 (Atashbar, 2026b, Theorems~2 and~5) constructs the cycle used in Section~\ref{sec:five} and establishes separate duration bounds for annual parameters. Paper~2 (Atashbar, 2026c, Theorems~1 and~7) compares an economy admitting persistent departures from its stationary distribution with a two-state annual economy in which no such departure, even temporary, is possible. The distinction here is the quantifier over initial conditions. Determinacy requires a unique path from \emph{every} admissible distribution.
+\paragraph{Long cycles and the critical curve.} Section~\ref{sec:design} constructs cycles of any prescribed length above two, with a converging alternative at each phase. Section~\ref{sec:perioddegree} counts periodic prices by their indices. Section~\ref{sec:ties14} studies exceptional parameters, including a finite curvature threshold for S on the critical share curve.
+
+\paragraph{How the three papers fit together.} Paper~1 (Atashbar, 2026b, Theorems~2, 5 and~10) constructs the cycle used in Section~\ref{sec:five}, bounds the duration of annual cycles and constructs a four-state example at extreme parameters. Section~\ref{sec:fourindices} proves it has a second alternating orbit. Paper~2 (Atashbar, 2026c, Theorems~7, 18, 21 and~26) studies which paths start at particular distributions. In the annual benchmark uniqueness from the stationary law holds at curvatures one, two and three. D requires uniqueness from \emph{every} admissible distribution.
 
 \paragraph{Earlier work.} That a unique steady state need not settle the dynamics is known in other models. In the deterministic one-sector model with borrowing constraints and unequal patience there is a unique stationary equilibrium (Becker, 1980) and there can be a two-cycle of capital (Becker and Foias, 1987). Several equilibrium paths under income or production risk are known from Calvet (2001) and Angeletos and Calvet (2005). Section~\ref{sec:lit} describes these results and says what differs here.
 
@@ -1508,27 +1513,48 @@ Pass to infinite planning. The second comparison gives $y_H(x)\ge y_L(x)$, stric
 Finally, the weighted test of Theorem~\ref{thm:detcrra} implies $r>2/u_*$ and $\eta/(1-\eta)<1/r$. Since $u_*\le\alpha\le\kappa$ and $\eta_x\le\eta$, this implies the present condition.
 \end{proof}
 
-\subsection{What short-cycle exclusions imply for convergence}
-A sequence can satisfy $K_{t+p}-K_t\to0$ without having a limit along any fixed phase. The following implication uses equilibrium and compactness to rule out such drift when the relevant cycles have been excluded.
+\subsection{A convergence criterion without a wealth compactness assumption}
+The change in capital over a fixed number of dates can tend to zero without convergence of an arbitrary sequence. In equilibrium a short-cycle exclusion prevents such drift. No tail condition above the initial first moment is needed.
 
 \begin{proposition}[A fixed-lag convergence criterion]\label{lag}
-Assume S and fix an integer $p\ge1$. Suppose no competitive equilibrium with nonconstant capital repeats after $p$ dates, including cycles whose least period divides $p$. On any equilibrium path with relatively compact joint laws in $W_1$,
+Assume S and fix an integer $p\ge1$. Suppose no equilibrium with nonconstant capital repeats after $p$ dates, including cycles whose least period divides $p$. On any equilibrium path,
 \[
  K_{t+p}-K_t\longrightarrow0
  \quad\Longleftrightarrow\quad
  \text{the path converges to the stationary equilibrium.}
 \]
-The compactness holds under the hypotheses of Theorem~\ref{thm:memory}. By Theorem~\ref{thm:rich} it also holds whenever $\alpha/(1-\alpha)<J_*$, for every admissible initial law if $\gamma\le1$, and for initial laws with $\int a^\gamma\,d\mu_0<\infty$ if $\gamma>1$.
 \end{proposition}
 \begin{proof}
-Only sufficiency needs proof. Along any sequence of dates tending to infinity, take a further subsequence along which the joint laws at every fixed nonnegative offset converge in $W_1$. The limiting means $k_j$ are strictly positive by Theorem~\ref{existence}. The lag condition gives $k_{j+p}=k_j$. Prices repeat, and uniqueness of household choices at given prices implies that the limiting household transition kernels $Q_j$ also repeat. The continuity argument in Section~\ref{exist} gives $\nu_{j+1}=\nu_j Q_j$ for the limiting laws. The kernels are Feller. The laws themselves need not yet be periodic.
+Only sufficiency needs proof. Take any sequence of dates tending to infinity and extract simultaneous limits of capital and prices at all integer offsets by Theorem~\ref{existence}. Denote these by $k_j,R^o_j,w^o_j$. They are $p$-periodic by the lag condition. Write $Q=\prod_{j=1}^p R^o_j$. By the return-product bound over arbitrarily many repetitions, $\beta^p Q\le1$.
 
-For $0\le j<p$ set $\bar\nu_j^N=N^{-1}\sum_{m=0}^{N-1}\nu_{j+mp}$. Relative compactness of the original laws gives tightness and uniform integrability of first moments for their limits and for these averages. Pass to a common subsequence of $N$ giving limits $\bar\nu_j$ in $W_1$. They have means $k_j$. Inside the block the transition equations pass to the limit by the Feller property. Across its boundary the difference between $\bar\nu_{p-1}^N Q_{p-1}$ and $\bar\nu_0^N$ is $(\nu_{Np}-\nu_0)/N$, which vanishes weakly. Thus the averaged laws form a competitive periodic equilibrium at the limiting prices. Optimality holds for the same policies because prices are unchanged.
+\paragraph{When holdings contract.} Suppose along the original path at every sufficiently late date household savings satisfy
+\[
+ a_{t+1}\le M+q_t a_t,\qquad M<\infty,
+\]
+with uniformly bounded nonnegative coefficients. Suppose also that along the selected subsequence these coefficients converge at each integer offset, and the limiting products over $n$ successive dates are bounded by $C\rho^n$, independently of the offset, with $\rho<1$ and $C\ge1$. Then a further subsequence yields limits of the joint laws in $W_1$ at every offset. Indeed, iterating back $n$ dates, at a fixed offset the additive part is eventually below $B=1+MC/(1-\rho)$ for each fixed $n$. The upper limit of the expectation of $(a-B)_+$ is at most $C\rho^n\sup_t K_t$. Letting $n$ grow gives uniform integrability along the subsequence, and all limiting laws have support in $[0,B]$.
 
-The exclusion forces all $k_j$ to be equal. The averaged laws then use one kernel. Their mean over phases is invariant and clears the market, so S identifies the common capital. Every subsequence therefore has a further subsequence tending to the same stationary capital. Theorem~\ref{limthm} yields convergence of the original path in prices and joint laws.
+Write the limiting laws as $\nu_j$. They clear and satisfy $\nu_{j+1}=\nu_j Q_j$ for the limiting household kernels by the continuity argument in Section~\ref{exist}. These kernels are Feller and periodic by uniqueness of the optimum at given prices. Average $\nu_{j+mp}$ over $m=0,\ldots,N-1$ separately for each phase $0\le j<p$. A common subsequence of these averages converges in $W_1$ by bounded support. Across the boundary of the phases the only discrepancy is $(\nu_{Np}-\nu_0)/N$, which vanishes. Thus the averaged laws give a periodic competitive equilibrium with the same capitals. The exclusion forces a constant capital, and averaging once over all phases then gives a stationary clearing law. Hence every such limit has the unique stationary capital $K^s$.
+
+\paragraph{Separating low returns.} If $Q<1$ we can use $q_t=R_t$ by the budget, so $Q=(R^s)^p$ with $R^s$ the stationary gross return. The cluster set of $Q_t=\prod_{h=1}^p R_{t+h}$ is a compact interval. Indeed $Q_{t+1}-Q_t\to0$ by the lag condition, so every intermediate value between the lower and upper limits is approached. All cluster points below one must be the same number. If there is one, every cluster point is that number, finishing the proof in this case by Theorem~\ref{limthm}.
+
+\paragraph{When all limiting return products are at least one.} Let $\theta_t=(\beta R_t)^{1/\gamma}$. The product of $\theta/R$ over $p$ successive dates has only limit values of the form
+$\beta^{p/\gamma}Q^{1/\gamma-1}$, $1\le Q\le\beta^{-p}$.
+It is therefore eventually bounded by a number strictly below one. The sums
+\[
+ H_t=1+\sum_{n\ge1}\prod_{j=1}^n\theta_{t+j}/R_{t+j}
+\]
+are uniformly bounded and converge along the selected shifts at each offset, by uniform summability in blocks. The consumption lower bound of Theorem~\ref{thm:memory} uses just this summability in its backward induction. Thus we can take
+\[
+ q_t=R_t(1-1/H_t)=R_t\theta_{t+1}H_{t+1}/(R_{t+1}H_t).
+\]
+The limiting product over each period equals $(\beta^p Q)^{1/\gamma}$. If this is below one, the contraction argument again applies.
+
+In the remaining case $\beta^p Q=1$, the limiting aggregate consumptions $C_j=F(k_j)-k_{j+1}$ are positive. All $p$ aggregate Euler inequalities must be equalities because their ratios multiply to one. At a maximum of capital, $C_j\ge F(k_j)-k_j\ge C_{j-1}$, so $R^o_j\ge R_*$. At a minimum the reverse inequalities hold. Thus the capital sequence is constant at $K_*$. As in the critical-return part of Theorem~\ref{limthm}, a weak limit and averaging give an invariant law of mean at most $K_*$. This requires spanning and $\alpha/(1-\alpha)\ge J_*$. S forces equality, so $K_*=K^s$. This argument does not presume preservation of the first moment in the weak limit.
+
+Every subsequential capital limit is now $K^s$. Theorem~\ref{limthm} gives convergence of prices and joint laws in $W_1$.
 \end{proof}
 
-Under S and the compactness condition, Theorem~\ref{thm:lowcycle} permits $p=2$ at $\gamma\le1$. In the annual range of Theorem~5 of Paper~1 (Atashbar, 2026b), the criterion applies to every $p$ through six, or through twelve in the smaller benchmark region. A nonconvergent path satisfying the compactness hypothesis must then have $\limsup_t|K_{t+p}-K_t|>0$ at \emph{each} of those lags. A bound on the amplitude of a possible cycle alone would not give this conclusion. The argument does not establish the lag condition from D.
+Under S, Theorem~\ref{thm:lowcycle} permits $p=2$ at $\gamma\le1$. In the annual range of Theorem~5 of Paper~1 (Atashbar, 2026b), the criterion applies to every $p$ through six, or through twelve in the smaller benchmark region. A nonconvergent path must then have $\limsup_t|K_{t+p}-K_t|>0$ at \emph{each} of those lags. The argument does not establish the lag condition from D.
 
 \section{Common convergence with two transitions under stationary labor}
 \label{sec:sta_trans}
@@ -1981,6 +2007,989 @@ For S use the two-state multiplicity result of Theorem~\ref{thm:rare} and the lo
 
 \paragraph{The boundary of a precision argument.} Even for a rational-valued promise, a program producing successively finer bounds need not disclose an exact fraction. Fix the four-state example in Section~\ref{sec:spanned}. Mix its transition matrix with weight $s$ on the uniform matrix. At $s=0$, S fails. For every $s\in(0,1]$ it holds by the log criterion and full support. The two matrices share a uniform stationary marginal. Strictly positive $s$ and zero cannot be distinguished from bounds in a uniformly terminating way. Given the numerator and denominator of $s$, equality is decidable immediately. This explains why a restriction on the input representation is essential when interpreting any impossibility claim.
 
+\section{Prescribed cycles and competing paths}\label{sec:design}
+\subsection{A unique stationary price and every prescribed cycle length}\label{sec:long}
+\begin{theorem}[A unique steady state and a cycle of any period above two]\label{thm:long}
+For each integer $m\ge3$ there is a positive-earnings economy with stationary labor, genuine earnings risk, partial depreciation and S admitting an equilibrium of least period $m$ in capital. The relative amplitude can be chosen arbitrarily small and positive. The centered relative capital profile can be any prescribed zero-sum vector $f$ whose cyclic shifts span the zero-sum hyperplane, up to a positive scale. The economies vary with $m$. Theorem~\ref{thm:fast} below shows that each phase also admits a converging path.
+\end{theorem}
+
+\begin{proof}
+\textbf{Primitives.} Set $n=m+2$. Use the chain $0\to1\to\cdots\to n-1$, then either $0$ or $Z$ with equal probability, and $Z\to0$. The numbered labels have mass $\mu=1/(n+1/2)$ each and $Z$ has mass $\mu/2$. Consecutive return lengths imply aperiodicity. Put $q=2$, $C=8$, $b=t/C=1/\gamma$, with $t>0$ small. For another small number $p>0$, set
+\[
+ d=p^2,\qquad \beta=(qp)^{1/b}/p,\qquad a_h^*=(qp)^{h-1}u_h\quad(1\le h<n).
+\]
+Here $u_0=u_n=0$, $u_1=1$. The other $u_h$ will be positive. Specify earnings at stationarity
+\[
+ y_h=C+u_{h+1}-u_h/q,\quad Y_h=(qp)^h y_h\quad(0\le h<n),\qquad Y_Z=C/2.
+\]
+Let $S_a=\sum_{h=1}^{n-1} a_h^*$, $K^\circ=\mu S_a$, $\bar Y=\mu(\sum Y_h+Y_Z/2)$, $e_i=Y_i/\bar Y$. Set
+\[
+ \alpha=\frac{(p-d)K^\circ}{\bar Y+(p-d)K^\circ},\qquad A=\frac{(p-d)(K^\circ)^{1-\alpha}}{\alpha}.
+\]
+Thus labor is one. At relative capital $x=K/K^\circ$ earnings are multiplied by $W(x)=x^\alpha$ and the return is $p r(x)$, $r(x)=p+(1-p)x^{\alpha-1}$. Growth on an interior deterministic step into $x$ is $qp r(x)^b$. The numbered consumptions $C(qp)^h$ and the stated assets give stationary clearing at $x=1$. The reset labels $n-1,Z$ consume cash. Their Euler inequalities are strict for small $p$ because their consumption times $qp$ is then below every possible next consumption.
+
+\paragraph{Designing the response to one pulse.} Let $D_k(x)=\sum_{j=0}^{k-1}x^j$, $D=D_n(q)$ and $W_j^*=\sum_{k=j}^{n-1}q^k$. Write
+\[
+ L_j=q^{j-1}u_j-tW_j^*\qquad(1\le j<n).
+\]
+For a negative $B$ close to, but strictly above, $-tW_m^*$ choose the $u_j$ by
+\[
+ L_j=B\quad(2\le j\le m),\qquad
+ L_{m+1}=D+B-L_1 .
+\]
+All internal holdings coefficients are strictly positive. As $t\downarrow0$ with $-tW_m^*\le B<0$, $u_2,\ldots,u_m$ vanish, while $u_{m+1}\to(D-1)/q^m<4$. Thus every $y_h$ is positive for sufficiently small $t$.
+
+At any trial $m$-periodic relative capital string, use a single interior numbered spell with zero assets at its ends. For a spell starting at date $s$, let $U_h$ denote its holdings divided by $(qp)^{h-1}$, and $c$ its initial consumption. They satisfy
+\[
+ U_0=U_n=0,\qquad
+ U_{h+1}=r(x_{s+h})U_h/q+W(x_{s+h})y_h
+             -c\prod_{j=1}^{h}r(x_{s+j})^b .
+\]
+The formula extends smoothly to $p=0$, since the terminal equation determines $c$ with strictly negative coefficient. Define market excess at date $s+1$ by summing $(qp)^{h-1}U_h$ over $1\le h<n$ from spells starting at $s+1-h$, and subtracting $S_a x_{s+1}$. At $p=0$ it reduces to $U_1-x_{s+1}$. At every $p$ it vanishes on the constant unit string, for every choice of the free $u_j$.
+
+At $p=0,x\equiv1$ we have $W'=0$, $r'=-1$. Differentiating the recursion and multiplying its stage $h$ equation by $q^h$ gives, after summing,
+\[
+ dU_1=-dc=\frac1D\sum_{j=1}^{n-1} L_j\,dx_{s+j}.
+\]
+Hence on periodic inputs the derivative of each market excess is $(B/D)\sum_{j=1}^m dx_j$. Set $x_j=1+\varepsilon(\lambda+f_j)$ and divide all $m$ excesses by $\varepsilon$, extending smoothly at zero. At $p=\varepsilon=0,\lambda=0$ they vanish. Vary $\lambda$ and $u_2,\ldots,u_m$, fixing $u_{m+1}$. The first Jacobian column is the constant vector $mB/D$. The remaining columns are $m-1$ different cyclic shifts of $f$ multiplied by $q^{j-1}/D$. They span the zero-sum hyperplane since the only relation among all $m$ shifts is summing them. The implicit function theorem gives clearing for every sufficiently small $p,\varepsilon>0$, adjusting these parameters by amounts tending to zero. Holdings remain strictly positive inside the spell in the scaled variables. Reset inequalities persist because both possible next starting consumptions stay bounded away from zero. At fixed positive $p$ all consumptions are bounded away from zero, so the terminal comparison of Section~\ref{sec:five} verifies optimality against all deviations. The phase laws arise by assigning the holdings of each overlapping spell at that date, with zero holdings in $0,Z$. The spanning property implies least period $m$ since a shorter period would force all shifts to have that shorter period as well. For instance $f_j=\mathbf 1_{j\equiv0\pmod m}-1/m$ works.
+
+\paragraph{Restricting stationary prices.} Divide all household quantities by the constant wage multiplier. At a trial return $R=pz$, $z>p$, let $M$ denote mean assets in these units divided by $\mu$. The firm requires
+\[
+ (z-p)M=(1-p)S_a.
+\]
+The Euler inequality for any household at $0$ with saving $s$ implies $p z s+qp y_1\ge qp z^b(y_0-s)$. Thus
+\[
+ M\ \ge\ s_{\min}=\frac{q(z^b y_0-y_1)}{z+q z^b}.
+\]
+For $z\ge2$, $(z-p)s_{\min}$ increases with $z$ by separate monotonicity in $z,z^b$ where the numerator is positive. At $t=p=B=0$ its value at $z=2$ is $2(q+1)/(2+q)>1$. This excludes all $z\ge2$ for small parameters and nearby designs. For $z\le2$, aggregate feasibility implies $(1-2p)M\le\bar Y/\mu$. Consequently any clearing $z$ lies in some fixed $[a,2]$ with $0<a<1$, uniformly near the limiting design.
+
+\paragraph{Stationary household plans.} On this interval, take the numbered spell from zero with terminal reset, now allowing internal zero savings. In units scaled as before the transition is $U_{h+1}=zU_h/q+y_h-c_h$, where $c_h$ is consumption divided by $(qp)^h$ in the wage-normalized budget. The next scaled consumption is at least $z^b c_h$, with equality for positive savings. By the prefix construction of Section~\ref{sec:five}, initial consumption is
+\[
+ \min_{1\le k\le n}C_k(z),\qquad
+ C_k(z)=\frac{\sum_{h=0}^{k-1} y_h(q/z)^h}{D_k(q z^{b-1})}.
+\]
+Indeed the same ratio applies to each remaining suffix after a zero asset date, with indices restarted. All scaled consumptions are uniformly positive and bounded by compactness and finiteness of the ratios. Scaled assets are bounded by the recursion. Hence both terminal reset tests hold strictly for small $p$ since the unscaled growth factor is $qpz^b$. The resulting stationary law is the only candidate by Theorem~\ref{thm:stat}, since $\beta R<1$. Uniformly on $[a,2]$ the clearing residual $(z-p)M-(1-p)S_a$ equals
+\[
+ \max_{1\le k\le n} F_k(z)+O(p),\qquad F_k(z)=z(y_0-C_k(z))-1 .
+\]
+Here the functions use the current design, so they also converge uniformly as the design tends to its base value.
+
+\paragraph{Controlling all prefixes.} First set $t=B=0$. For $v=q/z$ telescoping gives
+\[
+ F_k(z)=(z-1)\left(1-\frac{\sum_{j=1}^{k-1}u_j v^{j-1}}{D_k(v)}\right)
+     -\frac{z u_k v^{k-1}}{D_k(v)} .
+\]
+For $2\le k<n$ the bracket is positive, and $F_1=-1$. For $k=n$ the bracket equals
+\[
+ \frac{v^m}{D_n(v)}\big(H(v)-H(q)\big),\qquad
+ H(v)=v+1+\sum_{j=1}^{m-1}v^{-j}.
+\]
+For $v\ge2$ we have $H'(v)>1-(v-1)^{-2}\ge0$, by extending the derivative sum to infinity. Thus $F_n(z)<0$ for $z<1$ and $F_n''(1)<0$.
+
+Next take small $t>0$ and $B=-tW_m^*$, so $u_m=0$. At any such design $F_k(1)=-u_k q^{k-1}/D_k(q)$. For $2\le k\le m$ the slopes near one stay strictly positive by the formula at $t=0$, and $F_{m+1}$ stays strictly negative near one. For the full prefix,
+\[
+ F_n(1)=0,\qquad F_n'(1)=-m B/D>0 .
+\]
+Indeed at $p=0$ the full-spell response on constant strings has $z=1/x$, and $F_n=z(U_1-x)$, so the pulse calculation gives the derivative. Its strictly negative second derivative persists near one. Therefore every $F_k$ is negative below one near one. Above one $F_m$ is strictly positive near one. All these signs extend to the rest of $[a,2]$ by compactness using the strict signs away from one at $t=0$.
+
+Finally increase $B$ slightly above $-tW_m^*$, holding $t$ fixed. The full prefix retains a positive slope in a fixed neighborhood of one and vanishes at one, so it supplies the positive sign immediately to the right even when $F_m(1)<0$. The other left-side signs persist by the same slopes and levels. On the remaining compact sets strict signs persist by continuity. All internal assets are now positive, so the full prefix is uniquely minimizing near one. In a smaller fixed neighborhood the exact stationary residual, including the adjusted designs from the implicit function theorem, converges in $C^1$ as $p,\varepsilon\to0$ to the full-prefix function at this lifted design, by the smooth recursion. It has strictly positive slope there and vanishes at one by construction. Uniform convergence away from this neighborhood excludes every other root. This proves S.
+\end{proof}
+
+\subsection{Why the prescribed cycles admit converging alternatives}
+\label{sec:fast}
+\begin{theorem}[Converging paths from every phase]\label{thm:fast}
+Keep the chain and formulas of Theorem~\ref{thm:long}, allowing any fixed $n\ge3$, $q,C>0$, $0<b<1$, $u_1=1$, $u_2,\ldots,u_{n-1}>0$ with all $y_h>0$. For all sufficiently small $p>0$, uniformly for designs near the given one, D implies both S and G. From \emph{every phase} of any nonconstant periodic equilibrium there is also an equilibrium converging to the designated steady state. This alternative exists from every subsequential limiting law of any path. Thus the examples of Theorem~\ref{thm:long} fail D for every prescribed profile.
+\end{theorem}
+\begin{proof}
+\textbf{Trapping all late observations.} Use $x=K/K^\circ$ and $W,r$ from the preceding construction. Constants can be taken uniform for designs in a small closed neighborhood and $p$ small. Time to enter a bound may depend on the path. Write $\underline x,\overline x$ for the lower and upper limits of $x$. They are positive and finite by Theorem~\ref{existence}. Feasibility gives
+\[
+ (1-d)\overline x^{1-\alpha}\le (p-d)+\bar Y/K^\circ .
+\]
+For the lower bound take dates with next capital tending to $\underline x$. On label 0, saving $s$ must satisfy
+\[
+ r(x')s+q y_1 W(x')\ \ge\ q r(x')^b(y_0 W(x)-s)
+\]
+by the next cash bound. The conditional mean of $s$ at this label is at most $S_a x'$. Average and use $\liminf W(x)\ge W(\underline x)$. With $z=r(\underline x)$ and $v=S_a(1-p)/(z-p)$ this gives
+\[
+ z v+q y_1\ge q z^b(y_0-v).
+\]
+For large $z$ the left side stays bounded and the right side grows uniformly without bound. This bounds $z$ and bounds $\underline x$ away from zero. Thus eventually $x$ lies in a common compact positive interval and $R\le C_0p<1/2$.
+
+\paragraph{A reference demand calculation.} Enlarge the compact interval to contain 1 in its interior. We will construct a converging equilibrium from \emph{any} law with $x_0$ in this interval and the prescribed labor marginal. Use trial future capitals $x_j=1+\xi_j$ for $j\ge1$. On sequences use the norm
+$\|\xi\|_\rho=\sup_{j\ge1}\rho^{-j}|\xi_j|$, with $0<\rho<1$ to be chosen. Write $\mathcal F_j(\xi)$ for incoming mean assets at $j$ divided by $\mu$, less $S_a x_j$, using optimal decisions. Write $\mathcal B$ for the analogous residual using the designated stationary initial law and initial capital 1, with the very same future prices.
+
+For $\mathcal B$, take the numbered spells and the remaining suffixes of the initial spells. At zero perturbation they have strictly positive interior holdings in scaled units and strict resets. These inequalities persist uniformly in a small ball as $p\downarrow0$. Indeed the scaled budgets and the interior growth equations involve only $r/q,W y_h,r^b$, with positive smooth limits, and the two unscaled reset comparisons have growth $O(p)$ into starting consumptions bounded below. These finite formulas solve the infinite problem by the terminal comparison. In particular $\mathcal B(0)=0$. At $p=0$ only the spell starting at $j-1$ contributes to date $j$ and its initial wage multiplier is identically one. The limiting linearization at zero is
+\[
+ (\mathcal L\xi)_j=\left(\frac{1-CbW_1^*}{D}-1\right)\xi_j
+ +\sum_{h=2}^{n-1}\frac{q^{h-1}u_h-CbW_h^*}{D}\xi_{j+h-1}
+\]
+by the earlier differentiation. The diagonal coefficient is strictly negative since $D>1$. Each forward shift has norm at most $\rho$, so a sufficiently small fixed $\rho$ gives a uniformly bounded inverse by the geometric series.
+On the radius $\eta$ ball, $\|\mathcal B(\xi)-\mathcal L\xi\|_\rho\le C_3(p+\eta)\|\xi\|_\rho$. Indeed label 1 has the smooth response just differentiated, with derivative in the preceding capital of order $p$. All later labels carry factors $(qp)^{h-1}$ multiplying uniformly smooth scaled holdings. Only offsets between $-n$ and $n$ occur, so the weight ratios are bounded by $\rho^{-n}$.
+
+\paragraph{Changing the initial distribution.} Couple households using the same initial label and shocks. Mean absolute initial cash differences are $O(p)$ even for unbounded wealth. Both initial returns are $O(p)$, mean assets are bounded, and $W(x_0)-1=O(p)$ since $\alpha=O(p)$. At common future prices saving is 1-Lipschitz in cash, by monotonicity of saving and consumption. Thus
+\[
+ |\mathcal F_j(\xi)-\mathcal B_j(\xi)|\le C_4 p(C_5p)^{j-1}
+\]
+using the return bound on the trial path. This is $O(p)$ in the chosen norm.
+
+For fixed small $\eta$ and sufficiently small $p$ the map $\xi\mapsto \xi-\mathcal L^{-1}\mathcal F(\xi)$ therefore sends the closed ball into itself. It is continuous in the product topology. Household choices are continuous at each fixed date by Section~\ref{exist} and integrable domination, since the trial paths satisfy uniform price and return-product bounds. The geometric series for the inverse has uniformly small tails on bounded sets, with each finite sum using finitely many coordinates per output. Apply Brouwer to the first $N$ coordinates with subsequent inputs set to zero. Along a diagonal subsequence the fixed points extended by zeros converge coordinatewise in the ball, giving a fixed point of the full map. This clears all dates.
+
+The constructed capitals converge geometrically. In the reference economy every late spell depends on finitely many nearby capitals and so converges to the designated steady spell. The same coupling bounds the $W_1$ distance from its law by a quantity tending to zero. This proves the claimed convergence without using S.
+
+Every phase of a periodic equilibrium already lies in the trapping interval, as does every subsequential limiting law. If D holds, take any equilibrium and restart at any sufficiently late date. Its continuation must be the converging one just constructed. This gives G and therefore S.
+\end{proof}
+
+\section{Counting cycles and testing determinacy at every phase}
+\label{sec:perioddegree}
+A periodic orbit can be difficult to locate directly even when a local calculation forces its existence. We first count all price vectors with a prescribed period, allowing smaller least periods. We then relate their local indices to global dynamic uniqueness. Counts of equilibria by index are known for exchange economies (Dierker, 1972); here the count concerns periodic prices with uninsured earnings risk. Throughout this section suppose
+$\alpha/(1-\alpha)<J_*$, in particular allowing every strictly positive transition matrix with nonconstant earnings.
+
+\subsection{An index formula for arbitrary periods}
+For $p\ge1$, let $k=(k_0,\ldots,k_{p-1})$ be a positive vector of trial capitals, continued periodically in both directions. Write $R_j=F'(k_j)$ with $F$ as in Section~\ref{limit}, and use the associated wages. Define
+\[
+ \Omega_p=\{k>0:\ \textstyle\prod_{j=0}^{p-1}\beta R_j<1\}.
+\]
+Let $A_j(k)$ denote mean incoming assets in the periodic household law at these exogenous prices, in goods units. Define the residual $f_p(k)=k-A(k)$. For an isolated zero, its index is the local Brouwer degree, equal to $\operatorname{sgn}\det Df_p$ at a smooth nonsingular zero.
+
+\begin{theorem}[An index count of periodic prices]\label{thm:perioddegree}
+The periodic law defining $A$ exists, is unique and depends continuously on $k\in\Omega_p$ in $W_1$. All competitive $p$-periodic capital vectors are in $\Omega_p$. The zeros of $f_p$ correspond exactly to periodic equilibria. Their set is compact in $\Omega_p$, and the total Brouwer degree of $f_p$ about zero is $+1$. In particular if all zeros are nonsingular, their signed count is one. Under S for an odd prime $p$, if all zeros are nonsingular, every nonconstant $p$-cycle requires another distinct orbit of opposite index.
+\end{theorem}
+
+\begin{proof}
+\textbf{Household response.} Put $g_j=(\beta R_j)^{1/\gamma}$. Finite planning converges at these prices by the argument of Section~\ref{exist}, since the discounted return products are bounded uniformly on compact subsets of $\Omega_p$. The saving rules are increasing and $R_j$-Lipschitz in incoming assets. If $\prod R_j<1$, their compositions over a period are strict contractions. Otherwise $\prod(g_j/R_j)<1$ and the sums
+\[
+ B_j=1+\sum_{n\ge1}\prod_{i=1}^n(g_{j+i}/R_{j+i})
+\]
+are finite. Backward induction from terminal cash gives consumption slope at least $1/B_j$ in cash, since the conditional power mean increases at least by any common positive increment, and $B_j=1+(g_{j+1}/R_{j+1})B_{j+1}$. More explicitly, before clipping, required cash for saving $s$ is $s$ plus next conditional mean consumption divided by $g_{j+1}$. Its lower slope is $1+R_{j+1}/(g_{j+1}B_{j+1})$. Inversion gives the claim, also on the clipped part. Thus the product of saving slope bounds is at most $\prod R_j(1-1/B_j)=\prod g_j<1$. Each contraction proof works on a neighborhood of its trial vector. Starting from zero in the remote past on a stationary shock chain now gives existence, uniqueness and continuity by uniform geometric approximation on such neighborhoods. This proves the assertions about $A$.
+
+\paragraph{The homotopy.} Let $\bar A=p^{-1}\sum_j A_j$, $0\le\lambda\le1$, and consider zeros of
+\[
+ k_j-\lambda A_j-(1-\lambda)\bar A=0 .
+\]
+The mean of $k$ equals $\bar A$. For $\lambda>0$ we have
+$R_j A_j=[R_jk_j-(1-\lambda)\bar A R_j]/\lambda$,
+increasing in $k_j$ at a given $\bar A$. At a minimum of $k$, both $A_j$ and $R_j A_j$ are minimal. Thus aggregate consumption satisfies
+\[
+ g_j C_{j-1}\le C_j=R_j A_j+w_jL-A_{j+1}\le C_{j-1}.
+\]
+The first inequality is integrated Euler. The last uses the ordering of both incomes and holdings. Therefore $\min_j k_j\ge K_*$, where $F'(K_*)=1/\beta$. For $\lambda=0$ the capital vector is constant and the same bound holds.
+
+There is a uniform upper bound as well. With $Y(k)=A k^\alpha L^{1-\alpha}$ denoting output, the sequences $R_j$ and $A_j$ are oppositely ordered, so $\sum_j R_j A_j\le\bar A\sum_j R_j$. Since $\sum_j R_j k_j=\lambda\sum_j R_j A_j+(1-\lambda)\bar A\sum_j R_j$, one has $\sum_j R_j A_j\le\sum_j R_jk_j$. Summing the budgets yields $\delta\bar A\le p^{-1}\sum_jY(k_j)\le Y(\bar A)$. For $\delta>0$ this bounds $\bar A$ and all individual coordinates. If $\delta=0$ and $\bar A$ diverged, then $A_{j+1}\le R_* A_j+O(\bar A^\alpha)$ because $k_j\le p\bar A$. Starting at a maximum and iterating this inequality backwards for the fixed number of phases forces every $A_j$, hence every $k_j$, to diverge. But then every $R_j\to1$ and the saving slope bounds above converge to $\beta^{1/\gamma}<1$. This gives $A_{j+1}\le r A_j+O(\bar A^\alpha)$ with $r<1$ uniformly, contradicting divergence after summation.
+
+If zeros approached the boundary of $\Omega_p$, the minimum-capital bound would force convergence to the constant vector $K_*$. Along such a subsequence the phase laws are tight by the mean bound. Finite planning and continuity pass the household transition equations to their weak limits as in Section~\ref{limit}. Their phase average is invariant at the critical price and has mean at most $K_*$ by lower semicontinuity. Section~\ref{sec:stat} excludes this under our strict odds assumption. For an actual periodic equilibrium, integrated Euler first gives $\prod g_j\le1$. The same minimum argument at clearing excludes equality, proving that all such equilibria lie in $\Omega_p$.
+
+\paragraph{Degree.} All homotopy zeros thus lie inside a single relatively compact open subset of $\Omega_p$. Brouwer degree is constant along the homotopy. At $\lambda=0$ the component perpendicular to constant vectors is the identity on that component. The scalar component on the diagonal is capital minus invariant demand for assets. It is negative just above $K_*$ by the strict odds inequality and Theorem~\ref{thm:stat}, and positive at large capital since $J(d)=0$. Its degree is one. Formally use a thin cylinder about the intervening diagonal segment and contract the perpendicular argument of $\bar A$ to zero, leaving the perpendicular identity unchanged. The product rule for degree gives the claim. Nonsingular zeros are isolated and hence finite by compactness. Cyclic shifts preserve local index by conjugacy. Under S and odd prime period, the single stationary index is $+1$ or $-1$ and must equal one modulo $p$. It is therefore $+1$, and the remaining indices cancel in orbits of length $p$.
+\end{proof}
+
+\subsection{A necessary sign under global determinacy}
+We first give a test using arbitrary finite atomic initial laws. Label the atoms by $i$ (several can have the same productivity). Write $b_i$ for their date-zero cash, $s_i\in[0,b_i]$ for trial savings, and $k'=\sum_i\mu_i s_i$. The induced next law has holdings $s_i$ and the usual successor probabilities. Under D, use the unique continuation equilibrium from that law when $k'>0$. Denote each atom's conditional power mean of next consumption by $M_i(s)$ and put $g'=(\beta F'(k'))^{1/\gamma}$. Consider the residual
+\[
+ \mathcal E_i(s)=s_i-\big(b_i-M_i(s)/g'\big)_+ .
+\]
+
+\begin{lemma}[The index of current savings under D]\label{lem:orientation}
+Under D this residual has index $+1$ at its unique zero, using projection onto the box for the argument of its subtracted term. If all zero savings are strict and the residual restricted to the active savings has nonsingular derivative, that determinant must be positive.
+\end{lemma}
+\begin{proof}
+The continuation depends continuously on the trial vector away from zero. Indeed local bounds from Theorem~\ref{existence} allow subsequential extraction of entire capital paths, and the continuity and fixed-date integrability argument identifies every limit as an equilibrium from the limiting finite law. D gives uniqueness. At zero the subtracted term extends to $b_i$, because $s_i\le k'/\mu_i$ and all next cash levels are $O((k')^\alpha)$ as $k'\downarrow0$. The extended term maps into the box. On a larger open box containing its closure the identity minus this map has degree one by homotopy to a constant subtracted term.
+
+A zero has $k'>0$ and gives exactly the Euler conditions at the initial date. These conditions are sufficient since continuation values are concave and their derivatives in holdings are $R'c^{-\gamma}$, one-sided at zero. For the derivative, bound the value difference between two cash levels by using the optimum at one with the current consumption adjusted by their cash difference, in both directions. Positivity and continuity justify the adjustment for small changes. The degree is therefore concentrated at the single equilibrium. At strict resets the corresponding residuals are the coordinates themselves on a neighborhood, so one can homotope their arguments in the other rows to zero without changing the local degree. Active savings are interior. This proves the determinant assertion.
+\end{proof}
+
+For the next test, replace the four numbered labels of Section~\ref{sec:five} by $0,\ldots,n$ with $n\ge2$, following the same deterministic progression to $n$, and keep the same split between $0$ and $Z$ after $n$ and the return to $0$ from $Z$. The mass of each numbered label is $m$. We test periodic solutions where $0,\ldots,n-1$ save strictly and $n,Z$ strictly reset in every phase. At such a solution the incoming holdings at $0,Z$ vanish and the remaining holdings form a vector $u\in\mathbb R^n$ with current capital $x=m\sum_i u_i$.
+
+As in Theorem~\ref{thm:saddle}, let $S(u,x_1,\ldots,x_n)$ denote the vector of current savings, using the finite suffix formulas and the indicated future capitals. These are goods units, with the current capital calculated from $u$. Attach $n-1$ free forecasts $y=(x_1,\ldots,x_{n-1})$ to the current holdings. Given the next holdings $v$ and forecasts $w$, solve
+\[
+ v=S(u,m\textstyle\sum_i v_i,w),\qquad
+ y=(m\textstyle\sum_i v_i,w_1,\dots,w_{n-2})
+\]
+for $(u,y)$. This gives a smooth backward map $B_j(v,w)$ near phase $j+1$, with subscript denoting the earlier phase. Indeed at fixed future capitals $\operatorname{sgn}\det S_u=(-1)^{n-1}$. To see this, replace $u_n$ by current capital in the input, preserving orientation. The first saving is strictly increasing in current capital through the wage, since label 0 has no assets and saving has positive slope in cash. At fixed capital the remaining rows have positive diagonal derivatives in $u_1,\ldots,u_{n-1}$ and zero off-diagonal derivatives. Moving the capital column to the front takes $n-1$ swaps.
+
+Write $F=B_0\circ\cdots\circ B_{p-1}$ for the backward return, using $F$ locally for this map. Call the phase isolated as an invariant set if the only bi-infinite $F$-orbit in a sufficiently small closed neighborhood is the phase itself. A fixed-point index is the local degree of identity minus the map.
+\begin{theorem}[The price index and the economic return, strict spells]\label{thm:indexlaw}
+At a strict spell with this isolation property, D implies that the local one-step transition on the $n$ holdings is a homeomorphism onto a neighborhood, with orientation $(-1)^{n-1}$. The periodic price index equals the fixed-point index of the forward $p$-step return on holdings. This test allows zero derivatives in the last forecast and requires no differentiability of the equilibrium transition.
+\end{theorem}
+\begin{proof}
+\textbf{Backward index.} First, independently of D, the periodic price index equals
+\begin{equation}\label{eq:invdegree}
+ (-1)^{p+n(p-1)}\operatorname{ind} F . 
+\end{equation}
+In variables $(u_j,y_j)$, phase indices modulo $p$, use the equations
+\[
+ u_{j+1}-S(u_j,m\textstyle\sum_i u_{j+1,i},y_{j+1})=0,\qquad
+ y_j-(m\textstyle\sum_i u_{j+1,i},y_{j+1,1},\dots,y_{j+1,n-2})=0 .
+\]
+Holding next coordinates fixed, the current derivative has determinant sign $(-1)^n(-1)^{n-1}=-1$. By subtracting the zero at $B_j$ and integrating this derivative along the line segment, the equations are invertible matrix multiples of current coordinates minus $B_j$ of next coordinates. The matrices can be deformed to their central values on a small neighborhood. Removing them costs sign $(-1)^p$. Successive substitutions leave identity minus $F$, with each substitution using a triangular shear and the product rule.
+
+Alternatively eliminate the forecasts in order of increasing horizon with unit diagonal. Move the $u_{j+1}$ cyclic row shift to identity at cost $(-1)^{n(p-1)}$. The remaining degree is exactly that of $f_p$. Indeed, add separate current capitals $k_j=m\sum_i u_{j,i}$ as equations with unit coefficient on capital and use them in every price formula. At fixed $k$ the holding equations, ordered by label, are triangular with unit diagonal because each spell starts at zero. Eliminating them instead leaves $f_p$ by strict comparisons and uniqueness of the periodic household law. These eliminations preserve degree, since one may use the eliminated residuals as coordinates and contract their arguments to zero in the remaining rows. This proves \eqref{eq:invdegree}.
+
+\paragraph{Orientation on holdings.} Under D let $y=\phi_j(u)$ give the forecasts of the unique equilibrium near this law. This is a continuous graph by the compactness argument of Lemma~\ref{lem:orientation}. The strict spell decisions persist over any fixed finite initial stretch by continuity of prices, consumptions and slacks. Thus the law transition $u\mapsto v$ is continuous, and locally injective because $B_j(v,\phi_{j+1}(v))$ recovers $(u,\phi_j(u))$. Invariance of domain gives a local homeomorphism, whose inverse we denote by $b_j$.
+
+At the exact phase holdings $u_*$ use Lemma~\ref{lem:orientation} on the active savings $v$. Its residual can be replaced by
+\[
+ E(u_*,v)=v-S(u_*,m\textstyle\sum_i v_i,\phi_{j+1}(v)).
+\]
+Indeed at given future prices the active Euler residual is own saving plus conditional next consumption divided by the growth factor minus current cash. It vanishes at the prescribed saving and is affine with strictly positive slope in own saving on the strict suffix. Thus this replacement only scales the rows by continuous positive factors. Since $E(b_j(v),v)=0$, integrating the derivative in $u$ as above gives a matrix of negative determinant times $u_*-b_j(v)$. The degree is $+1$, so $b_j$ and its inverse have orientation $(-1)^{n-1}$.
+
+\paragraph{Passing to the graph.} Write $G$ for the phase graph, recentered at zero. Every point with an infinite backward history under $F$ in a sufficiently small closed ball $B$ lies in $G$. Indeed this history gives forward economic decisions. The forecast shifts guarantee actual future capitals and suffix consistency. All intermediate phases preserve the strict pattern, so the terminal comparison of Section~\ref{sec:five} gives an equilibrium and D applies.
+
+We claim that $F$ and $F|_G$ have the same local fixed-point index. Take $B$ as in the isolation hypothesis, small enough for local graph invariance. Work in the open set of points whose first $k$ iterates under $F$, including date zero, are in the interior of $B$. The endpoints $F^k(x)$ of all such segments, including boundary segments, approach $G$ uniformly as $k\to\infty$. Otherwise a subsequence of endpoints would converge to a point off $G$ possessing an infinite backward history in $B$. On the boundary $\|F^k(x)-x\|$ stays uniformly away from zero for large $k$. Otherwise repeat the segments cyclically, centering each on a date hitting the boundary of $B$. The discrepancy at the join tends to zero, so a diagonal limit would give a bi-infinite orbit in $B$ through its boundary.
+
+Project vertically onto $G$ after the last iterate. This changes $F^k$ uniformly little on this domain, so the boundary separation preserves the index by straight-line homotopy. A fixed point of the projected map lies on $G$, hence is a fixed point of $F^k$ by local graph invariance, and is zero. In coordinates flattening $G$, the projected map has zero normal output. Contracting its normal argument to zero identifies its index with that on $G$. This proves equality of the two indices for all large iterates.
+
+\paragraph{Returning to a single iterate.} For clarity we give the elementary prime congruence needed here. If $f$ is continuous near a fixed point isolated for both $f$ and $f^r$, where $r$ is an odd prime, the two local indices agree modulo $r$. On a sufficiently small closed ball all the first $r$ iterates are defined and the only fixed point of either map is the center. Approximate $f$ uniformly on a neighborhood of those iterates by a polynomial map with simple fixed points for both maps. Fixed points of the approximating $r$-th iterate inside the ball must approach the center, so their full cycles stay inside for sufficiently close approximation. The nontrivial cycles contribute multiples of $r$ by cyclic invariance of $\det(I-AB)=\det(I-BA)$. At fixed points the signs agree since $1-z$ and $1-z^r$ have identical signs for real $z$, and nonreal factors pair. Homotopy invariance proves the congruence.
+
+To obtain the indicated simple approximation, first approximate by polynomials and then interpolate linearly with weight $t>0$ toward $(x_i^D)_i$ for an integer $D$ larger than the degrees and at least two. For iterate $j=1,r$ the fixed-point equations have leading terms $c(t)x_i^{D^j}$ with $c(t)\ne0$ for $t>0$. Multiply each monomial with all exponents below $D^j$ by the Jacobian determinant of these equations and reduce back to this finite list by substituting for any power $x_i^{D^j}$ using the equations. Fix a reduction order. Total degree strictly drops in each substitution, and the resulting matrix is rational in $t$. At a singular solution the vector evaluating the monomials is a nonzero left null vector when columns give the reductions. At $t=1$ the Cartesian grid of solutions of $x_i^{D^j}=x_i$ over the complex numbers gives a basis of evaluation vectors by interpolation. Their eigenvalues are nonzero since all these solutions are simple. Thus at most finitely many $t>0$ are exceptional. Applying the congruence to both maps for arbitrarily large odd primes proves the claim about the single iterate.
+
+Finally let $U$ be the forward economic return on holdings. Changing variables by this local homeomorphism and reversing the difference gives
+$\operatorname{ind} U=(-1)^{n+p(n-1)}\operatorname{ind}(U^{-1})$.
+But $U^{-1}$ is conjugate to $F|_G$. The sign equals that in \eqref{eq:invdegree}, proving the assertion.
+\end{proof}
+
+\begin{theorem}[An eigenvalue test for D on a cycle]\label{thm:degreeD}
+Assume the strict pattern and that the derivative of the backward return $F$ has no eigenvalues on the unit circle. Let $s$ count its eigenvalues outside that circle, with multiplicities. Then D requires $s\le n$. If $s=n$, D requires a positive periodic price index. If $s<n$, under D there are arbitrarily close initial laws whose unique paths leave a fixed neighborhood of the orbit in the given phase. Consequently if every $p$-periodic root, including those of smaller least period, satisfies these hypotheses with $s\ge n$, D excludes any nonconstant $p$-cycle.
+\end{theorem}
+\begin{proof}
+The local points admitting an infinite backward history under $F$ staying close form a disk of dimension $s$ near the phase. The following argument also covers a singular derivative. Write $F(a,b)=(Aa+f(a,b),Bb+g(a,b))$ on the expanding and contracting subspaces in adapted norms with $\|A^{-1}\|,\|B\|<1$. Such norms follow by rescaling Jordan chains. The nonlinear remainders have arbitrarily small Lipschitz constants on a sufficiently small ball. With $a_0$ prescribed, solve on bounded sequences $z_j=(a_j,b_j)$, $j\le0$, by the formulas
+\[
+ a_j=A^{-1}(a_{j+1}-f(z_j))\quad(j<0),\qquad
+ b_j=\sum_{k\ge1}B^{k-1}g(z_{j-k})\quad(j\le0).
+\]
+These updates contract a small closed supremum ball into itself by geometric summation. The solution depends continuously on $a_0$ and every sufficiently small backward history satisfies the formulas. The corresponding two-sided formulas, using the first update at every date, give only the zero sequence by contraction, proving isolation. On the disk the backward economic map $F$ in $a$ coordinates has derivative $A$ at zero, since the solution norm is $O(\|a_0\|)$ and the remainders vanish to first order.
+
+Under D the disk lies in the graph of Theorem~\ref{thm:indexlaw}. Invariance of domain gives $s\le n$. At equality the disk contains a relative neighborhood in the graph, so the forward economic return in disk coordinates has derivative $A^{-1}$ at zero, and index one. For $s<n$ the disk cannot contain any neighborhood in the graph. Points outside it arbitrarily near the phase must therefore leave the local neighborhood in forward economic time. Finally every price root here is isolated by the backward equations, so compactness gives a finite set. The total degree of one forces the final assertion.
+
+For use with forward calculations put $g=m\sum_i S_i-x_1$. When $g_{x_n}\ne0$ at each phase one may solve for $x_n$ and use $T(u,y)=(S,x_2,\ldots,x_n)$. This is the local inverse of $B_j$. Its derivative $J_j$ has sign of determinant $-\operatorname{sgn}g_{x_n,j}$. Indeed the augmented map $(u,y,x_n)\mapsto(S,x_2,\ldots,x_n,g)$ has determinant $g_{x_n,j}\det J_j$. Replacing the last output by $x_1=m\sum_i S_i-g$ reverses the sign. Cycling this last forecast to the front of the forecast block then gives determinant $\det S_u$ of sign $(-1)^{n-1}$. Thus with $M=J_{p-1}\cdots J_0$, $s$ counts its stable eigenvalues. As $DF=M^{-1}$ in odd dimension, \eqref{eq:invdegree} becomes
+\begin{equation}\label{eq:degree}
+ \operatorname{sgn}\left[(-1)^{(n-1)(p-1)}
+ \prod_{j=0}^{p-1}(-g_{x_n,j})\det(I-M)\right].
+\end{equation}
+\end{proof}
+
+\subsection{A second alternating orbit forced by the index}
+\begin{theorem}[A second alternating orbit with five states, computer-assisted]\label{thm:secondorbit}
+The economy of Theorem~\ref{thm:phase} has at least two distinct competitive orbits of least period two, counting an orbit and its phase reversal only once. This lower bound and S coexist on a relative neighborhood of its primitives, including economies with strictly positive transition probabilities.
+\end{theorem}
+\begin{proof}
+Spanning fails at the split after state 3. Indeed $h_0\ge\beta e_0$ and $h_Z=\beta e_Z+\beta h_0$, where $(1-\beta)Y_0>Y_Z$. Thus $h_0>h_Z$. Apply Theorem~\ref{thm:perioddegree} with $p=2$. At the three known price vectors, $n=3$ and both terminal-forecast derivatives are positive, so \eqref{eq:degree} has the sign of $\det(I-M)$. Positive rescaling of the capital coordinates used in Theorem~\ref{thm:phase} does not affect this sign. At stationarity $M=J^2$, with two real eigenvalues above one and all others strictly inside the unit circle. At each alternating vector there is just one real eigenvalue above one, with all others strictly inside. These are precisely the enclosures certified by \prog{code/certificates/comp.py}. The three indices are therefore $+1,-1,-1$. The remaining zero set has total degree $+2$. It is disjoint from the diagonal by S and must contain another orbit.
+
+For persistence choose disjoint small balls around the three known roots and a relatively compact open neighborhood in $\Omega_2$ of the remaining zero set, disjoint from those balls and the diagonal. Each of the two off-diagonal balls and this last neighborhood retain nonzero degree under small perturbations. Indeed on their compact closures continuity of the periodic household response extends to simultaneous changes of the primitives by the same local contraction argument and finite planning, with the finite-dimensional stationary shock probabilities continuous by irreducibility. For a transition with probability tending to zero, positive utility tails have uniform upper bounds as in Section~\ref{exist}, and the finite-prefix lower comparison can consume cash then wages on branches absent from the limiting tree. Thus the continuity argument also covers new positive transitions. Choose the two balls interchanged by phase reversal, so a root in the remaining neighborhood belongs to a distinct orbit. Stationary uniqueness persists by Theorem~\ref{thm:phaseopen}.
+\end{proof}
+The index supplies existence without a mesh of trial capital pairs. It does not give dynamic uniqueness at the additional orbit. D already fails at the previously certified phases.
+
+\paragraph{Locating the additional orbit.} The independent certificate \prog{code/certificates/glob_audit.py} constructs a second orbit by solving the two-dimensional price equations directly. In relative capital the center and inverse approximation for the excess of demand over supply, in the normalization of Theorem~\ref{thm:phase}, are
+\[
+ (1.021471308378913016164,\ .976186479711703699387),\qquad
+ \begin{pmatrix}
+ -144.94615 & 39.35847\\
+ -91.83204 & -12.27228
+ \end{pmatrix}.
+\]
+The spell starting at the high phase consumes all earnings at label 0. Labels 1 through 3 form an interior block with a final reset. The spell starting at the low phase keeps the original block 0 through 3. For a block from $i$ to 3 starting in calendar phase $t+i$, define $H_i=1$ and $H_j=G_{t+j}H_{j-1}$ for $j>i$, using periodic subscripts. Starting with $a=z=0$ and proceeding backwards from $j=3$ to $i$, replace $(a,z)$ by
+$((a+Y_j W_{t+j})/R_{t+j},(z+H_j)/R_{t+j})$.
+Initial block consumption is $a/z$, and the subsequent consumptions are its products with $H_j$. Forward budgets then give the market residuals.
+
+On the box of radius $10^{-12}$ the new zero saving is strict since the following label 1 consumption exceeds current label 0 earnings times next growth. All interior savings exceed $.0003$ and the other reset tests hold strictly. The center displacement is below $10^{-14}$ and the derivative row sums in absolute value are below $.01$ for the preconditioned fixed point map. This proves existence with a capital ratio above $1.046$. The calculation rounds outwards to multiples of $10^{-35}$, using degree 28 binomial expansions with errors at most $25^{-29}/(1-1/25)$ for exponents of magnitude at most one. Direct differentiation of the two price equations gives determinant signs $+,-,+$ at stationarity, the first orbit and this orbit, respectively. The residual convention reverses both rows and preserves the index. These five price vectors already account for total degree one. The count does not exclude further orbits.
+
+\subsection{An index test with changing active sets and branching shocks}
+\label{sec:changing}
+The determinant argument for the backward map relies on the particular spell structure. The index identity itself admits a wider formulation. The number of households saving positive amounts can change across phases, and shocks during a saving spell can genuinely affect future earnings.
+
+Fix a periodic equilibrium. Suppose every supported history has a zero saving within each block of $L$ dates, for some finite $L\ge2$, and every zero saving is strict. Statements about supported histories may discard null histories. At each phase keep a finite list of groups. A household entering with zero holdings is grouped by current shock. After positive saving, give each supported child of a group its own group at the next date. After zero saving pool again by the next shock. Equivalently, record the finite shock history since entry at zero. Keep positive-mass groups and their equilibrium masses, which propagate periodically by these rules. The construction is valid on the two-sided periodic household law by the reset assumption. Distinct histories may have the same wealth and current label.
+
+Let $u_j$ contain one incoming asset value for each group saving positively at the previous date. All its children share that value. Reset children enter at zero as before. Capital $k_j(u_j)$ is the sum of these values weighted by the corresponding parent masses. In a neighborhood, keep the same list and masses. Write $S_j(u_j,x_1,\ldots,x_{L-1})$ for the current active savings at the current capital $k_j(u_j)$ and future capitals $x_1,\ldots,x_{L-1}$. Use the finite household problem stopped at each branch's first prescribed reset, consuming cash there. All intervening savings are strictly positive. These choices are continuous locally by finite backward solution. The Euler comparison at a reset uses the next group's consumption and is strict on sufficiently close sequences. This description allows any fixed pattern across the phases, including an additional reset at just one phase as in the preceding certificate.
+
+\begin{theorem}[The index identity with branching and changing active sets]\label{thm:generalindex}
+Under D suppose the periodic equilibrium above is the only bi-infinite equilibrium in a sufficiently small closed neighborhood of its phase sequence in these group and capital coordinates. Then the local periodic price index equals the fixed-point index of the $p$-date economic return on the incoming asset coordinates. In particular, if every $p$-periodic equilibrium has this isolation and reset property and its economic return has index one, D excludes a nonconstant $p$-cycle.
+\end{theorem}
+\begin{proof}
+Under D the next holdings and next $L-2$ capital forecasts are continuous functions $U_j(u_j)$ and $\phi_j(u_j)$ locally, by the compactness argument of Lemma~\ref{lem:orientation}. The active and reset pattern persists over every fixed finite number of dates after taking a sufficiently small neighborhood. This follows from continuity of allocations and slacks on the finitely many relevant branches. In particular the group masses remain exactly the specified ones. If groups coincide in actual resources and shock, they take identical optimal decisions. Treating them as separate atoms in Lemma~\ref{lem:orientation} is harmless since an Euler zero forces both choices to be optimal at the same prices.
+
+For $N=rp$ use one block per date with variables $v_j=u_{j+1}$ and forecasts $y_j$ of length $L-2$. Put $D_j(v_j)=k_{j+1}(v_j)$ and $X_j=(D_j(v_j),y_{j+1})$. Use residuals in the same order as the variables
+\[
+ v_j-S_j(v_{j-1},X_j),\qquad
+ y_j-\operatorname{prefix}_{L-2}(X_j),\qquad 0\le j<N,
+\]
+with cyclic subscripts and prefix denoting the first indicated entries. In particular, forecasts are absent for $L=2$. In a small neighborhood the degree at zero of these equations equals the $N$-periodic price index. Eliminate the forecast equations in order of increasing horizon, with unit diagonal. Introduce independent capitals together with identity minus the corresponding weighted holdings. At fixed capitals the holding equations are triangular with unit diagonal when ordered by time since the most recent reset. The finite optimal choices on each spell agree along suffixes. The strict reset inequalities and the terminal comparison justify these choices on the entire periodic law. By uniqueness at periodic exogenous prices this gives the desired price residual. All substitutions preserve degree by the triangular shear and product rules. The same reasoning identifies any bi-infinite nearby zero sequence with a genuine equilibrium, using its actual prices in the bounded terminal comparison.
+
+\paragraph{Closing a long segment.} Keep $v_{-1}=v_{N-1}$ but replace $y_N$ in the last equations by
+\[
+ (1-\tau)y_0+\tau\phi_0(v_{N-1}),\qquad 0\le\tau\le1.
+\]
+Work on a product of small phase neighborhoods, repeated $r$ times. For all sufficiently large $r$ no zero of this homotopy is on its boundary. To see this, suppose otherwise along a sequence $r\to\infty$. By compactness extract a forward limit starting at date zero, including the initial holdings $v_{N-1}$. The closing equations disappear at infinity. The limit is a genuine equilibrium by the finite spell argument. Hence by D the difference $y_0-\phi_0(v_{N-1})$ tends to zero on this subsequence. Repeat the segments periodically and center each at a phase touching the boundary. Errors at every join go to zero. A diagonal limit now gives a bi-infinite equilibrium in the closed neighborhoods touching their boundary, contrary to isolation. Neighborhoods here can be chosen inside the original isolation region, since the holdings and the implied capitals determine the forecasts on any bi-infinite solution.
+
+At $\tau=1$ eliminate the forecast equations as before and introduce a separate initial holding $x$ in the first saving row with additional equation $x-v_{N-1}=0$. In reverse date order the last remaining saving row has form
+\[
+ E_j(u,v)=v-S_j(u,D_j(v),\phi_{j+1}(v)).
+\]
+For fixed $u$ it has just the nearby zero $v=U_j(u)$ and degree one there. Indeed the one-step Euler residual from Lemma~\ref{lem:orientation} at given prices is strictly increasing in own saving, since next consumption is nondecreasing in assets. It vanishes at the finite spell saving, since the next continuation up to its first reset uses the same suffix. The finite suffix comparison applies also to small changes of the trial saving at these fixed continuation prices, by strict inequalities and continuity. Thus each Euler row has the sign of the corresponding displayed row or both vanish. Straight-line interpolation preserves the zeros and the degree. Inactive rows are the identity locally.
+
+Replace $v$ in the other rows by $U_j(u)$, homotoping only those arguments. Since the unchanged row forces this equality, there are no new zeros. One can then remove that row and variable at cost degree one, by freezing its input $u$ at the central value while keeping the other rows fixed. These are local operations near the central solution. Indeed backward substitution already shows that every zero uses the economic continuation at every step and hence is the central solution by isolation. Substitution gives the correct continuation forecasts in the preceding row by the definition of $\phi$. At the end only $x-U_{N-1}\circ\cdots\circ U_0(x)$ remains. Thus for all sufficiently large $r$ the $rp$-periodic degree is the fixed-point index of the $r$-th iterate of the economic return.
+
+\paragraph{Removing repetition.} For odd prime $r$ the former degree is congruent modulo $r$ to the $p$-periodic degree. Indeed the original cyclic equations commute with the shift by $p$ blocks. On the fixed subspace they are the original one-period-list equations. Approximate equivariantly by polynomials, averaging over the shifts. To ensure simple zeros interpolate toward the coordinatewise polynomial $z_i^D-z_i$ as in Theorem~\ref{thm:indexlaw}, taking the degree larger than the approximating degrees and at least two. The same reduction proof works directly for the zero equations. On the invariant product boundary the approximation preserves nonvanishing, and likewise on the boundary in the fixed subspace. Off the fixed subspace the zeros come in orbits of size $r$ with equal index. At a fixed zero the derivative preserves the shift eigenspaces over the complex numbers. Those other than the fixed space come in conjugate pairs and contribute a positive determinant product. This proves the congruence. The ordinary prime congruence of Theorem~\ref{thm:indexlaw} applies to the economic return. The indices agree modulo arbitrarily large primes, hence agree. Finally the isolation assumption and compactness give finitely many $p$-periodic price roots, so total degree one proves the exclusion.
+\end{proof}
+
+The proof needs strict resets within bounded time, even on low-probability branches. A contraction of household assets at fixed periodic prices need not give this finite representation. Neither the identity nor the exclusion asserts index one for every economic return under D.
+
+\subsection{An index identity without any reset assumption}
+\label{sec:allindex}
+The economic transition can also be studied directly on distributions. The following extension permits infinite support, arbitrary branching and non-strict borrowing constraints. The strict discounted product in $\Omega_p$ gives local bounds on holdings.
+
+\begin{theorem}[The index identity without resets]\label{thm:allindex}
+Assume D. Fix a periodic equilibrium with capital in $\Omega_p$. Suppose that some closed phase neighborhoods in $W_1$ and capital contain no other bi-infinite equilibrium remaining there at every date. Then the local periodic price index equals the local fixed-point index of the $p$-date economic return on laws, computed on sufficiently large compact asset intervals as described below. In particular if all $p$-periodic equilibria are so isolated and are Lyapunov stable in the given phases, no nonconstant $p$-cycle exists. Thus under D a nonconstant $p$-cycle requires some $p$-periodic law, possibly of smaller least period, that is unstable or lacks the stated isolation.
+\end{theorem}
+\begin{proof}
+\textbf{Compact law spaces and the index.} Write $C(b)$ for the laws with the prescribed marginal and assets in $[0,b]$. Use the metric summing the label-conditional Wasserstein distances with weights $\pi_i$. This induces the same topology as $W_1$ there, since both induce weak convergence on these compact spaces and all masses are fixed and positive. The metric is convex under simultaneous mixtures. For open subsets relative to products of these spaces use the following elementary compact index for a continuous self-map defined near a compact isolated fixed set. Take a small relative open neighborhood of the set with no fixed points on its boundary. Project output assets to adjacent grid points with barycentric weights preserving the asset mean, separately by label. This projection is continuous, fixes the grid laws, and moves each law at most the mesh. Restrict the inputs to grid laws, a product of finite simplices. Use ordinary degree of identity minus this map, extending its argument by nearest-point retraction onto the simplices in their affine hulls. Use the preimage of the relative neighborhood under the retraction, intersected with a large bounded open set containing the simplices. Any zero must lie on the simplices. Ordinary Euclidean boxes can be included as extra factors.
+
+Here and below take meshes tending to zero by nested refinements. The resulting integers stabilize. Indeed the displacement on the compact boundary is bounded away from zero, uniformly also for a continuous homotopy without boundary fixed points. Two fine outputs can thus be interpolated on a common refinement without boundary fixed points. A map taking values in the smaller simplices has the same index on that refinement. In affine coordinates parallel and perpendicular to their affine hulls its normal residual is identity. Set the normal argument in the other rows to zero by homotopy near the fixed set. In the parallel coordinates one may replace the retracted argument by the smaller simplex retraction, interpolating the two arguments. A fixed point must be in the smaller simplices where both retractions agree. All these local calculations may be confined by excision to neighborhoods where the maps are defined. This proves stabilization, independence by common refinement, homotopy invariance and the product rule. The same argument permits enlarging an asset interval when local outputs stay inside the original interval, using grids that include its endpoint. A constant map into its neighborhood has index one. In particular no convention about densities or full-dimensional support enters this index.
+
+A useful elimination rule follows. Suppose the row for $v$ has a unique local fixed value $V(u)$ for each nearby fixed input $u$, continuous in $u$ and with row index one. Replace $v$ by $V(u)$ in all other rows, interpolating their outputs. The unchanged row forces equality, so there are no new fixed points. If the original fixed point is isolated, one may now freeze the argument $u$ of this row at its central value by interpolation. The remaining rows fix the other variables locally, hence there is no new fixed point. The product rule permits deletion of the row. The same proof applies to a block of rows.
+
+\paragraph{Uniform support and tail bounds.} Use phase subscripts modulo $p$. At the central exogenous periodic prices the contraction proof of Theorem~\ref{thm:perioddegree} gives one-step saving slope bounds $c_j$ with $\prod c_j<1$. There are positive bounds $b_j$ so large that
+\[
+ c_j b_j+\max_i w_j e_i < b_{j+1}
+\]
+with strict slack at every phase. Indeed iterate the affine recursions with an added positive constant and solve the periodic equations, increasing the constant as needed. The central phase laws belong to $C_j=C(b_j)$ by construction from the remote past. Any nearby periodic price string of any multiple length has a uniform discounted product bound on every subinterval, by a strict bound on each consecutive $p$-block. Its saving decisions therefore carry these compact intervals into the next ones, by the finite-prefix continuity of Section~\ref{exist}. This continuity is uniform on bounded starting assets for strings approaching the central prices on each fixed prefix with common positive capital bounds and discounted product bound, by subsequence extraction. No bound on the product of the raw returns is required.
+
+Under D, economic paths depend continuously at each fixed date on initial laws in $C_j$ near the central one. Indeed Theorem~\ref{existence} gives uniform path bounds, so any subsequential price limit supports the limiting initial law by household continuity, propagation and bounded assets at each fixed date. Uniqueness identifies the limit. Write $U$ for the one-step law map. Locally it carries $C_j$ into $C_{j+1}$, by the slack just established.
+
+We will also use strings composed of a finite near-periodic prefix followed by a tail. The tail interpolates between a periodic repetition of that prefix and the actual equilibrium from a nearby law in $C_0$. Interpolate the logarithms of gross returns with a single weight $\tau\in[0,1]$ throughout the tail, recovering capitals by the inverse factor formula. All capitals stay in a common positive compact interval. On each subinterval of the tail the discounted product is the geometric interpolation of the two endpoint products, hence bounded uniformly by the larger bound. Across the splice multiply the prefix and tail bounds. This proves uniform control independently of prefix length, date and weight. At every date of the prefix, prices on any fixed forward window approach the central phased prices as the neighborhoods shrink, by fixed-date continuity from the terminal law for the portion crossing the splice. Consequently the same support inclusions hold for all decisions made in the prefix, after one common shrinking. Only these decisions are used in the finite systems below.
+
+\paragraph{One-step degree with arbitrary laws.} For a current law $\mu$ near a phase and trial next law $\nu$ of positive mean, let $T(\mu,\nu)$ be the desired next law at current prices from $\mu$ and future prices from the unique equilibrium starting at $\nu$. This map is continuous locally and on compact sets with means bounded away from zero, by the same compactness argument. Its unique fixed law in $\nu$ is $U(\mu)$, since the future choices concatenate at the trial law. It has local index one. For this assertion first take a larger next asset interval containing every possible current cash level, and consider trial laws there with mean greater than $\eta>0$. The lower boundary admits no fixed point even in a homotopy to a constant law of larger mean. Indeed if the trial mean is $\eta$ and desired mean $s\le\eta$, integrated Euler and the next cash bound give
+\[
+ F(K)-\eta\le (\beta R(\eta))^{-1/\gamma}
+ \big(R(\eta)\eta+w(\eta)L\big),
+\]
+where $K$ is the current capital and $F$ denotes resources. This fails for small $\eta$ uniformly at the current laws in question. Thus the desired mean there is above $\eta$. At all other boundaries the range is inside the larger compact law space. Homotopy to the constant gives index one. Local support inclusion allows reduction to $C_{j+1}$ as above. This argument uses whole laws and does not require a lower bound on atom masses.
+
+\paragraph{Closing a long segment.} Take $N=rp$. Use variables $\mu_{j+1}\in C_{j+1}$ for $0\le j<N$, with $\mu_0=\mu_N$. The output in row $j$ is the law from $\mu_j$ after optimal current saving and the shock, using prices from the means of $\mu_0,\ldots,\mu_{N-1}$ and the interpolated tail above starting at $N$ with terminal law $\mu_N$. Work on a product of small relative open phase neighborhoods repeated $r$ times. The bounds already proved make these maps continuous with values in the respective compact law spaces, including at every intermediate homotopy parameter.
+
+At $\tau=0$ this system has the $N$-periodic price index. To see this, introduce separate trial capitals with outputs equal to the law means and use them in all price formulas. Eliminating those rows leaves the original system. Conversely at fixed trial capitals the law equations have the unique periodic solution of Theorem~\ref{thm:perioddegree}. Its laws are within the compact intervals by the support inclusions and construction from zero. For fixed $N$ this solution varies continuously and has index one, since the law map on the entire product of compact spaces can be homotoped to a constant there and the fixed point is unique. Elimination of the law block leaves the periodic price residual. All these are local statements at an isolated solution, by the assumed isolation of entire orbits.
+
+For all sufficiently large $r$ the interpolation introduces no boundary fixed point. Otherwise choose a sequence $r\to\infty$ with such points. Extract simultaneous limits at every fixed date from the beginning of the segments. The uniform product bounds and the compact supports allow passage to optimal decisions and law propagation. This gives a true forward equilibrium in the limit. Hence by D the actual equilibrium from $\mu_N=\mu_0$ and the periodic repetition of the trial prefix approach one another at each fixed forward offset. This statement concerns only their prices and follows from fixed-date continuity. Repeat the segments periodically, centering each at a date where a law touches its phase boundary. Pass to a diagonal limit at all integer offsets. Even for decisions whose future windows cross a join, the prices used in the equations and the repeated prices have vanishing differences on each fixed window by the preceding observation. Thus the limit equations again give optimal saving and propagation at every date. The resulting bi-infinite equilibrium hits the boundary of the closed neighborhoods, contrary to isolation.
+
+At $\tau=1$ introduce a separate initial law $x$ with output $\mu_N$ and use $x$ as the current law at date zero. The last row now has the form $T(\mu_{N-1},\mu_N)$. Its unique fixed value in the last variable is $U(\mu_{N-1})$. Substituting that value in earlier rows gives exactly the same problem one date shorter, since the price tail including date $N-1$ is then the equilibrium from $\mu_{N-1}$. Thus all fixed points at this endpoint follow economic paths and only the central one remains by isolation. The one-step index and elimination rule now remove the last row, then its predecessors successively, leaving the equation $x=U^N(x)$. We have proved equality of the two local indices for all sufficiently large repetitions.
+
+\paragraph{Prime repetitions.} We give the reduction to a single period for both sides. For odd prime $r$ the $rp$-periodic price degree is congruent modulo $r$ to the $p$-periodic degree. The equations commute with the shift by $p$ dates and on the fixed subspace they reduce to the shorter equations by periodic household uniqueness. For the economic return use the cyclic equations with output $U(\mu_j)$ in the $\mu_{j+1}$ coordinate. Their index equals that of the economic return iterated $r$ times by elimination. They have the same shift symmetry, preserved on repeated law grids with identical nearest-point retractions by phase. Their restriction to the fixed subspace similarly gives the shorter equations. All these indices may be localized on small repeated products, by isolation.
+
+For clarity, the congruence holds for any such finite-dimensional cyclic system with no boundary zeros on an invariant bounded neighborhood. Approximate the residual equivariantly by polynomials by averaging over shifts. Obtain simple zeros by interpolating toward the coordinatewise polynomial $z_i^D-z_i$ as in Theorem~\ref{thm:indexlaw}, using centered coordinates permuted by the shift and integer degree larger than the approximating degrees and at least two. The same monomial reduction works directly for the zero equations. The perturbations preserve the degrees in the full space and on the fixed subspace. Zeros off the fixed subspace contribute in equal-index groups of size $r$. At a fixed zero the derivative preserves the complex shift eigenspaces. All except the fixed space come in conjugate pairs contributing a positive determinant product. Thus the sign equals that on the fixed space. Passing to sufficiently fine grids gives the same congruence for the compact law index. The two single-period indices therefore agree modulo arbitrarily large primes and hence are equal.
+
+\paragraph{Lyapunov stability.} Suppose sufficiently close admissible initial laws have paths that remain arbitrarily close in $W_1$ to the central law sequence in the given phases. Take a small relative closed ball in $C_0$ about the central law. By stability it can be chosen so the paths remain inside the isolation neighborhoods and within the range where the local support inclusions apply. Thus all their laws belong to the corresponding $C_j$ by induction. On this ball convergence to the phase sequence is uniform. Otherwise some paths shifted by dates tending to infinity would stay a fixed distance away at the shifted origin. Pass to a subsequence of the same phase. Compactness on the phase sets and continuity of $U$ give a bi-infinite equilibrium in the isolation region off the central sequence, a contradiction. Hence high iterates of the economic return map the ball strictly into itself. Their index there is one by homotopy to the central law, and the only fixed point there is the central law by isolation. The prime congruence gives index one for the return itself. If all periodic roots satisfy the stated assumptions, they are isolated and finite by compactness. Total degree one gives the last assertion.
+\end{proof}
+
+The compact intervals are auxiliary for the local calculation. They are available even if other admissible initial laws have unbounded assets. Neither isolation of entire orbits nor uniform attraction has been deduced from D.
+
+\subsection{Two active dates and local convergence}\label{sec:twoactive}
+Theorem~\ref{thm:shortcycles} excludes two-cycles when any three consecutive dates include a common reset. For the three numbered labels the alternating comparison also controls arbitrary paths near the stationary price.
+
+\begin{proposition}[Two active dates and local convergence]\label{pr:twodates}
+Use the chain of Theorem~\ref{thm:long} with $n=3$, arbitrary positive earnings and arbitrary admissible production and preference parameters. Suppose S holds, labels $0,1$ save strictly and labels $2,Z$ strictly reset at stationarity. There is an interval around steady capital such that every equilibrium path eventually staying in that interval converges to the stationary equilibrium. Thus no nonconstant cycle of any period stays in that interval. Every two-sided equilibrium staying in it is stationary. These conclusions include singular last-forecast feedback and a stationary root with zero slope.
+\end{proposition}
+\begin{proof}
+Write $K^s$ for steady capital. The stationary gross return has $\beta R<1$ by the strict reset and integrated Euler. Along any sufficiently close two-sided trial capital sequence, the deterministic spells from zero and the two resets remain optimal by strict inequalities and the terminal comparison. Only finitely many adjacent prices enter the individual tests. Call these spell laws the reference laws at trial prices.
+
+Savings are uniformly contracting in incoming assets for all such price paths. If $R<1$ this follows from the gross return bound on saving slopes. If $R\ge1$, choose the neighborhood so that $\sup_t R_t$ times $q=\sup_t (\beta R_t)^{1/\gamma}/R_t$ is below one, possible since $\theta=(\beta R)^{1/\gamma}<1$. The backward induction of Theorem~\ref{thm:perioddegree} then gives a consumption slope in cash at least $1-q$ at every date. The argument uses the bound $1+q+q^2+\cdots$ and works without periodicity. Coupling on the initial label and shocks, expected absolute wealth differences thus decay geometrically. For two-sided equilibria the initial date can be sent to minus infinity with uniformly bounded mean holdings, so the actual laws must be the reference laws. For paths eventually in the neighborhood, extend the capital tail backward by steady capital. The resulting reference laws on the tail differ from the actual laws by geometrically decaying $W_1$ errors.
+
+Let $E_t$ be the resulting mean incoming holdings minus trial capital at date $t$. It is the same smooth function of the four capitals at offsets $-2,-1,0,1$ at every date. Let its differential at the steady sequence be $P(T)$ where $(Tv)_t=v_{t+1}$ and
+\[
+ P(z)=a_{-2}z^{-2}+a_{-1}z^{-1}+a_0+a_1 z.
+\]
+In particular $a_{-2}>0$. Only holdings entering label 2 depend on that initial wage. One unit of extra cash at label 0 increases terminal consumption by $\theta^2/(1+\theta/R+(\theta/R)^2)>0$ at fixed future prices, where $\theta=(\beta R)^{1/\gamma}$. This increase comes from larger incoming assets at label 2. Write $e(v)$ for the residual under a constant capital deviation $v$ close to zero. By S, Theorem~\ref{thm:stat} and $J(d)=0$, we have $v e(v)\le0$ and $P(1)=e^\prime(0)\le0$.
+
+To prove $P(-1)<0$ take alternating trial capitals $K_H=K^s+h,K_L=K^s-h$. In the notation of Theorem~\ref{thm:lowcycle} let $X_i,Y_i$ denote incoming normalized assets $Ra/w$ at labels $1,2$ in phase $i$. For opposite phases $i,j$ the two Euler equations and budgets give
+\[
+ X_i+e_1=k_iY_j+\frac{Y_j+e_2}{\zeta_i},\qquad
+ e_0=k_iX_j+\frac{Y_i+e_2}{\zeta_H\zeta_L}.
+\]
+Let $U,V$ be the derivatives at zero of $X_H-X_L,Y_H-Y_L$. Since $k_L-k_H$ and $\zeta_H-\zeta_L$ have strictly positive derivatives at zero, subtraction and differentiation give
+\[
+ U+(k+1/\theta)V<0,\qquad kU-V/\theta^2<0,\qquad k=1/R .
+\]
+If $V\ge0$, the first inequality gives $U+V<0$ since $\theta<1$. If $V<0$, the second gives the same conclusion. Now $(R_i/w_i)E_i=\mu(X_i+Y_i)-R_i K_i/w_i$ and $RK/w$ is nondecreasing. Differentiating the high-minus-low difference gives $2(R/w)P(-1)<0$.
+
+\paragraph{The linear operator.} Thus the polynomial $z^2 P(z)$ is positive at zero and negative at $-1$. If $P(1)<0$, it also has a positive root strictly below one. Since its degree is at most three there is no root on the unit circle. If $P(1)=0$, the only possible unit root is $1$, of multiplicity at most two. Write
+\[
+ P(T)=(T-I)^r Q(T),\qquad 0\le r\le2,
+\]
+with $Q$ nonvanishing on the unit circle. For $r=2$ we have $Q(1)>0$, since $z^2 P(z)$ has a negative root and a double root at one and is positive at zero.
+
+Consider periodic deviations $v$ of amplitude at most $\eta$ with clearing at every date. Use inner products and Euclidean norms over one period. By the discrete Fourier transform $Q(T)^{-1}$ is bounded uniformly in the period by the reciprocal minimum modulus of $Q$ on the unit circle. For $r=0$, Taylor expansion gives $\|P(T)v\|_2=O(\eta)\|v\|_2$, excluding nonzero solutions for sufficiently small $\eta$.
+
+For $r>0$ put $\Delta=T-I$, $w=\Delta v$. Subtract consecutive residuals. Smoothness gives $\|P(T)w\|_2=O(\eta)\|w\|_2$. Thus $\|\Delta^r w\|_2=O(\eta)\|w\|_2$ and
+$\|\Delta w\|_2=O(\eta^{1/r})\|w\|_2$, using Cauchy--Schwarz on Fourier coefficients if $r=2$. Consequently for every fixed Laurent polynomial $A$,
+\[
+ \|(A(T)-A(1))w\|_2=O(\eta^{1/r})\|w\|_2.
+\]
+Expand each residual around the constant deviation $v_t$ instead of zero:
+\[
+ 0=e(v_t)+(P(T)v)_t+
+ \sum_{h=-2}^1 b_h(v_t)(v_{t+h}-v_t)
+ +O\left(\sum_{h=-2}^1 |v_{t+h}-v_t|^2\right).
+\]
+Here $b_h$ is the difference of the relevant partial derivative at the constant deviation and at zero, with $b_h(0)=0$ and bounded derivative. We used $P(1)=0$. For any differentiable $a$ and fixed integer $h$, subtracting differences of an antiderivative around a period gives
+\[
+ \left|\sum_t a(v_t)(v_{t+h}-v_t)\right|
+ \le \tfrac12\sup_{[-\eta,\eta]}|a'|\,h^2\|w\|_2^2 .
+\]
+
+If $r=1$, multiply the expansion by $w_t$ and sum. The scalar term costs $O(\eta)\|w\|_2^2$ by the last estimate since $e'(0)=0$. The terms after the linear part satisfy the same bound by Cauchy--Schwarz and $\|w\|_\infty\le2\eta$. The linear part gives $(Q(1)+O(\eta))\|w\|_2^2$, excluding nonzero $w$.
+
+If $r=2$, multiply by $v_t$ and sum. The scalar term is nonpositive by S, and the terms after the linear part are $O(\eta)\|w\|_2^2$ by the estimate applied to $a(x)=x b_h(x)$ and the amplitude bound. But
+\[
+ \langle v,P(T)v\rangle=-\langle T^{-1}w,Q(T)w\rangle
+ =(-Q(1)+O(\sqrt\eta))\|w\|_2^2 ,
+\]
+which is strictly negative with a uniform margin for small $\eta$ if $w\ne0$. This again proves constancy.
+
+\paragraph{Arbitrary paths.} Restart a path when capital stays within $\eta$ of $K^s$. Its reference residual on this tail is absolutely summable by the coupling estimate and clearing of the actual laws. Repeat the first $N$ deviations periodically to form a test vector. Its residual $E$ has $\|E\|_1=O(1)$ uniformly in $N$, since only a bounded number of entries near the cut differ from the reference residual. For $r=0$ the previous argument now gives
+$\|v\|_2\le C\eta\|v\|_2+O(1)$
+and hence square summability of the original tail. For $r>0$, we claim $\|w\|_2$ is bounded uniformly in $N$. If it diverged along a subsequence, the estimates still hold along that subsequence after normalization. In detail, $\|P(T)w\|_2/\|w\|_2=O(\eta)+o(1)$ since $\|\Delta E\|_2\le 2\|E\|_1$. Thus $\|\Delta w\|_2/\|w\|_2=O(\eta^{1/r})+o(1)$. On multiplying the expansion by $w_t$ or $v_t$ and summing, the new residual contribution divided by $\|w\|_2^2$ tends to zero since both multipliers are bounded. The previous contradictions therefore persist for sufficiently small fixed $\eta$. Hence the original tail increments are square summable. They tend to zero, so every capital limit point solves the constant residual equation by continuity. S gives capital convergence, and the finite spell formulas and coupling give convergence of the joint laws.
+
+For a two-sided equilibrium in the same interval repeat the argument on $[-N,N]$. We obtain square summability of deviations for $r=0$, or of increments otherwise. In either case deviations tend to zero in both directions by the same constant residual argument. In these periodic tests $\|E\|_1$ now tends to zero, since the equilibrium equals the reference everywhere and all cut entries tend to zero in deviations. If any deviation for $r=0$, or any increment for $r>0$, were nonzero, its corresponding norm would stay bounded below. The normalized errors would again tend to zero, which the same estimates exclude. Thus the path is stationary.
+\end{proof}
+
+\subsection{Two distinct alternating orbits with four earnings states}\label{sec:fourindices}
+The index can reveal a second orbit even when only one has been located. We apply it to the four-state construction of Theorem~10 of Paper~1 (Atashbar, 2026b). On the first orbit capital increases by more than half the trough stock. Its output increase is only $0.3003001\%$.
+
+\begin{proposition}[Four-state orbit count, computer-assisted]\label{prop:fourindices}
+A four-state economy has S and at least two distinct competitive orbits of least period two, counting the two phases of any one orbit only once. Both orbits have capital ratio above $3/2$. These conclusions persist on a relative neighborhood containing fully positive transition matrices with partial depreciation. At the specified base point D fails at each phase of the first orbit.
+\end{proposition}
+\begin{proof}
+The primitives are $(\beta,\gamma,\alpha,\delta,A)=(.16,3,1/138,1,6.9)$. The chain follows $0,1,2,3$ in sequence, then returns to zero with probability $.99$ or stays at 3. Use the exact earnings vector constructed in Section~15 of Paper~1 (Atashbar, 2026b). It gives normalized levels near $(2.956401,.586073,.465499,.002107)$. At the critical return discounted earnings cannot be predictable. Indeed spanning would imply $h_3=h_0$ from the split, with $h_3=\beta(e_3+h_3)$ and $h_0\ge\beta e_0$, a contradiction. Thus $J_*=\infty$ and Theorem~\ref{thm:perioddegree} applies.
+
+Theorem~10 of Paper~1 gives S, robust stationary uniqueness and an alternating pair $(1,k)$ with $k=(1001/1000)^{414}$. Compute $f_2$ in units of a fixed reference wage and differentiate with respect to the two log capitals. These positive changes of scale preserve index. The bounds for the determinant are
+\[
+ \begin{array}{lcc}
+ & \text{reference wage} & \det D_{\log K} (f_2/w^{o})\\
+ \text{constant pair}&\text{stationary}&(.00047,.00048)\\
+ (1,k), (k,1)&\text{low phase}&(-.00089,-.00088).
+ \end{array}
+\]
+For clarity, at each birth phase $s$ start with zero assets. With $D_i$ the reciprocal product of the next $i$ returns and $G_i$ the product of the corresponding Euler growth factors, first consumption is $\sum_{i=0}^3 D_iw_{s+i}e_i/\sum_{i=0}^3D_iG_i$. Subsequent consumptions are $G_i$ times the first. Denote the induced assets at age $i$ by $a_{s,i}$. With $p=99/397$ the residual in phase $t$ is $K_t-p\sum_{i=1}^3 a_{t-i,i}$. Strict saving and strict resets make the formula valid at nearby price pairs. The included \prog{code/four_state/four.py} differentiates the budgets through the final zero asset, using $d\log R=(\alpha-1)d\log K$, $d\log w=\alpha\,d\log K$. At stationarity it uses the enclosure for $(\beta R)^{1/3}$ in the certificate of Paper~1, which \prog{code/four_state/first_cycle/exact_stationary_uniqueness.py} repeats here.
+
+The three indices sum to $1-1-1=-1$. The total is $+1$, so the complement of isolating neighborhoods carries degree $+2$. By S it contains no diagonal zero. Phase exchange maps the complement to itself when the neighborhoods are chosen symmetrically. This gives a second orbit, with no assertion that there are exactly two. The remaining zero set is compact and disjoint from the diagonal. Isolate it inside $\Omega_2$ away from that diagonal and the three known roots. The degree persistence argument of Theorem~\ref{thm:secondorbit} preserves its nonzero degree and the known alternating pair's local degrees. Shrink the two neighborhoods of the latter so their capital ratios exceed $3/2$ in the appropriate order. Intersect with the stationary uniqueness neighborhood of Theorem~10 of Paper~1.
+
+Finally Theorem~26 of Paper~2 (Atashbar, 2026c) gives a curve of continuations from each phase law of the first orbit. Hence this example cannot fill the open row of the table in Section~\ref{sec:intro}. The degree calculation alone does not decide determinacy at the additional orbit.
+
+\paragraph{Locating the second four-state orbit.} The two cycles differ in which households hit the borrowing constraint. On the additional orbit a household entering label 0 in the high phase saves at label 0, saves zero at label 1, then saves at label 2. Entrants in the low phase save at all three labels. Every household at 3 resets. For this orbit the certified capital intervals are
+\[
+ \begin{gathered}.98878768<K_L<.98878769,\quad
+ 1.52213800<K_H<1.52213801,\\
+ 1.53939822<K_H/K_L<1.53939823.\end{gathered}
+\]
+Thus \emph{both} ratios exceed $3/2$ and this stronger conclusion persists on a neighborhood.
+
+To reproduce the bounds, write $z_t=K_t^{1/414}$ and index low and high by 0 and 1. Then $R_t=z_t^{-411}/20$, $w_t=137z_t^3/20$ and $g_t=z_t^{-137}/5$. Use the preceding present-value formula on each segment separately, starting at zero assets and ending when saving is zero. The segments are $[0,3]$ for low-phase entrants and $[0,1],[2,3]$ for high-phase entrants. Let $F(z)$ be capital minus mean incoming assets in goods units. Use the center $z^c$, radius $r$ in the maximum norm and matrix $B$ given by
+\[
+ \begin{aligned}
+ z^c&=(.99997276450028590120,\ 1.00101528782532138198),\quad r=10^{-14},\\
+ B&=\begin{pmatrix}.000830620314&.000258726796\\
+              -.000985408577&.001957041991\end{pmatrix}.
+ \end{aligned}
+\]
+The checker \prog{code/four_state/second.py} propagates both derivatives by the product and reciprocal rules, rounding interval endpoints outward to multiples of $10^{-38}$. It verifies $\det B>0$, $\|BF(z^c)\|_\infty<10^{-17}$ and $\sup\|I-BDF(z)\|_\infty<.001$ on the box. Thus $z-BF(z)$ is a contraction into that box. Every positive saving exceeds $.25$ in goods units. At the additional reset $c_2-g_1c_1>.00006$ for the high-phase entrant. The ratio of discounted expected marginal return to current marginal utility at the wealthier label-3 atom is below $1/20$ in both phases. The other label-3 atom has the same continuation and lower consumption. These checks give household optimality by the bounded terminal comparison and the cohort masses transport exactly as on the first orbit.
+
+The derivative determinant of $F$ is positive throughout the box. This orbit and its reversal therefore contribute $+2$. With the stationary point and the first orbit the total is one, as required. Further orbits of offsetting index are possible. Strict choices and nonzero local degree preserve the additional orbit under small changes of primitives, using the same continuity argument as above.
+\end{proof}
+
+\paragraph{What each argument proves.} Stationary uniqueness, the first orbit and their persistence are Theorem~10 of Paper~1, and the failure of D at the phases of the first orbit is Theorem~26 of Paper~2. The degree argument uses the first of these results and the signs of three determinants, which \prog{code/four_state/four.py} encloses. It proves that a second alternating orbit exists. It does not give its position, its capital ratio or its saving pattern. The direct enclosure in \prog{code/four_state/second.py} proves the existence of an alternating orbit without the degree argument. It places the orbit in the stated box, establishes the strict savings and strict resets, and bounds its capital ratio between $1.53939822$ and $1.53939823$. As the ratio on the first orbit is $k=1.51254\ldots$, the two orbits are distinct, also after a reversal of phases. That both ratios exceed $3/2$ rests on this enclosure and on the exact value of $k$. The two programs share the exact earnings vector and the interval arithmetic of \prog{code/four_state/four.py}. Neither argument shows that there are exactly two alternating orbits. In percent, capital rises from trough to peak by $51.25$ on the first orbit and by $53.94$ on the second. With labor constant and $\alpha=1/138$, output rises by $.30$ and by $.31$. The neighborhood in Proposition~\ref{prop:fourindices} exists, but no radius is given.
+
+\paragraph{Why a finite list of wealth atoms cannot survive full support.} Suppose every transition probability is positive and a nonconstant capital cycle has finite joint support in each phase. Write $m_t$ for the largest asset and $b_t$ for its total mass. Each $m_t>0$ by clearing. At a given label, saving is strictly increasing wherever the smaller wealth saves positively. Equal positive choices would force identical consumption by the Euler equality, contrary to the budgets. Every label occurs at $m_t$ by full support. Thus only households at $m_t$ can replenish $m_{t+1}$ and $b_{t+1}\le b_t$. Periodicity forces equality, so every top household saves the next maximum. Their Euler equalities for the vector $X_t$ of marginal utilities at the maximum give
+\[
+ X_t=\beta R_{t+1} P X_{t+1}.
+\]
+Over a full period this contradicts $\prod_j\beta R_j<1$ by the supremum norm. In fact a finite law in one phase propagates to every other phase. Every fully positive perturbation supporting either orbit therefore has infinitely many wealth values at every phase. The same argument applies to any nonconstant capital cycle, since entry into a minimum from a larger predecessor implies $\beta R<1$ there and hence at every phase.
+
+\section{Resolving exceptions in the stationary count}\label{sec:ties14}
+\subsection{One-sided slopes at all interior prices}
+\label{sec:ties}
+A switch at the borrowing constraint can make the two derivatives of the saving curve different. This is not by itself an obstacle to a finite decision.
+
+\begin{theorem}[One-sided slopes and the stationary count]\label{thm:ties}
+For every $d<R<R_*$, both one-sided derivatives of $J$ exist and are finite, with $J'_-(R)\le J'_+(R)$. In fact $J$ is locally semiconvex, meaning that adding a sufficiently large positive quadratic makes it convex on any compact interior interval. The stationary count procedure applies also to roots with kinks whenever both one-sided slopes have the same strict sign. In particular, away from the critical endpoint, exceptional target levels are confined to the images of prices where $0\in[J'_-,J'_+]$.
+\end{theorem}
+\begin{proof}
+Use the common stationary histories, return Lipschitz bounds and notation $D_s,V_s,W_s,G_s$ of Theorem~\ref{thm:shortintervals}. All the bounds there hold without differentiability. At the fixed return there are strict resets arbitrarily far in the past almost surely. This follows from the block argument there, which uses only levels.
+
+\paragraph{An ordering on limiting secants.} Use standard increasing-return orientations for both one-sided derivatives. At any tied node $a_{s+1}=g_s=0$, a limit of right difference quotients taken from the fixed price must have
+\[
+ D_{s+1}^+\ge0,\qquad G_s^+\ge0,\qquad D_{s+1}^+G_s^+=0.
+\]
+For limits of left quotients both signs reverse and the product is again zero. At all untied nodes the derivative of the strictly inactive variable vanishes. These limits exist along subsequences, simultaneously at all dates and on all finite future branches of the given history, by boundedness and a countable diagonal extraction. The linearized equations in Theorem~\ref{thm:shortintervals} hold by ordinary scalar differentiation along a converging subsequence. Continuation decisions are functions of the past shock history and all next states with positive probability are included.
+
+Consider another limiting secant with only the two restrictions
+$D_{s+1}G_s\le0$ and $a_{s+1}G_s+g_sD_{s+1}=0$.
+For the difference from a right limit put $z_s=D_s-D_s^+$ and $w_s=W_s-W_s^+$. Whenever $z_{s+1}>0$, the slack difference $G_s-G_s^+$ is nonpositive. At a tie this follows from $D_{s+1}>0$, and at other nodes it follows from the vanishing restrictions. Starting at any $k$ just after a strict reset, $z_k=0$. Multiply by $(z_{s+1})_+$, discount by $\beta^{s-k}$ and sum in conditional expectation from $k$. The result is
+\[
+ 0\ge \E_k\sum_{s\ge k}\beta^{s-k}\gamma c_s^{-\gamma-1}
+ \big[(z_{s+1})_+-R(z_s)_+\big](z_{s+1}-Rz_s).
+\]
+Indeed $G_s-G_s^+=w_s-\beta R\E_s w_{s+1}$ and the terminal term vanishes by boundedness. The summands dominate the same expressions with the two final factors replaced by the square of the bracket, by monotonicity and the unit Lipschitz bound of the positive part. Thus $z_s\le0$ thereafter. For a left limit apply the same argument to the left limit minus the competing secant.
+
+In particular any two right limits agree, and any two left limits agree. For the pathwise extraction, start at a fixed past reset and apply the calculation on its tree. Every supported finite descendant then satisfies the comparison. Taking a countable union over reset dates proves one-sided differentiability of every dated holding almost surely. The resulting derivatives are measurable functions of the past by construction. Integration is justified by the uniform Lipschitz bound. This proves existence and ordering of the two slopes, including the derivative of the factor $R-d$.
+
+In a paired-tree limit with enlarged information, the true one-sided derivatives are still adapted and the next shock law is unchanged. The same calculation restricted to each event $g_{k-1}>0$ bounds its asset secants between the two true derivatives. Consequently two trial clearing returns collapsing to $R$ require $J'_-(R)\le0\le J'_+(R)$. Conversely, if both slopes have the same strict sign, there is a strict crossing with the two-price exclusion on a sufficiently small isolating interval at all sufficiently late stages. The compactness and counting arguments of Theorem~\ref{thm:countintervals} now apply.
+
+\paragraph{A quadratic bound on downward changes of slope.} On a compact interval as in Theorem~\ref{thm:shortintervals}, interpolate the two stationary trajectories at prices $R_1,R_2$ with weights $1-\tau,\tau$, $0<\tau<1$, on the same shocks. Use a bar for the interpolation, $R=\bar R$, and $z_s=a_s(R)-\bar a_s$. Put $E=\tau(1-\tau)(R_2-R_1)^2$,
+$\lambda_s=\gamma c_s(R)^{-\gamma-1}$ and
+$w_s=\lambda_s(z_{s+1}-Rz_s)$. Uniformly in dates, histories and weights,
+\[
+ w_s-\beta R\E_s w_{s+1}\le C_1 E\qquad\text{if }z_{s+1}>0
+\]
+for some interval constant $C_1$. In fact $u_s(R)-\bar u_s=w_s+O(E)$ by Taylor expansion about $c_s(R)$, using the Lipschitz bounds and the identity
+$\overline{R a_s}-R\bar a_s=\tau(1-\tau)(R_2-R_1)(a_s(R_2)-a_s(R_1))$.
+The same product bound applies to $\overline{R\E_s u_{s+1}}$. The true slack vanishes when $z_{s+1}>0$, while both interpolated slacks are nonnegative.
+
+Let $W$ be the essential supremum of the positive part of $w_s$ on $z_{s+1}>0$, with zero used on the complement. At any such node, $w_{s+1}>0$ implies $z_{s+2}>0$. Hence $W\le\beta R W+C_1E$. It follows that
+\[
+ (z_{s+1})_+\le R(z_s)_++C_2 E
+\]
+with uniform $C_2$. The number $N_s$ of dates since the most recent strict reset before date $s$ has a uniform geometric tail. Indeed the block length and minimum positive shock probability in the strict-reset argument can be chosen at the upper price of the compact interval with common consumption bounds. Choose $\rho>1$ sufficiently close to one for $\sup_s\E \sum_{j=0}^{N_s}\rho^j<\infty$ uniformly. Starting after that reset with $z\le0$ gives $\E (z_s)_+\le C_3 E$ whenever $R\le\rho$.
+
+For $R>\rho$ let $Z$ be the essential supremum of $(z_s)_+$, common to all dates. If $Z>0$, at nodes with $z_{s+1}$ arbitrarily close to $Z$,
+\[
+ C_1 E\ \ge\ (R-1)Z(\beta R\E_s\lambda_{s+1}-\lambda_s)-o(1).
+\]
+This uses $z_s,z_{s+2}\le Z$ and bounded $\lambda$. At these nodes the true Euler condition binds, so Jensen applied to $u^{1+1/\gamma}$ gives $\beta R\E_s\lambda_{s+1}\ge(\beta R)^{-1/\gamma}\lambda_s$. Both strict factors are bounded away from their equality cases on this range, proving $Z\le C_4 E$.
+
+Thus $S(R)\le\overline{S}+C_5 E$ throughout the compact interval. The Lipschitz bound on $S$ gives the same estimate, with a changed constant, for $J$. This is precisely semiconvexity. In particular the slope can jump at only countably many prices, since after addition of a quadratic the one-sided slopes are monotone.
+\end{proof}
+
+\subsection{How many rational calibrations can remain undecided?}
+\label{sec:thin}
+A set of length zero can contain every rational number. The slope result gives a stronger conclusion, with a bound on the number of possible exceptions even on exact rational grids. For a twice continuously differentiable function of one variable, that the critical values have zero Hausdorff measure in dimension $1/2$ is a case of a theorem of Dubovitskii and Federer (stated as Theorem~B in Haj\l asz, Korobkov and Kristensen, 2017). The functions here can have kinks, and semiconvexity takes the place of the second derivative.
+
+\begin{theorem}[A square-root bound on unresolved parameters]\label{thm:thin}
+In Theorem~\ref{thm:countintervals}, for either variable, the unresolved set can be covered in finite time by intervals $I_j$ with
+\[
+ \sum_j\sqrt{|I_j|}<\varepsilon .
+\]
+In particular the limiting unresolved set has zero Hausdorff measure in dimension $1/2$. On any compact subinterval of the parameter domain avoiding the equality $t=J_*$, only $o(\sqrt n)$ points of the grid $j/n$ can remain unclassified at every stage. For positive transitions and nonconstant earnings the qualification about equality is automatic. The share covering assertion extends to the approximation setting of Theorem~\ref{thm:finiteoracle} under its nonspanning promise.
+\end{theorem}
+\begin{proof}
+First work on a compact interval of interior prices. Let $f$ be the implied parameter as a function of price. For varying share use $f=J/(1+J)$. For varying depreciation use $f=1-R+tL/S(R)$ on compact intervals where $S>0$. In the first case $f$ is semiconvex. In the second it is semiconcave, meaning $-f$ is semiconvex. Indeed $S$ and $J$ are Lipschitz and semiconvex there, and one applies the increasing twice differentiable functions $u/(1+u)$ and $-tL/u$, respectively, on their compact ranges. Taylor's formula bounds the interpolation error by a constant times the squared price difference times the product of the interpolation weights.
+
+Change the sign of $f$ if necessary. Let $E$ be the closed set where its left and right slopes bracket zero. These are precisely the potential interior exceptions from Theorem~\ref{thm:ties}, by differentiation of the two parameter formulas. For some constant $C$, $f(R)+CR^2$ is convex. At each $x\in E$ the supporting slope $2Cx$ is available for that convex function. Applying the supporting inequalities in both directions gives
+\[
+ |f(x)-f(y)|\le C|x-y|^2\quad(x,y\in E).
+\]
+The stronger estimate below is useful when $E$ itself has positive length. Since $f$ is Lipschitz and its derivative vanishes almost everywhere on $E$, its increment between $x,y\in E$ is the sum of increments across the complementary gaps between them. Each gap has endpoints in $E$. Therefore
+\[
+ |f(x)-f(y)|^{1/2}\le \sqrt C\sum_{G\subset(x,y)} |G|,
+\]
+where $G$ ranges over those gaps.
+
+Remove any finite selection of gaps in the hull of $E$. In each remaining component the square root of the diameter of the image of $E$ is bounded by $\sqrt C$ times the remaining gap length in that component. The total of these bounds tends to zero as the finite selections exhaust the gaps. This proves the covering assertion for $f(E)$. For the grid bound, choose one preimage in $E$ per grid value in the image, in increasing order of preimage. Consecutive points in a component use at least $1/\sqrt n$ of the square-root bound, on disjoint price intervals. Hence the count is at most the number of components plus $\sqrt{Cn}$ times the remaining gap length. Divide by $\sqrt n$, let $n$ grow and then exhaust the gaps. Empty sets and singletons satisfy both conclusions directly.
+
+For the local grid statement, the relevant roots stay on a compact interior price set. At the critical endpoint this follows from Theorem~\ref{thm:stat} and avoidance of $t=J_*$. At the lower endpoint, a convergent sequence with $R-d\to0$ contradicts the positive lower bound on the target, since supply stays bounded on price sets separated from $R_*$. For varying depreciation, $S(R)\ge tL/R_*>0$ at a root, so finitely many compact intervals of positive supply suffice. The local grid statement follows by a finite union.
+
+For the algorithmic statement, run the count tests in stages, accepting certificates on open parameter intervals, retaining earlier ones. Every target outside the potential exceptional images and the endpoint equality has such a neighborhood. Indeed the closed diagonal test of Theorem~\ref{thm:finiteoracle} obeys the two secant inequalities of Theorem~\ref{thm:ties}. Its eventual infeasibility on small isolating intervals persists by compactness. The sign bounds have strict slack. When the spanned critical tail must be excluded from above, keep the drift certificate fixed and shorten the tail so the demand comparison has uniform positive slack all the way to the critical limit. This persists under either parameter change. One can enumerate rational open intervals and check the certificates uniformly on their closures by quantifier elimination. For varying $d$ the isolating price boxes are taken strictly above all those $d$ values.
+
+The remaining closed subset of $[0,1]$, keeping both endpoints if needed, shrinks to a compact set contained in the countable union of the images just considered, together with at most the endpoint equality and the domain endpoints. Each can be covered at arbitrarily small square-root cost, assigning summable budgets and enlarging to open rational intervals. Compactness gives a finite subcover. Enumerate such finite covers alongside the decisions and test containment of the current undecided set. The exact cost comparison is algebraic. Nested compactness proves termination. The same argument works with refinable bounds in Theorem~\ref{thm:finiteoracle}, since only robust exclusion on the closed diagonal and strict signs are needed. The assertion gives no stopping stage for an individual exceptional point.
+\end{proof}
+
+\paragraph{Implementation.} For the positive rational transition matrices of \prog{code/tools/share_cover.py}, the program \prog{code/tools/sqrt_cover.py} retains all successful tests. It splits only unresolved share cells and uses the same price searches. The proof of eventual coverage there applies also to the same-sign kink crossings by Theorem~\ref{thm:ties}. At mesh $1/N$, let $i_1<\cdots<i_m$ be the unresolved cell indices. Group them in order, allowing a group to span resolved cells. For the first $j$ indices the least rounded cost is
+\[
+ D_0=0,\quad
+ D_j=\min_{1\le k\le j}\left\{D_{k-1}
+ +N^{-3}\left\lceil\sqrt{(1+i_j-i_k)N^5}\right\rceil\right\}.
+\]
+The group cost rounds up the square root of the span, with total rounding error at most $N^{-2}$. Take a finite open cover of the limiting unresolved set with strict budget slack. Merge overlapping intervals, which cannot increase the cost. Eventually every unresolved closed cell lies inside one component by nested compactness. The program can use those groups and therefore stops. Its output consists of successive certificates, read jointly. The optional stage cap can stop the run early with an inconclusive cover.
+
+\subsection{The exceptional critical-price curve}
+\label{sec:tiedcritical}
+Suppose earnings are nonconstant and discounted earnings are spanned at $R_*$. Write $S_*=H-\pi h>0$, $C_*=(R_*-1)H$, $\kappa=1/(\gamma R_*)$ and $\varepsilon=R_*-R$. At $t=J_*$ the critical law is unique. The obstacle to counting all equilibria is that ordinary mean bounds need not exclude a sequence of additional prices approaching the endpoint. The next result treats the first-order behavior at precisely this tie.
+
+\begin{theorem}[Saving near a spanned critical price]\label{thm:tiedcritical}
+For every positive curvature there is a finite constant $\mu$, independent of $d$ and $\alpha$, such that
+\[
+ S(R)=S_*+\varepsilon\mu+o(\varepsilon),\qquad
+ \lim_{R\uparrow R_*}\frac{J(R)-J_*}{R_*-R}
+ =\frac{(R_*-d)\mu-S_*}{L}.
+\]
+For algebraic primitives and rational curvature, $\mu$ can be enclosed to arbitrary accuracy by a terminating procedure. At $t=J_*$, if the displayed slope coefficient is nonzero, the sign of the stationary excess on a left neighborhood of $R_*$ has a finite certificate. Hence the stationary count terminates at such ties whenever all interior roots have two strict one-sided slopes of common sign. A positive coefficient alone certifies failure of S.
+\end{theorem}
+\begin{proof}
+\textbf{Scaled wealth and its tails.} Use a stationary household at $1<R<R_*$. Put
+\[
+ b=a+h_i,\quad X=(b-H)/\varepsilon,\qquad
+ Y=(c-C_*)/\varepsilon=RX+h_i-H-X',
+\]
+where a prime denotes the next date. Recall that $h_j=(Ph)_i$ on all supported edges from $i$, so $X'$ is known when saving. We first prove a uniform, effectively certifiable second-moment bound for $X$ near the endpoint.
+
+The arithmetic-mean Euler inequality gives $\E_s c_{s+n}\ge\theta^n c_s$. Discounting the budgets $c+b'=Rb+\varepsilon h_i$ at $R$ and using $b'\ge0$ yields
+\[
+ c\le (R-\theta)\left(b+\frac{\varepsilon H}{R-1}\right),\qquad
+ X'\ge\theta X-\frac{1-\theta}{\varepsilon}H+h_i-\frac{R-\theta}{R-1}H .
+\]
+Thus $(X')_-\le X_-+C_0$ with a common constant on a sufficiently small left neighborhood. At every visit to a label with $h_i=H$ one has $X\ge0$. The stationary backward waiting time to this set has a geometric tail by finite irreducibility. An effective bound follows by choosing a finite block length allowing a visit from every label and taking the least positive probability of the chosen paths in the reversed chain. This bounds $\E X_-^2$.
+
+For the positive part use the finite lower consumption rules $f^n$ and implied upper bounds $B_i^n$ of Theorem~\ref{thm:countintervals}, with its small variable now denoted by $\varepsilon$. For fixed $n$ and $B>H$ there is a finite $A_n>0$ such that
+\[
+ f_i^n(b-h_i)\ge (R-\theta)b+\varepsilon Z_i^n-O(\varepsilon^2),
+ \qquad H+A_n\varepsilon\le b\le B.
+\]
+Here $Z_i^n$ is from Section~\ref{sec:stat}. To verify the shrinking cutoff, start with $A_0=0$. In the next inversion let $b'$ be its proposed next transformed wealth. If $b'<H+A_n\varepsilon$, the budget gives the asserted lower bound as soon as
+\[
+ \theta (H+A_{n+1}\varepsilon)+\varepsilon(h_i-Z_i^{n+1})\ge H+A_n\varepsilon ,
+\]
+which holds upon choosing $A_{n+1}$ sufficiently large. Otherwise $b'\ge H+A_n\varepsilon$, and for positive saving the power-mean expansion in Section~\ref{sec:stat} gives the bound directly. The expansion is uniform because $b'$ is bounded by the budget, and the common leading consumption stays bounded away from zero. One may use the induction hypothesis on a larger fixed box for $b'$. Zero saving gives $b'\le H$ and is handled by the budget. Taking the maximum with $f^0$ preserves the bound.
+
+Take $B$ larger than the limiting support bound from Theorem~\ref{thm:countintervals}. Choose $n$ with $\pi(h-Z_*^n)<\kappa H/4$. On the stationary support and $X\ge A_n$,
+\[
+ X'\le\frac{B_i^n(b)-H}{\varepsilon}
+ \le X+h_i-Z_{*,i}^n-\frac{\kappa H}{2}
+\]
+for small $\varepsilon$, since $\theta X\le X$. For $X<A_n$ the same first upper bound is bounded above uniformly by the coarse affine bound from that theorem. Solve
+\[
+ (I-P)v=h-Z_*^n-\mathbf1\pi(h-Z_*^n).
+\]
+The upper increments corrected by $v_j-v_i$ have conditional mean below $-\kappa H/4$ at high wealth and can be replaced there by bounded upper increments. Expanding a cubic shows that for some constants $c_1,c_2>0$, with $\Phi_i(X)=(X+v_i)_+^3$,
+\[
+ \sum_jP_{ij}\Phi_j\left(\frac{B_i^n(b)-H}{\varepsilon}\right)-\Phi_i(X)
+ \le c_1-c_2 X_+^2,\qquad h_i\le b\le B .
+\]
+Indeed at large $X$ the quadratic coefficient is at most $-3\kappa H/4$ and the remaining terms are $O(1+X)$, while below a fixed cutoff the positive part of the left side is uniformly bounded. At each fixed $\varepsilon$ the support is bounded. Stationarity and monotonicity of the potentials therefore give $\E X_+^2\le c_1/c_2$.
+
+For the effective version search over rational cutoffs, $B,c_1,c_2,C_0$, integers $n$ and algebraic vectors $v$, checking the support, lower-tail increment and displayed cubic inequalities by real closed field elimination for all prices in the proposed neighborhood. The proof supplies strict choices or permits enlargement of the bound constants. Thus the search halts. Write $M_2$ for a resulting bound on $\E X^2$.
+
+\paragraph{The limiting complementarity system.} For $u=c^{-\gamma}$ define
+\[
+ U_\varepsilon=\frac{C_*^{-\gamma}-u}{\varepsilon\gamma C_*^{-\gamma-1}},
+ \qquad
+ G=\beta R\E_s U_\varepsilon'-U_\varepsilon+\kappa C_* .
+\]
+The Euler inequality says $G\ge0$ with equality at positive saving. Since $c\ge m$ and $C_*>0$, $|U_\varepsilon|\le C_3 |Y|$ by the mean value theorem. Thus $X,X',Y,U_\varepsilon,G$ all have effective uniform second-moment bounds, by the budget and conditional Jensen. Extract a stationary limit along any sequence $\varepsilon\downarrow0$. On bounded sets $U_\varepsilon\to Y$ in the sense of the displayed equation. Uniform integrability passes the conditional equations against bounded continuous tests of the past and current node, including $X'$ and $G$. In the limit
+\[
+ \begin{gathered}
+ Y=R_*X+h_i-H-X',\qquad G=\E_s Y'-Y+\kappa C_*\ge0,\\
+ X'\ge0,\quad X'G=0\quad\text{if }(Ph)_i=H,\qquad
+ G=0\quad\text{if }(Ph)_i<H .
+ \end{gathered}
+\]
+Indeed the next asset is $H-(Ph)_i+\varepsilon X'$. The conditional shock law remains $P$. At nodes with $h_i=H$ we also have $X\ge0$.
+
+The stationary square-integrable system has a unique law. To see this, couple any two stationary solutions on a common two-sided shock sequence with independent auxiliary histories conditional on that sequence. This is a stationary joining. In each solution the conditional law of an observed past given all shocks depends only on shocks through the observation date, since future shocks have their prescribed conditional law. Thus both conditional equations continue to hold in the joint filtration. Writing differences as $Z=\Delta X$ and $V=\Delta Y=R_*Z-Z'$, complementarity and stationarity imply
+\[
+ 0\ge\E[Z'\Delta G]=\E[(Z-Z')V]
+   =\frac{R_*+1}{2}\E[(Z-Z')^2].
+\]
+Consequently $Z$ is constant over dates, $\Delta G=0$, and on the event $Z\ne0$ both slacks vanish, since a common positive slack would force both next holdings in scaled units to be zero. That event is invariant and observable. Taking the expectation of the slack equation on it gives $\kappa C_*\Pr(Z\ne0)=0$. This proves equality. All subsequences therefore give the same $\mu=\E X$, and uniform integrability yields the asserted expansion.
+
+\paragraph{Finite recovery of the slope and sign.} For precision we describe finite outer tests requiring no discretization of wealth. Take the joint distribution of two successive nodes $(i,X,X',Y,G)$ and $(j,X',X'',Y',G')$. Impose the pointwise limiting budgets, restrictions and moment bounds just derived. Test equality of the node marginals against all monomials through degree $N$ in the bounded coordinates $w/(1+|w|)$ of each real entry, with label indicators. Test the conditional shock law and the conditional equation for $G$ against the same list of current-node functions. For instance the latter tests have integrands $f(i,X,X',Y,G)(G-Y'+Y-\kappa C_*)$. Include $\E X$ as the quantity to be enclosed.
+
+All these finite expectations can be matched by a convex combination of at most $m_0+1$ point pairs if $m_0$ scalar integrands are retained. This elementary barycenter fact holds without compact support. The expectation belongs to the closed convex hull by separation. On a supporting face the random vector lies there almost surely, so restrict to that face and repeat. In relative interior, membership in the convex hull itself follows by approximating a small enclosing simplex. Apply Carath\'eodory's theorem. Thus each finite test and optimization of the mean up to rational accuracy is a real closed field problem.
+
+The bounds imply tightness and uniform integrability for all equations linear in unbounded entries. Moment inequalities pass by lower semicontinuity. As $N$ increases, limiting witnesses have equal marginals and the required conditional identities by polynomial approximation on the compactified coordinates. Disintegrate the pair to obtain a stationary Markov chain of nodes. The tested conditional identities then hold given the full past, with the outgoing holding carried consistently to the next node. The preceding uniqueness proof applies. Hence the possible means shrink to $\mu$.
+
+For the tail sign, use the same tests at $0<\varepsilon<1/N$ inside the certified neighborhood, with the exact scaled budgets, $U_\varepsilon$ as an additional node variable, $c\ge m$, and complementarity for $H-(Ph)_i+\varepsilon X'$. Require all level nonnegativity constraints on both nodes. Keep the same uniform moment bounds and use the exact conditional equation for $G$. The feasible means again tend uniformly to $\mu$ by the same compactness argument. For actual stationary plans the sign sought is that of $(R-d)\E X-S_*$. Therefore if the coefficient is nonzero, an eventual finite test certifies the sign on the entire tail. If it is positive, $J(d)=0<J_*$ gives at least one interior crossing in addition to the critical law. Otherwise one can count interior roots on the remaining compact region as in Theorem~\ref{thm:countintervals}. This proves the theorem.
+\end{proof}
+
+\begin{theorem}[Counting along the critical curve]\label{thm:criticalcount}
+Fix algebraic $\beta,e,P$ with spanning and positive rational curvature. Vary $d=1-\delta$ along the critical curve $t=(R_*-d)S_*/L$. For any rational $p\ge 1/2$ and $\varepsilon_0>0$, a terminating algorithm counts stationary prices on this curve outside finitely many intervals of $d$ with total $p$-cost $\sum_j|I_j|^p$ below $\varepsilon_0$.
+\end{theorem}
+\begin{proof}
+The endpoint coefficient can vanish at at most one $d$. Interior roots must have $S(R)>S_*$ and satisfy
+\[
+ d=f(R)=R-\frac{(R_*-R)S_*}{S(R)-S_*}.
+\]
+This function is locally semiconvex on the open set in question. Indeed $S$ is locally Lipschitz and semiconvex by the proof of Theorem~\ref{thm:ties}. On compact subintervals the displayed smooth function of $(R,S)$ is increasing in $S$ and has bounded derivatives up to order two on the corresponding rectangle. Interpolation and Taylor's formula therefore give the required quadratic bound. Since
+\[
+ (R-d)S(R)-(R_*-d)S_*=(S(R)-S_*)(f(R)-d),
+\]
+the interior exclusions are confined to values of $f$ with zero between its one-sided slopes. Apply the same quadratic image estimate as in Theorem~\ref{thm:thin}. The parameter endpoint $d=1$ may be included among the exceptional values.
+
+For the effective open-interval certificates use the scaled finite tests of Theorem~\ref{thm:tiedcritical} with $d$ free on the proposed rational interval. Where the limiting coefficient is nonzero a strict uniform margin holds locally since the slope enclosures are independent of $d$. For the remaining compact price range apply the paired tests and strict signs with $d$ variable on the same interval. Near the changing lower endpoint use $R=d$ with its strict negative sign and continuous extension at zero as in Theorem~\ref{thm:shortintervals}. Compactness and strict inequalities make successful neighborhoods available at all the indicated parameters. The finite-cover stopping argument of Theorem~\ref{thm:thin} applies.
+\end{proof}
+
+\paragraph{A strict endpoint reversal.} The coefficient need not have the sign suggested by monotone saving. Consider
+\[
+ \beta=d=1/2,\qquad e=(1,5/4,1/2),\quad
+ P=\begin{pmatrix}1/2&1/2&0\\0&0&1\\1&0&0\end{pmatrix},
+ \qquad \alpha=1/11 .
+\]
+Labels are $0,1,2$. Then $h=(1,1,3/4)$, $\pi=(1/2,1/4,1/4)$ and $S_*=1/16$, so the capital share is exactly critical. At every $\gamma\ge 1000$, S fails. In fact the endpoint and at least one interior return clear.
+
+To see this write $a=\kappa C_*=1/(2\gamma)$ and put
+\[
+ q=(2I-P)^{-1}(\mathbf1-h)=(1,3,6)/44,\qquad
+ Z=X-q_i-Y .
+\]
+Then $\E_s Z'=2Z-(G-a)$, so $\E|Z|\le2a$ by stationarity and $\E G=a$. At label 0, let $U$ equal the conditional mean of $q_j$ minus $q_j$, and at the other labels put $U=0$. Thus $\E_s U=0$, $|U|\le1/44$, and $\E U^2=1/(2\cdot44^2)$. As $Y'=X'-q_j-Z'$ and $X'$ is already known,
+\[
+ \E[(Y'-Y)^2]\ge 2\E[U(Y'-Y)]-\E U^2
+ \ge \frac1{2\cdot44^2}-\frac{4a}{44}.
+\]
+On the other hand $G>0$ is possible only at 0 and 2, where it implies $X'=0$. At 0 this gives $Y\ge0$. At 2 the preceding label was 1, where $G=0$ and the next label is certain. In the stationary causal limiting plan the next consumption coordinate is deterministic given the entire current history and successor label. Indeed the stationary joining proof with two copies makes all coordinates deterministic given the entire shock sequence, and conditional independence of future shocks reduces that dependence to the shock past. Thus at 2,
+$2X-1/4=Y=2X_{\rm prev}-X-a$, with $X_{\rm prev}\ge0$.
+It follows that $Y\ge-1/12-2a/3$ wherever $G>0$. If $\mu\le1/24$, then $\E Y=\mu-1/16$, and stationarity gives
+\[
+ \E[(Y'-Y)^2]=2\E[Y(a-G)]
+ \le 2a(1/24-1/16+1/12+2a/3).
+\]
+At $a\le1/2000$ this contradicts the lower bound. Therefore $\mu>1/24=S_*/(R_*-d)$, proving the assertion. The rational margins are checked by \prog{code/certificates/ties.py}. At curvature at most one the same primitives instead give a single stationary law by Theorem~\ref{thm:stat}.
+
+\subsection{A curvature threshold on the critical curve}
+\label{sec:curvaturetie}
+Spanning removes uncertainty about the discounted value of future earnings at the critical price. It need not remove uncertainty about the response of that value to a small interest-rate change. This further distinction determines whether the critical price must coexist with another one at sufficiently high curvature.
+
+\begin{theorem}[A curvature threshold at the critical price]\label{thm:mutie}
+Suppose $h$ is spanned, earnings are nonconstant and $t=J_*$. Put
+\[
+ \lambda=R_*-1,\qquad q=(R_*I-P)^{-1}(H\mathbf1-h),
+ \qquad q_0=\min_{i:h_i=H}q_i,\quad
+ \sigma_q^2=\sum_i\pi_i\operatorname{Var}_{j\sim P_i} q_j .
+\]
+Then $\mu$ in Theorem~\ref{thm:tiedcritical} is continuous and strictly increasing in $\gamma>0$, satisfies $\mu(1)\le0$, and has limit
+\[
+ M_\infty=\lim_{\gamma\to\infty}\mu(\gamma)=
+ \begin{cases}
+ +\infty &\sigma_q^2>0,\\
+ S_*/\lambda-q_0 &\sigma_q^2=0 .
+ \end{cases}
+\]
+If $M_\infty\le S_* /(R_*-d)$, the critical endpoint coefficient is strictly negative at every finite curvature. Otherwise it vanishes at exactly one curvature $\gamma_0>1$, is negative below and positive above. For $\gamma>\gamma_0$ the economy has at least two stationary prices. With algebraic fixed primitives this threshold, when it exists, can be enclosed to arbitrary accuracy by a terminating algorithm. Negative endpoint coefficients leave interior multiplicity possible.
+\end{theorem}
+\begin{proof}
+Use the stationary limiting system of Theorem~\ref{thm:tiedcritical}, with $a=\kappa C_*$, which decreases strictly as curvature increases. For two solutions on common shocks with $\Delta a>0$, put $T=\Delta X$. Complementarity gives $T'_+\Delta G\le0$. Stationarity and conditioning imply
+\[
+ 0\ge\E[T'_+\Delta G]
+ =\E[(T'_+-T_+)(T'-R_* T)]+\Delta a\,\E T'_+ .
+\]
+The first term is nonnegative since the two cross moments $\E[T'_+T]$ and $\E[T_+T']$ are each at most $\E T_+^2$ by Cauchy--Schwarz. Hence $T\le0$. Equality in means would give $T=0$ and $\Delta G=\Delta a$ almost surely, impossible since $(Ph)_i<H$ on some label of positive probability.
+
+As in the stationary joining argument, the solution can be realized as a measurable function of the shock past. Indeed two conditionally independent copies given the two-sided shock sequence agree, and future shocks reveal no further information about current decisions given past and current shocks. Along a monotone sequence of positive curvatures tending to a finite positive value, the respective $X$ variables are ordered on this common space and bounded between two fixed square-integrable solutions. They converge in $L^2$. The budgets and conditional equations in the shock filtration then give $L^2$ convergence of $Y,G$, so the limit solves the system at the limiting curvature. Uniqueness proves continuity. Monotonicity of subcritical saving in the return at $\gamma=1$ gives $\mu(1)\le0$.
+
+Write $Z=X-q_i-Y/\lambda$. The equations imply
+\[
+ \E_s Z'=R_*Z-(G-a)/\lambda,\qquad
+ \E G=a,\qquad \E|Z|\le 2a/\lambda^2 .
+\]
+With $U=\lambda((Pq)_i-q_j)$ on the transition to $j$, we have $\E_s U=0$ and $X'$ is already known. Consequently
+\[
+ \E[(Y'-Y)^2]\ge 2\E[U(Y'-Y)]-\E U^2
+ \ge \lambda^2\sigma_q^2-4a(\max_i q_i-\min_i q_i).
+\]
+
+We need a bound that is uniform as $a\downarrow0$. The present-value bound on $c$ in Theorem~\ref{thm:tiedcritical} gives $Y\le\lambda X+\kappa H$ on passing to the limit. Hence $X'\ge X+h_i-H-\kappa H$. Since $X\ge0$ whenever $h_i=H$, the geometric backward waiting-time bound gives a uniform third moment for $X_-$ at $0<a\le1$. On $G>0$, we have $X'=0$, so $Y=R_*X+h_i-H$ and $G\le a+\kappa H-Y$. Thus $Y$ is bounded above there and the negative part has uniformly bounded third moment there. This bounds $\E[GY^2]$ uniformly. It follows that $|\E[GY]|=O(\sqrt a)$ by Cauchy--Schwarz. Stationarity gives
+\[
+ \E[(Y'-Y)^2]=2a\,\E Y-2\E[GY],
+ \qquad \E Y=\lambda\mu-S_*.
+\]
+If $\sigma_q^2>0$, comparison with the lower bound gives $\mu\to+\infty$.
+
+If $\sigma_q^2=0$, set $T=X-q_i+q_0$. Now $T'$ is known before the shock, $Y+\lambda q_0=R_*T-T'$ and $G>0$ implies $T'=q_0-q_j\le0$ since $h_j=H$. The positive-part calculation at the start of the proof, with $G,a$ in place of $\Delta G,\Delta a$, gives $T\le0$. Hence $\mu\le\pi q-q_0=S_*/\lambda-q_0$. The second-moment identity for increments now implies $Y'-Y\to0$ in $L^2$ as $a\downarrow0$. Since $Z\to0$ in $L^1$, we also have $T'-T\to0$ in $L^1$. At each visit to a fixed label with $h_i=H,q_i=q_0$, we have $T=0$. Looking back any fixed number of dates, telescoping bounds $\E|T|$ on the event of a visit in this window by the window length times $\E|T'-T|$. On the complement the uniform negative moment bound and the geometric waiting tail make the expectation arbitrarily small as the window grows. Thus $\E T\to0$, proving the asserted limit.
+
+The sign conclusions follow immediately. In the finite-threshold case enumerate pairs of rational curvatures no farther apart than the required accuracy, testing strict opposite signs by increasingly accurate enclosures of $\mu$ in parallel. Continuity and strict increase ensure termination without testing equality at any particular curvature.
+\end{proof}
+
+\subsection{Stationary uniqueness on the critical curve}
+\label{sec:curveS}
+The preceding threshold concerns the behavior immediately below the critical price. A second threshold allows competitors at \emph{any} price.
+
+\begin{theorem}[A curvature threshold for stationary uniqueness]\label{thm:curveS}
+Keep $t=J_*$, spanning and genuine one-step earnings risk. For each $d\in[0,1)$ there is a finite $\gamma_c(d)>1$ such that S holds below $\gamma_c$ and fails above it. At $\gamma_c$ the endpoint coefficient in Theorem~\ref{thm:tiedcritical} is nonpositive. If it is negative, S also fails at $\gamma_c$. If the coefficient has a zero $\gamma_0$, then $\gamma_c\le\gamma_0$.
+
+With algebraic fixed primitives, $\gamma_c$ admits arbitrarily accurate certified enclosures. For any rational curvature the strict-sign procedure below decides S except possibly at $\gamma_c$. Conversely for fixed rational curvature, varying $d$ along the curve leaves at most one $d$ undecided for S, and an interval of any prescribed positive length containing all exceptions can be produced in finite time.
+\end{theorem}
+\begin{proof}
+Write $S_\gamma(R)$ for stationary supply and define
+\[
+ B_\gamma(R,d)=
+ \frac{(R-d)S_\gamma(R)-(R_*-d)S_*}{R_*-R}
+ =(R-d)\frac{S_\gamma(R)-S_*}{R_*-R}-S_* .
+\]
+Use its endpoint extension $(R_*-d)\mu(\gamma)-S_*$ at $R_*$ and the value $-S_*$ at $R=d$. This function is jointly continuous. In the interior this follows by squeezing with the finite stationary bounds in Section~\ref{sec:stat}, which are jointly continuous and arbitrarily accurate at each fixed point. Near zero the elementary support bound suffices. To justify continuity at $R_*$ with curvature varying, note first that $S_\gamma(R)$ is nondecreasing in curvature, strictly increasing from any positive supply. Indeed increasing curvature increases $\theta$ strictly and decreases the power mean weakly by Jensen's inequality. Induction from terminal cash in the consumption inversion therefore decreases consumption weakly. At any positive saving by the lower-curvature household, Euler equality forces a strict fall in consumption at the same assets. Coupling on common stationary histories and using monotonicity in assets proves the supply assertion. Now the difference quotient in the second expression is nondecreasing in curvature as well. Sandwiching between two nearby fixed curvatures and using continuity of $\mu$ proves the joint endpoint claim.
+
+Let $b(\gamma,d)=\max_{d\le R\le R_*}B_\gamma(R,d)$, continuous by compactness. When $b<0$ only the critical price clears. When $b>0$ the strict negative sign at $d$ gives another price. For $b=0$, S fails exactly if the maximum is attained below $R_*$. Whenever $b\ge0$, any maximizer is either the critical endpoint or has $S_\gamma(R)>S_*$. Hence increasing curvature strictly raises the maximum by Theorem~\ref{thm:mutie} and the supply comparison. Decreasing $d$ also raises it strictly, by the second expression for $B_\gamma$ and $\mu>0$ if the endpoint maximizes at a nonnegative value. In particular for either varying parameter there can be at most one zero of $b$. At curvature one, $S_1(R)\le S_*$ and $\mu(1)\le0$, giving $b<0$.
+
+To see that $b>0$ eventually in curvature, choose $1<R<R_*$ such that $(RI-P)^{-1}e$ takes distinct values on two successors of the same label. This is possible since their difference is rational in $R$ with nonzero leading coefficient at infinity, by choosing two successors with different earnings. At this fixed return $S_\gamma(R)\to\infty$ as $\gamma\to\infty$. Otherwise along a subsequence of bounded stationary means there is a stationary weak limit on finite windows, of finite mean. Conditional on any supported edge $i\to j$, the Euler inequality gives
+\[
+ c'\ge(\beta R P_{ij})^{1/\gamma}c .
+\]
+Thus the limit satisfies $c'\ge c$ almost surely, forcing equality by stationarity. Budgets and conditional transition probabilities pass to the limit as in Section~\ref{sec:stat}. Since $R>1$, unrolling the budget in conditional expectation gives $a+[(RI-P)^{-1}e]_i=c/(R-1)$, as stationarity removes the discounted terminal holding. Applying this at the next date contradicts the choice of $R$ because saving is chosen before that shock. This proves the divergence. The claims concerning the unique zero $\gamma_c$ now follow by continuity and the sign comparisons.
+
+For rational curvature and algebraic fixed data, $b>0$ has a finite certificate at some rational interior price by strictness and the stationary bounds. If $b<0$, the scaled tests in Theorem~\ref{thm:tiedcritical} certify the strict negative tail, and the remaining compact interval admits a strict sign certificate by finite subdivision. Thus simultaneous searches for the two signs terminate unless $b=0$. Enumerate pairs of rational curvatures with the prescribed spacing or less and search in parallel for opposite signs in increasing order. The same procedure works in $d$ with the sign order reversed, allowing dummy endpoints just below zero and just above one, assigned positive and negative signs respectively, to cover the cases where one of the sign regions is empty. This proves all the algorithmic assertions. The procedure does not test exact equality with the threshold.
+\end{proof}
+
+\subsection{A direct critical-curve certificate at lower curvature}\label{sec:lowcurv}
+In the notation of Theorem~\ref{thm:mutie}, iterate the conditional equation for $Z$ forward, discounting at $R_*$. The terminal term vanishes in $L^1$ by stationarity and $G\ge0$, hence
+\[
+ Z\ge -a/\lambda^2,\qquad
+ X'\ge X+(Pq)_i-q_i-a/\lambda .
+\]
+Indeed $Y=\lambda(X-q_i-Z)$, and substitution into the scaled budget gives the second inequality. Taking conditional expectations across incoming edges and applying $X\ge0$ at labels with $h_i=H$ gives linear lower bounds on the conditional means.
+
+Retain the three-state transition matrix of the preceding reversal and take
+\[
+ R_*=5/2,\quad d=1/1000,\quad h=(1,1,401/1000),\]
+\[
+ e=(3/2,2099/1000,1/400),\quad \alpha=498967/2199467.
+\]
+Here $e=R_*h-Ph$ and $t=J_*$. Let $m_i=\E[X\mid i]$, $D=q_1-q_0=599/8000$, $c=a/\lambda=1/(\gamma R_*)$, $A_0=D/2-c$. The reversed transition into label 0 comes equally often from 0 and 2. On the latter edge use $X'\ge0$. Thus
+\[
+ m_0\ge(m_0+A_0)/2,\quad m_1\ge m_0+A_0,\quad
+ m_2\ge m_1+2D-c .
+\]
+The program \prog{code/certificates/critical21.py} verifies for $\gamma\ge21$ that
+\[
+ \mu-\frac{S_*}{R_*-d}
+ \ \ge\ A_0+\frac{2A_0+2D-c}{4}-\frac{S_*}{R_*-d}
+ \ \ge\ \frac{5381}{15993600}>0.
+\]
+Hence this exact critical share supports at least two stationary prices for all those curvatures.
+
+\paragraph{Critical reversal at any curvature above four.} For every $\gamma>4$ there is a finite spanned economy with positive depreciation and genuine earnings risk in which $t=J_*$ and another price clears. For all $\gamma\ge5$ one can use the same nineteen labels.
+
+Write $R=R_*>1$, $\lambda=R-1$, and $n=2k$ with $k\ge3$. At label zero stay or move to one with equal probabilities. Follow $1,\ldots,n$ deterministically back to zero. With $0<f<1$ take
+\[
+ h_i=1-Q_i,\qquad
+ Q_i=\begin{cases}
+ 0 & 0\le i\le k,\\
+ f(1-R^{-(n+1-i)}) & k<i\le n,
+ \end{cases}
+ \qquad e=Rh-Ph .
+\]
+Earnings are positive, equaling $\lambda$ before the last high-wealth label $k$, $\lambda+Q_{k+1}$ at $k$, and $(1-f)\lambda$ thereafter. For genuine one-step earnings risk at zero, make an arbitrarily small perturbation. Set $Q_2=\eta>0$, keeping all other $Q_i$ unchanged. This raises $e_1$ by $\eta$ and lowers $e_2$ by $R\eta$. Take $\eta<\lambda/R$. Spanning holds because both successors of zero have $h=1$. The invariant probabilities are $2/(n+2)$ for zero and $1/(n+2)$ elsewhere.
+
+In the limiting system condition on starting at label one. Denote the expected scaled holdings along the deterministic run by $x_i$ through $i=n+1$, the first return to zero. Denote expected scaled consumption by $y_i$. Then $x_1,x_{n+1}\ge0$ and
+\[
+ x_{i+1}=R x_i-Q_i-y_i,\quad
+ y_{i+1}\ge y_i-a\quad (i<n),\qquad a=\lambda/(R\gamma).
+\]
+Compare with the solution $x_i^0$ of the same budget with $x_1^0=x_{n+1}^0=0$ and
+\[
+ y_i^0=b-(i-1)a,\qquad
+ b=\frac{\sum_{i=1}^n R^{n-i}((i-1)a-Q_i)}{\sum_{i=1}^n R^{n-i}}.
+\]
+Then $x_i\ge x_i^0$ throughout. Indeed $y_i-y_i^0$ is nondecreasing, so $R^{1-i}(x_i-x_i^0)$ first increases weakly then decreases weakly and is nonnegative at both ends. This argument also shows the lower bound increases weakly with $\gamma$. The stationary conditional means at labels one through $n$ agree with the run expectations by uniqueness of their predecessors. At zero the holding is nonnegative. Consequently $\mu>S_* /(R-d)$ follows if
+\[
+ \sum_{i=1}^n x_i^0>\frac{\sum_{i=1}^n Q_i}{R-d}.
+\]
+
+For the existence argument first use $\eta=0$, and let $R\downarrow1$ at fixed $k$. Divide the left side by $\lambda$. Since $Q_i/\lambda\to q_i=f(n+1-i)\ind_{i>k}$, the limiting scaled budget increments are $-q_i+\bar q+(i-(n+1)/2)/\gamma$, with $\bar q$ their input mean $n^{-1}\sum_i q_i$. Summing their partial sums gives
+\[
+ \sum_{i=1}^n\left(i-\tfrac{n+1}2\right)q_i-\frac{n(n^2-1)}{12\gamma}
+ =\frac{f k(k+1)(2k+1)}{12}-\frac{2k(4k^2-1)}{12\gamma}.
+\]
+The right side divided by $\lambda$ tends to $f k(k+1)/(2(1-d))$. Fix $0<d<1$ and $4/\gamma<f<1$. The positive cubic term dominates at sufficiently large $k$. First take $R$ sufficiently close to one, then $\eta$ sufficiently small by continuity, setting $t=J_*$ for these primitives. This proves the claim by Theorem~\ref{thm:tiedcritical}.
+
+For an exact instance use $k=9$, $R=101/100$, $f=99/100$, $d=1/100$, $\eta=10^{-6}$ and $\gamma=5$. The difference in the sufficient inequality exceeds $1/250$ by rational arithmetic in \prog{code/certificates/reversal_run.py}.
+
+\paragraph{Fixing production and obtaining three interior prices.} Fix arbitrary $0<\alpha<1$, $0<\delta\le1$ and $\gamma>4$. For every $\beta$ sufficiently close to one there is a spanned critical-curve example at those parameters. At the same structural parameters there are also full-support economies with at least three stationary prices, at least two having positive net interest. This last location detail differs from the crossings in Theorem~\ref{thm:rare}.
+
+Use the run above with probability $r$ of starting the run at zero and $1-r$ of staying there. Each positive label has mass $1/(n+1/r)$, and zero has mass $1/(1+nr)$. Thus
+\[
+ S_*=\frac{\sum_i Q_i}{n+1/r},\qquad L=\lambda(1-S_*).
+\]
+The comparison of run sums is unchanged. For $t=\alpha/(1-\alpha)$ prescribe
+\[
+ s=\frac{t\lambda}{R-d+t\lambda},\qquad
+ \frac1r=\frac{\sum_i Q_i}{s}-n .
+\]
+Then $S_*=s$ gives exactly $J_*=t$. Take $\eta=\lambda^2$ for small $\lambda$. At fixed $k$ the last expression tends to $f k(k+1)\delta/(2t)-2k$. Choose $k$ large enough both for strict reversal and for this limit to exceed one. All inequalities then hold for every sufficiently small positive $\lambda$.
+
+Choose an interior price $R_1$ between 1 and $R_*$ sufficiently near the endpoint that $J(R_1)>t$. Decrease $r$ slightly. The vector $h$ and earnings stay unchanged because the two successors of zero have equal human wealth. Thus $S_*$ falls, $L$ rises and $J_*<t$. The strict sign at $R_1$ persists by continuity of fixed-price supply in the transition matrix, by the household contraction argument of Theorem~\ref{thm:perioddegree}. Choose $R_2\in(R_1,R_*)$ with $J(R_2)<t$. Now mix the transition matrix with a small positive weight on the uniform matrix. Both strict signs persist. Nonconstant earnings give nonspanning under full support, hence $J_*=+\infty$. Together with $J(d)=0$, the signs force three distinct interior crossings. No assertion about the sign of net interest at the lowest crossing is needed. Stationary multiplicity with positive net interest was shown before by other constructions (Atashbar, 2026a; Liu and Tian, 2026).
+
+\paragraph{Sharpness of the run comparison.} Four is sharp for the displayed comparison using both endpoints equal to zero, uniformly over $R>1$, length $n$, and admissible deficit profiles. The optional program \prog{code/tools/reversal_sharp.py} checks the derivative and series identities below. This sharpness concerns only the certificate. It gives no uniqueness conclusion at lower curvature.
+
+To see this take any run ending at $h_{n+1}=1=H$. Positivity of earnings implies $0\le Q_i<1-R^{-(n+1-i)}$. Put $z=\log R$, $u=nz$, $M=n^{-1}\sum_{j=1}^n R^{j-1}$, and
+\[
+ A=\sum_{j=1}^n (1-R^j/M)_+(1-R^{-j}),\quad
+ B=(R-1)\sum_{j=1}^n (j-(n+1)/2)R^{j-1}/M.
+\]
+The strict run comparison requires $A>B/\gamma$. Indeed summing the budget gives
+$\lambda\sum_i x_i^0=\sum_i Q_i+nb-a n(n-1)/2$.
+Multiply by $R$ and substitute $b$. The coefficient of each $Q_i$ after subtracting $R\lambda\sum_i Q_i/(R-d)$ is
+$R(1-d)/(R-d)-R^j/M\le 1-R^j/M$ with $j=n+1-i$.
+We show $4A\le B$. This is immediate for $n\le2$ since $A=0$.
+
+Write
+\[
+ D(v)=\tfrac v2\coth(v/2)-1,\quad
+ g(v)=\log((e^v-1)/v),\quad
+ F(b)=(1+e^{-b})b-2(1-e^{-b}).
+\]
+Logarithmic differentiation of the geometric sum gives
+$B/n=((e^z-1)/z)(D(u)-D(z))$.
+First,
+\[
+ 4F(g(u))\le uD(u).
+\]
+For a direct check put $w=e^u$ and subtract $g(u)$ from
+$[uD(u)/4+2(1-e^{-g(u)})]/(1+e^{-g(u)})$.
+This difference vanishes at zero by continuity. Its derivative is
+\[
+ \frac{(uw-w+1)\left[(u^3-2u^2+12u+16)w
+ +(2u-8)w^2-u^3-6u^2-14u-8\right]}
+ {8u(w-1)(u+w-1)^2}.
+\]
+The bracket has zero coefficients through degree five. Its coefficient in degree $k\ge6$ multiplied by $k!$ is
+$(k-8)2^k+k(k-1)(k-4)+12k+16>0$.
+
+Next $F(b)=\int_0^b(1-e^{x-b})(1-e^{-x})\,dx$. We claim
+\[
+ z A\le F(b),\qquad
+ b=\begin{cases}g(u)-z/4&0<z\le1,\\g(u)&z>1.\end{cases}
+\]
+In both cases $b\ge\log M$ since $g(u)-\log M=g(z)\ge z/2$ by Jensen. Let $mz$ be the last strictly contributing grid point, the claim being immediate when none exists. The integrand is concave on $[0,b]$. Trapezoids on $0,z,\ldots,mz,b$ cover the required sum from below if, with $t=b-mz$, the last summand is at most $(1+t/z)/2$ times the integrand at $mz$. This holds for $t\ge z$. Otherwise the relative decrease from the integrand to the last summand equals
+$(e^{b-\log M}-1)/(e^t-1)$.
+For $z\le1$ this is at least $z/(8t)\ge(1-t/z)/2$, using $e^t-1\le2t$.
+For $z>1$ it is at least
+$e^{z-t}(1-z/(e^z-1))/z\ge e^{z-t}/(3z)\ge(1-t/z)/2$,
+using $e^z-1\ge z+z^2/2$ and $s e^{-s}\le1/e$. This proves the claim.
+
+It remains to compare $B/n$ with $D(u)$. The function $D$ is convex with $D(0)=0$, as its second derivative is $D(v)/(2\sinh^2(v/2))$. Also $D(v)\le v^2/12$, by comparing coefficients of $(1+x^2/3)\sinh x$ and $x\cosh x$ at $x=v/2$. If $z\ge1$, then $D(z)\le D(u)/n$ and $1-z/(e^z-1)\ge1/3$. If $z\le1$ and $u\ge2$, then $D(z)\le z^2/12$, $D(u)\ge D(2)>1/4$, and $1-z/(e^z-1)\ge z/3$. Thus in either case $B/n\ge D(u)$.
+
+Finally, if $z\le1$ and $u<2$, then $b=g(u)-z/4\ge5u/12$ for $n\ge3$. Convexity of $F$ on the positive half-line gives
+\[
+ 4[F(g(u))-F(b)]\ge z F'(5u/12)
+ = z\int_0^{5u/12} v e^{-v}\,dv
+ \ge \frac{25zu^2}{288}e^{-5u/18},
+\]
+where the last step is Jensen with weight proportional to $v$. This exceeds
+$u(e^z-1)D(z)/z\le (e-1)uz^2/12$, since $u/z\ge3$ and $(e-1)e^{5/9}<25/8$ (for example $e<11/4$, $e^{5/9}<7/4$ by their power series). Consequently $4F(b)\le uB/n$ here as well. Since $u=nz$, this completes the proof.
+
+\subsection{Counting prices as risk aversion varies}
+\label{sec:gamcover}
+\begin{theorem}[Counting prices as risk aversion varies]\label{thm:gamcover}
+Fix algebraic primitives other than curvature. On each rational compact interval in $\gamma>0$ the price count and classification of stationary laws can be determined in finite time outside intervals of arbitrarily small total square-root cost. On compact curvature intervals avoiding a zero of the endpoint coefficient when $t=J_*$, only $o(\sqrt n)$ points of the grid $j/n$ can remain undecided at every stage. For $t\ne J_*$ no endpoint qualification is needed.
+\end{theorem}
+\begin{proof}
+Write $F(R,\gamma)=(R-d)S_\gamma(R)/L$ on the interior price range. We first establish three local estimates.
+
+\paragraph{Joint Lipschitz continuity and semiconvexity.} The proof of Theorem~\ref{thm:shortintervals} works uniformly on compact rectangles in the interior. In its argument for marginal utility at a common holding use $u=c^{-\gamma}$ at the respective curvatures. If saving in the first plan is no greater, the consumption gap in the relevant direction is bounded by $B|\Delta R|$, and variation of curvature contributes at most $\sup |(\log c)c^{-\gamma}|\,|\Delta\gamma|$ on the common consumption box. Otherwise use Euler exactly as there, with a common bound on marginal utility. Inverting $u$ on the compact box is jointly Lipschitz in $u,\gamma$. Thus the stationary history is jointly Lipschitz by the common contraction. The interpolation proof of Theorem~\ref{thm:ties} then applies along each segment, replacing $(R_2-R_1)^2$ by $(R_2-R_1)^2+(\gamma_2-\gamma_1)^2$. Indeed $c^{-\gamma}$ has bounded second derivatives in both variables on the box, and the first-order curvature terms cancel at the interpolated curvature. The reset probability, Jensen gain and consumption bounds used there are uniform on the rectangle. This proves joint semiconvexity of $F$.
+
+\paragraph{A lower slope in curvature.} On a small rectangle about an interior root the stationary supply is bounded below by a positive constant. At fixed $R$, let $\gamma_2>\gamma_1$ and $s_j$ denote savings at identical assets for household $j$ with the corresponding curvature. If $s_1>0$, the comparison in Theorem~\ref{thm:curveS} and the two Euler equalities give
+\[
+ \theta_2 c_2\le \theta_1 c_1+C(s_2-s_1).
+\]
+Indeed bound the power mean and continuation consumption at the higher saving by the lower-curvature rules there, then use the common Lipschitz bounds in assets and the bounded gradient of the mean on the positive consumption box. Hence $s_2-s_1\ge m(\theta_2-\theta_1)/(\theta_2+C)$. The derivative of $\theta$ in curvature has a strictly positive minimum on the rectangle. The probability of positive saving for the lower-curvature stationary household is bounded below by the supply lower bound divided by the asset upper bound. Coupling on common shocks gives
+\[
+ F(R,\gamma_2)-F(R,\gamma_1)\ge c_0(\gamma_2-\gamma_1)
+\]
+for some $c_0>0$.
+
+\paragraph{Images of the exceptional prices.} Locally each interior root now belongs to a Lipschitz graph $\gamma=g(R)$ by continuity, the lower slope and the joint Lipschitz bound. On a compact price interval in such a chart consider the prices where the two one-sided return slopes at $(R,g(R))$ bracket zero. This set is closed, since by uniform semiconvexity its defining condition is equivalent to
+\[
+ F(y,g(R))\ge t-C(y-R)^2
+\]
+for all $y$ in the price neighborhood, with a common constant $C$. The lower slope in curvature therefore gives $g(y)-g(R)\le C(y-R)^2/c_0$ at any such $R$ and all nearby $y$ in the chart. Applying this at both ends of an exceptional pair gives the squared-distance bound of Theorem~\ref{thm:thin}. This does not require differentiability in curvature or return, even when both slopes jump. The gap argument applies since $g$ is Lipschitz and has derivative zero almost everywhere on the exceptional set, by the squared-distance bound at accumulation points. Countably many compact charts suffice. For the grid assertion finitely many suffice, since the roots then stay away from the endpoints. At $R_*$ use monotonicity of supply in curvature when $t\ne J_*$. At equality use the joint continuity of the scaled excess in Theorem~\ref{thm:curveS} and exclusion of the vanishing coefficient. The lower endpoint is excluded by the common asset bound there.
+
+\paragraph{Effective certificates.} For a rational curvature interval use a single rational endpoint of that interval for a strict sign test on any price box, taking the smaller curvature for a lower bound and the larger for an upper bound. This works also on a critical tail by the same monotonicity. At $t=J_*$ the tail certificates of Theorem~\ref{thm:tiedcritical} at rational endpoints suffice near every curvature with nonzero coefficient. To be precise, for a fixed such curvature first take a larger surrounding rational interval with common strict coefficient sign by continuity. Use its appropriate endpoint to certify a uniform price tail, retaining that certificate on smaller subintervals. At $t\ne J_*$ use the ordinary endpoint exclusions similarly. On the remaining compact interior intervals, apply the closed paired test of Theorem~\ref{thm:finiteoracle} with curvature variable in the proposed interval, using common upper bounds. The variable powers require computable continuous bounds instead of polynomial elimination. The oracle proof uses nonspanning only for the critical endpoint, already handled here. The strict signs and compact infeasibility certificates persist under sufficiently small changes of curvature, by the same limiting secant argument at the central curvature. In particular the common upper bounds can be chosen on a fixed slightly larger rectangle since only boundedness is required there. Thus rational interval certificates can be enumerated covering all but the exceptional images and at most one endpoint-coefficient tie. The finite-cover stopping rule of Theorem~\ref{thm:thin} concludes the proof.
+\end{proof}
+
+\begin{theorem}[Counting prices as the discount factor varies]\label{thm:betacover}
+Fix algebraic primitives other than discounting, with positive rational curvature and genuine one-step earnings risk. The finite square-root cost conclusion also holds on $0<\beta<1$. The $o(\sqrt n)$ bound on undecided rational grid values holds on compact interior discount intervals avoiding the finitely many possible spanning discounts.
+\end{theorem}
+\begin{proof}
+The spanning discounts are algebraic and finite. Choose successors $j,k$ of one label with distinct earnings. The difference $h_j-h_k$ is a rational function of $\beta$ with first-order term $\beta(e_j-e_k)$ at zero. Thus its zeros are finite, and the remaining spanning tests at each candidate are algebraic.
+
+Off these discounts repeat Theorem~\ref{thm:gamcover} on compact rectangles in $0<\beta<1,\ d<R<1/\beta$. For the marginal utility comparison at the same holding replace the coefficient difference by $|\beta_1R_1-\beta_2R_2|$ and bound the continuation coefficient by $\sup\beta R<1$. For interpolation the product $\beta R$ contributes only an additional quadratic error, since the difference of its interpolation from its value at the interpolated pair is $\tau(1-\tau)\Delta\beta\,\Delta R$ and expected next marginal utility is Lipschitz. Thus joint Lipschitz continuity and semiconvexity hold. Increasing $\beta$ increases $\theta$ with a strictly positive lower slope on the rectangle and leaves the power mean unchanged, giving the same lower slope proof for supply. The supporting quadratic and exceptional-image arguments now apply with $\beta$ in place of curvature.
+
+At every nonspanning discount a finite lower test of Theorem~\ref{thm:cover} excludes the upper endpoint with strict slack. By continuity this persists in a neighborhood of the moving endpoint $R=1/\beta$. The lower endpoint is excluded similarly by the second test. Consequently the compact grid bound uses finitely many interior charts as before. All local price tests, including the closed diagonal test, now permit exact polynomial elimination with variable $\beta$. Rational interval certificates therefore cover all but the exceptional images and the finitely many spanning discounts. Including the two domain endpoints at arbitrarily small cost gives finite termination on the entire open discount interval.
+\end{proof}
+
 \section{Related literature and scope}\label{sec:lit}
 \paragraph{Prices and distributions.} A\c{c}{\i}kg\"oz (2018) studies stationary existence and uniqueness in Bewley economies with production. The monotonicity argument for relative risk aversion at most one builds on Light (2020). At the critical gross return $R_*=\beta^{-1}$, uniqueness of the price can coexist with a continuum of stationary wealth laws. Theorem~\ref{thm:stat} identifies when this occurs, describes the laws at the boundary and determines the limiting mean wealth as the return rises to $R_*$.
 
@@ -1988,9 +2997,9 @@ Chamberlain and Wilson (2000) and Stachurski and Toda (2019) explain the role of
 
 \paragraph{Competing transitions.} Walsh and Young (2024) compute transitions between distinct steady states. The example in Section~\ref{sec:five} has a unique stationary equilibrium. Its cycle was established in Paper~1 (Atashbar, 2026b). The additional argument fixes the initial asset distribution conditional on each labor state and shows that a continuum of forecasts is consistent with households' decisions. Section~\ref{robust} extends this result to strictly positive transition matrices.
 
-In a different calibration, with discount factor $.96$ and relative risk aversion $2$, Theorem~1 of Paper~2 (Atashbar, 2026c) constructs a continuum of paths that leave the stationary law and return to it, and two further paths from that law that approach opposite phases of a two-cycle. Theorem~\ref{sta_trans} here establishes a different separation with only five states and constant aggregate labor. Every path converges to a common limit, although the initial joint law can admit two transitions. The construction in Appendix~\ref{trans} treats the larger domain allowing nonstationary initial labor. The annual exclusion in Theorem~7 of Paper~2 fixes a particular stationary law and therefore does not settle D in that economy.
+In a different calibration, with discount factor $.96$ and relative risk aversion $2$, Theorem~1 of Paper~2 (Atashbar, 2026c) constructs a continuum of paths that leave the stationary law and return to it, and two further paths from that law that approach opposite phases of a two-cycle. Theorem~\ref{sta_trans} here establishes a different separation with only five states and constant aggregate labor. Every path converges to a common limit, although the initial joint law can admit two transitions. The construction in Appendix~\ref{trans} treats the larger domain allowing nonstationary initial labor. The annual exclusions of Theorems~7, 18 and~21 of Paper~2 fix particular stationary laws and leave D open.
 
-\paragraph{Cycles and several paths in related models.} In the deterministic one-sector model with borrowing constraints and households of unequal patience, Becker (1980) proves that the stationary equilibrium is unique, and Becker and Foias (1987) construct an equilibrium two-cycle of capital. So S without G is known there. Becker and Foias also prove that every equilibrium converges to the stationary one when capital income increases with the capital stock, a condition that Cobb--Douglas production satisfies. Becker (1980) notes that with equal discount factors any distribution of the stationary capital stock among the households is consistent with a stationary equilibrium. This is also why S fails in Theorem~\ref{det}. Sorger (1994, Theorem~1), as described by Becker and Mitra (2012, Section~5.3), constructs economies of this kind in which the stationary equilibrium and a periodic equilibrium of period at least three start from the same initial distribution of capital. So S without D is known there as well. In Sections~\ref{sec:five} to~\ref{sec:sta_trans} and Appendix~\ref{trans} all households have the same preferences, production is Cobb--Douglas, and earnings are risky.
+\paragraph{Cycles and several paths in related models.} In the deterministic one-sector model with borrowing constraints and households of unequal patience, Becker (1980) proves that the stationary equilibrium is unique, and Becker and Foias (1987) construct an equilibrium two-cycle of capital. So S without G is known there. Becker and Foias also prove that every equilibrium converges to the stationary one when capital income increases with the capital stock, a condition that Cobb--Douglas production satisfies. Becker (1980) notes that with equal discount factors any distribution of the stationary capital stock among the households is consistent with a stationary equilibrium. This is also why S fails in Theorem~\ref{det}. Sorger (1994, Theorem~1), as described by Becker and Mitra (2012, Section~5.3), constructs economies of this kind in which the stationary equilibrium and a periodic equilibrium of period at least three start from the same initial distribution of capital. So S without D is known there as well. In Sections~\ref{sec:five} to~\ref{sec:sta_trans}, \ref{sec:design} and~\ref{sec:perioddegree} and in Appendix~\ref{trans} all households have the same preferences, production is Cobb--Douglas, and earnings are risky.
 
 Calvet (2001) studies an exchange economy with constant absolute risk aversion and normally distributed endowment risk, without capital and without a borrowing limit. Equilibrium is unique with a finite horizon. With finitely many infinitely lived agents the steady state is unique, and for an open set of parameters there is also a continuum of equilibria with deterministic prices, including a cycle of period two (his Theorems~6 and~7). So a unique steady state without determinacy and without convergence is known there under income risk. Angeletos and Calvet (2005) study production with idiosyncratic production risk. Depending on parameters, their steady state can be locally unique, unstable or locally indeterminate, and the equilibrium path can be attracted to a limit cycle. Toda and Walsh (2024) survey these results and note that uniqueness results for stationary equilibria in one such model do not rule out several nonstationary equilibria. The distinctions between S and D and between S and G are therefore not new. The examples here have constant relative risk aversion, a zero borrowing limit, a common return on capital and labor-income risk, and stationary uniqueness in them covers the joint law of assets and productivity as well as prices.
 
@@ -2000,7 +3009,7 @@ Calvet (2001) studies an exchange economy with constant absolute risk aversion a
 
 \paragraph{Income tails and decision rules.} The branch used in Theorem~\ref{thm:rare} builds on Walsh (2026). The low-return mechanism and analytical multiplicity in the two-state model have this precedent. Our attainability bounds range over income laws and the moment constructions keep selected earnings statistics fixed. The critical exponent in Section~\ref{sec:rareboundary} concerns continuity when one rare state is added. Theorems~\ref{thm:algebraic} and~\ref{thm:finiteg} show that fixed polynomial comparisons cannot replace the earlier infinite tests even on rational inputs. The restrictions on admissible operations matter.
 
-\paragraph{Limits of the criteria.} Theorem~\ref{testsThm} reduces the dynamic questions to families of finite problems. The general finite-encoding decision problem and sharp dynamic inequalities beyond the excluded classes remain open. Theorem~\ref{thm:allpoly} incorporates dynamic uniqueness. The interval-count algorithm does not decide every exact input. The positive results for partial depreciation are sufficient conditions. The outstanding implication is whether S and D together force G. The examples use extreme parameters and establish no frequency of indeterminacy in applied models. Allowing zero earnings would require separate treatment of feasible initial laws, utility at zero and continuation bounds.
+\paragraph{Limits of the criteria.} Theorem~\ref{testsThm} reduces the dynamic questions to families of finite problems. Theorem~\ref{thm:allpoly} excludes fixed polynomial tests. Neither settles the existence of a terminating algorithm on all exact inputs. The joint implication from S and D to G remains open. The examples use extreme parameters and establish no frequency of indeterminacy in applied models. Zero earnings require separate feasibility and utility assumptions.
 
 \newcounter{mainsections}\setcounter{mainsections}{\value{section}}
 \appendix
@@ -2122,13 +3131,13 @@ Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Eco
 the author's direction and step-by-step guidance. The author chose the problem, directed the work at each
 stage, decided which results to pursue and set the standards of verification. Under that direction the
 results, their proofs, the programs and the first version of the text were obtained with \mbox{Astra~6.3}. With the
-Claude systems the twenty-three checks of this version were run again and gave the same output, the numbers in the text
-were compared with that output, and the proofs and the text were checked separately. These checks left the theorems and the numbers unchanged. They led to corrections of the text: it
+Claude systems the twenty-eight checks and the four-state programs of this version were run again and gave the same output, the numbers in the text
+were compared with that output, and the proofs and the text, including the statements added in Version~1.2, were checked separately; for the four-state economy both cycles were rebuilt from the primitives with separately written programs. These checks left the theorems and the numbers unchanged. They led to corrections of the text: it
 bounds the region of Theorem~\ref{risk}, reports the slow return in the example of
-Theorem~\ref{thm:saddle}, describes earlier work on cycles, determinacy and existence, states for which transition matrices each example in the table of Section~\ref{sec:intro} holds, states when the compactness used in Proposition~\ref{lag} is available, and names the computer-assisted result on which Theorem~\ref{thm:oracle} rests. The author is responsible for the content
+Theorem~\ref{thm:saddle}, describes earlier work on cycles, determinacy and existence, states for which transition matrices each example in the table of Section~\ref{sec:intro} holds, names the computer-assisted result on which Theorem~\ref{thm:oracle} rests, states the condition on earnings for the curvature threshold at the critical capital share, and says that the price index proves the existence of a second cycle, which the direct enclosure identifies. The author is responsible for the content
 and for any errors. The results have not yet been peer reviewed.\par}
 
-\textbf{Status of the results:} Every numbered statement is proved in the text. The statements marked
+\textbf{Status of the results:} Every numbered statement is proved in the text or, where the text says so, taken from a theorem of Paper~1 or Paper~2. The statements marked
 computer-assisted also rest on exact finite computations that the text describes and the programs carry out,
 in rational arithmetic or in interval arithmetic with outward rounding. No proof has been checked with a proof
 assistant.
@@ -2161,8 +3170,8 @@ their sizes are not given.
 \item Theorem~\ref{thm:sink} (computer-assisted): two separate programs, \prog{sink.py} and \prog{audit_sink.py},
 compute the derivatives. The size of the open set is not given.
 \item Theorems~\ref{thm:shortcycles}, \ref{thm:lowcycle} and~\ref{thm:high} (restrictions on two-cycles) and
-Proposition~\ref{lag}: proved. Proposition~\ref{lag} assumes S, the exclusion of the relevant cycles and relatively
-compact joint laws.
+Proposition~\ref{lag}: proved. Proposition~\ref{lag} assumes S, the exclusion of the relevant cycles and that the change of
+capital over a fixed number of dates tends to zero.
 \item Theorem~\ref{sta_trans} (computer-assisted): the numerical margins are checked by
 \prog{stationary_transition.py} and, with a separate interval calculation, by \prog{audit_transitions.py}.
 \item Theorems~\ref{thm:algebraic} to~\ref{thm:allpoly} (limits of polynomial rules, computer-assisted): the numerical
@@ -2176,6 +3185,29 @@ calibration has been classified with them.
 \item Theorem~\ref{thm:box}: proved. Its example is confirmed by \prog{box.py}.
 \item Theorem~\ref{thm:oracle}: proved. For D, G and the conjunction it uses the computer-assisted
 Theorem~\ref{open}.
+\item Theorems~\ref{thm:long} and~\ref{thm:fast} (cycles of any prescribed period above two, and converging paths from their
+phases): proved. The proofs are analytical. The program \prog{longcheck.py} confirms the finite identities for periods 3
+to 24. The economy varies with the period, and the parameters $p$, $t$ and $\varepsilon$ are small but not given.
+\item Theorem~\ref{thm:perioddegree}, Lemma~\ref{lem:orientation} and Theorems~\ref{thm:indexlaw}, \ref{thm:degreeD},
+\ref{thm:generalindex} and~\ref{thm:allindex} (indices of periodic prices and their relation to D): proved. The last four
+need isolation of the periodic equilibrium among complete equilibrium sequences, or a root condition that implies it. They do
+not show that D gives index one.
+\item Theorem~\ref{thm:secondorbit} (computer-assisted): the degree argument uses the root counts of \prog{comp.py}. The program
+\prog{glob_audit.py} encloses the second orbit directly.
+\item Proposition~\ref{pr:twodates} (local convergence with two active dates): proved, for one chain of four states and under S. That
+every phase of a nonconstant capital cycle needs infinitely many wealth levels when all transition probabilities are positive is proved at
+the end of Section~\ref{sec:fourindices}.
+\item Proposition~\ref{prop:fourindices} (computer-assisted): stationary uniqueness and the first orbit are Theorem~10 of
+Paper~1, and the failure of D at its phases is Theorem~26 of Paper~2. The existence of a second orbit follows from the degree
+argument with the determinant signs of \prog{code/four_state/four.py}, and separately from the interval enclosure of
+\prog{code/four_state/second.py}. The location of the second orbit and its capital ratio rest on the enclosure. The number
+of orbits is at least two; it is not determined.
+\item Theorems~\ref{thm:ties} to~\ref{thm:betacover} (exceptional parameters in the stationary count, the critical curve and its
+curvature thresholds): proved. The examples of multiplicity on the critical curve are confirmed in rational arithmetic by
+\prog{ties.py}, \prog{critical21.py} and \prog{reversal_run.py}. The program \prog{code/tools/sqrt_cover.py} carries out the count of
+Theorem~\ref{thm:thin} for positive rational transition matrices. Only its first stage was run, on one small example, and it classified no
+capital share. The procedures that enclose the curvature thresholds are given
+as proofs and are not implemented. Equality with a threshold can remain undecided.
 \item Theorem~\ref{det}: proved.
 \item Theorem~\ref{transient} (computer-assisted): the signs of the two determinants and the bound on the minor
 are computed in rational arithmetic by \prog{code/certificates/transient.py}, and the numerical margins by
@@ -2187,8 +3219,10 @@ are not given explicitly.
 \textbf{What remains open:} Whether S and D together imply G; whether D can hold without S or without G, and
 whether G can hold without D, when all transition probabilities are positive; whether there is a procedure that
 always stops and decides any of the three properties when all inputs are given as fractions; whether there are
-sharp dynamic thresholds with an economic interpretation; and how large the neighborhoods in
-Theorems~\ref{open}, \ref{thm:phaseopen} and~\ref{thm:sink} are.
+sharp dynamic thresholds with an economic interpretation; how many alternating orbits the four-state economy of
+Section~\ref{sec:fourindices} has; whether D implies that the return of a periodic equilibrium has index one; whether stationary
+uniqueness holds at the curvature threshold of Theorem~\ref{thm:curveS} when the endpoint coefficient is zero there; and how large the neighborhoods in
+Theorems~\ref{open}, \ref{thm:phaseopen}, \ref{thm:sink} and~\ref{thm:secondorbit} and in Proposition~\ref{prop:fourindices} are.
 
 \textbf{Limits:} The results are for positive earnings, a finite irreducible aperiodic productivity chain,
 constant relative risk aversion, Cobb--Douglas production, a zero borrowing limit and no aggregate shocks. In the
@@ -2197,7 +3231,7 @@ examples of multiple paths use extreme parameters: a relative risk aversion of a
 near $3\times10^{-5}$ in Theorems~\ref{thm:saddle} and~\ref{open}, of about $10.8$ with a discount factor near
 $10^{-7}$ in Theorem~\ref{thm:phase}, of $20$ with discount factor $4^{-19}$ in Theorem~\ref{thm:sink}, of
 $10^{16}$ with a capital share of $10^{-8}$ in Theorem~\ref{sta_trans}, and of about $74$ with a discount factor of
-order $10^{-44}$ in Appendix~\ref{trans}. In Section~\ref{sec:five} depreciation is $99$ percent and the
+order $10^{-44}$ in Appendix~\ref{trans}. The four-state economy of Section~\ref{sec:fourindices} has a discount factor of $.16$, relative risk aversion $3$, a capital share of $1/138$, full depreciation and a stationary gross return near $.0395$. Its cycles move capital by more than half but output by only about $.3$ percent. Computation indicates that the neighborhood of this economy in which both cycles persist is very small: in a floating-point calculation reported in Paper~1 (Atashbar, 2026b, Section~17), which is part of no proof, both cycles remain when the uniform distribution gets a weight of $10^{-10}$ in every row of the transition matrix, and neither was found at $3\times10^{-10}$. In Theorem~\ref{thm:long} the discount factor is close to zero, depreciation is close to one, relative risk aversion is large and the proof gives cycles of small amplitude. The examples of Section~\ref{sec:ties14} on the critical curve use a relative risk aversion of at least $1{,}000$, $21$ and $5$ with discount factors $1/2$, $2/5$ and $100/101$, and depreciation of $.5$, $.999$ and $.99$. The construction there for any capital share, any positive depreciation and any curvature above four needs a discount factor sufficiently close to one and a long earnings run; neither is given. In Section~\ref{sec:five} depreciation is $99$ percent and the
 stationary gross return is $1/4$. The example of Theorem~\ref{thm:spanned} has a capital share of $.9$ and a
 discount factor of $.1$. The families of economies behind
 Theorems~\ref{thm:algebraic} to~\ref{thm:allpoly} have relative risk aversion that is at least $1{,}000$ or grows without bound,
@@ -2212,13 +3246,13 @@ $\beta=.96$ but full depreciation, and the theorem gives S and G, not D.
 
 {\sloppy\textbf{Programs and saved outputs:} The programs are in Python~3 and are in the folder \prog{code/} of
 \url{https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence}. The command
-\texttt{python3}~\prog{code/verify.py} runs the twenty-three programs of \prog{code/certificates/} in less than half a minute. They
+\texttt{python3}~\prog{code/verify.py} runs the twenty-eight programs of \prog{code/certificates/} and the two four-state programs \prog{code/four_state/four.py} and \prog{code/four_state/second.py} in less than a minute. They
 use the standard library only, recompute every check from the constants in the text and stop with a failed
-assertion if a check fails. Program names above without a folder are in \prog{code/certificates/}. Their outputs are saved in \prog{results/}. The two computations of the
+assertion if a check fails. The four-state programs read the exact earnings vector and phase laws of Paper~1 from a data file. The script \prog{code/four_state/replay.sh} rebuilds that file from the primitives and repeats the stationary count of Paper~1; it needs the package SymPy. Program names above without a folder are in \prog{code/certificates/}. Their outputs are saved in \prog{results/}. The two computations of the
 derivative for Theorem~\ref{thm:saddle} are separate, as are the two computations of the date-one separation in
 Section~\ref{sec:sta_trans}. The programs in \prog{code/tools/} write out single finite systems of
 Appendix~\ref{tests} and of Sections~\ref{sec:shortintervals} and~\ref{sec:finiteoracle} for rational inputs. They need
-the package z3-solver, and no proof uses them. The folder \prog{code/exploration/} holds floating-point programs that locate the second cycle; no proof
+the package z3-solver, and no proof uses them. The program \prog{code/tools/reversal_sharp.py} checks with SymPy the derivative and series identities in the comparison at the end of Section~\ref{sec:lowcurv}. The folder \prog{code/exploration/} holds floating-point programs that locate the additional cycles of the five-state economy; no proof
 uses them. The limiting and perturbation arguments rely on the analytical
 proofs, not on the programs.\par}
 
@@ -2233,6 +3267,7 @@ Calvet (2005). Several steady states were constructed by
 Walsh (2026), Liu and Tian (2026) and Atashbar (2026a), and the low-return branch of Theorem~\ref{thm:rare} builds on Walsh (2026). The example of Section~\ref{sec:five}, its stationary
 uniqueness and its cycle, also on an open set that includes strictly positive transition matrices, are
 Theorem~2 of Paper~1 (Atashbar, 2026b).
+The four-state economy of Section~\ref{sec:fourindices}, its stationary uniqueness and its first cycle are Theorem~10 of Paper~1.
 
 {\sloppy\textbf{The series:} This text is Paper~3 of the series ``Uniqueness and Dynamics in the Aiyagari Model'',
 which has three papers, all work in progress: Paper~1, ``A Unique Steady State Does Not Guarantee Convergence in
@@ -2244,23 +3279,21 @@ Paper~2, ``A Unique Steady State Does Not Determine the Future in the Aiyagari M
 Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model'' (this text;
 \url{https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence};
 \href{https://doi.org/10.5281/zenodo.25672814}{doi:10.5281/zenodo.25672814}). Papers~1 and~2 are cited in their
-Version~1.1.\par}
+Version~1.2.\par}
 
-\textbf{Changes from Version 1.0:} The separations of S, D and G now hold with stationary labor and genuine earnings
-risk, and an example in which all three fail is added. New sections treat the range of stationary returns, what
-earnings moments can establish, sufficient conditions with partial depreciation and at small discount factors,
-restrictions on two-cycles, a convergence criterion based on changes of capital over a fixed number of dates, and
-finite procedures and their limits. The infinite tests, the one-state example and the example with nonstationary
-labor moved to the appendices. Theorems~4 to~9 of Version~1.0 are now Theorems~\ref{testsThm}, \ref{risk},
-\ref{det}, \ref{thm:saddle}, \ref{open} and~\ref{transient}, in this order.
+\textbf{Changes from Version 1.1:} Proposition~\ref{prop:fourindices} is new: one four-state economy with a unique stationary
+equilibrium has at least two distinct two-period cycles. New sections construct cycles of any prescribed period above two
+with converging alternatives, count periodic prices by an index and relate that index to D, and treat exceptional parameters
+and curvature thresholds in the stationary count. Proposition~\ref{lag} no longer assumes compactness. The other results of
+Version~1.1 are unchanged; its Theorems~39, 40 and~41 are now Theorems~\ref{det}, \ref{transient} and~\ref{testsThm}.
 
 {\sloppy\begin{thebibliography}{99}\small
 \bibitem{acik} A\c{c}{\i}kg\"oz, \"O. T. (2018). On the existence and uniqueness of stationary equilibrium in {Bewley} economies with production. \emph{Journal of Economic Theory} 173, 18--55. \href{https://doi.org/10.1016/j.jet.2017.10.006}{doi:10.1016/j.jet.2017.10.006}.
 \bibitem{ai} Aiyagari, S. R. (1994). Uninsured idiosyncratic risk and aggregate saving. \emph{Quarterly Journal of Economics} 109(3), 659--684. \href{https://doi.org/10.2307/2118417}{doi:10.2307/2118417}.
 \bibitem{angcal} Angeletos, G.-M. and Calvet, L.-E. (2005). Incomplete-market dynamics in a neoclassical production economy. \emph{Journal of Mathematical Economics} 41(4--5), 407--438. \href{https://doi.org/10.1016/j.jmateco.2004.09.005}{doi:10.1016/j.jmateco.2004.09.005}.
 \bibitem{ata} Atashbar, T. (2026a). Multiple Stationary Equilibria with Positive Interest Rates in the Aiyagari Model. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/aiyagari-positive-return-multiplicity}. \href{https://doi.org/10.5281/zenodo.25306843}{doi:10.5281/zenodo.25306843}.
-\bibitem{cycles} Atashbar, T. (2026b). A Unique Steady State Does Not Guarantee Convergence in the Aiyagari Model. Uniqueness and Dynamics in the Aiyagari Model, Paper 1, Version 1.1. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/aiyagari-unique-steady-state-no-convergence}. \href{https://doi.org/10.5281/zenodo.25672721}{doi:10.5281/zenodo.25672721}.
-\bibitem{dynamic} Atashbar, T. (2026c). A Unique Steady State Does Not Determine the Future in the Aiyagari Model. Uniqueness and Dynamics in the Aiyagari Model, Paper 2, Version 1.1. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/aiyagari-unique-steady-state-dynamic-multiplicity}. \href{https://doi.org/10.5281/zenodo.25672812}{doi:10.5281/zenodo.25672812}.
+\bibitem{cycles} Atashbar, T. (2026b). A Unique Steady State Does Not Guarantee Convergence in the Aiyagari Model. Uniqueness and Dynamics in the Aiyagari Model, Paper 1, Version 1.2. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/aiyagari-unique-steady-state-no-convergence}. \href{https://doi.org/10.5281/zenodo.25672721}{doi:10.5281/zenodo.25672721}.
+\bibitem{dynamic} Atashbar, T. (2026c). A Unique Steady State Does Not Determine the Future in the Aiyagari Model. Uniqueness and Dynamics in the Aiyagari Model, Paper 2, Version 1.2. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/aiyagari-unique-steady-state-dynamic-multiplicity}. \href{https://doi.org/10.5281/zenodo.25672812}{doi:10.5281/zenodo.25672812}.
 \bibitem{auclert} Auclert, A., Majic, E., Rognlie, M. and Straub, L. (2026). Determinacy and large-scale solutions in the sequence space. \emph{Journal of Political Economy Macroeconomics}, published online 18 November 2026. The passages cited are from the version of December 2025. \href{https://doi.org/10.1086/745015}{doi:10.1086/745015}.
 \bibitem{becker} Becker, R. A. (1980). On the long-run steady state in a simple dynamic model of equilibrium with heterogeneous households. \emph{Quarterly Journal of Economics} 95(2), 375--382. \href{https://doi.org/10.2307/1885506}{doi:10.2307/1885506}.
 \bibitem{bf} Becker, R. A. and Foias, C. (1987). A characterization of {Ramsey} equilibrium. \emph{Journal of Economic Theory} 41(1), 173--184. \href{https://doi.org/10.1016/0022-0531(87)90011-1}{doi:10.1016/0022-0531(87)90011-1}.
@@ -2269,7 +3302,9 @@ labor moved to the appendices. Theorems~4 to~9 of Version~1.0 are now Theorems~\
 \bibitem{calvet} Calvet, L. E. (2001). Incomplete markets and volatility. \emph{Journal of Economic Theory} 98(2), 295--338. \href{https://doi.org/10.1006/jeth.2000.2720}{doi:10.1006/jeth.2000.2720}.
 \bibitem{cao} Cao, D. (2020). Recursive equilibrium in {Krusell} and {Smith} (1998). \emph{Journal of Economic Theory} 186, 104978. \href{https://doi.org/10.1016/j.jet.2019.104978}{doi:10.1016/j.jet.2019.104978}.
 \bibitem{cw} Chamberlain, G. and Wilson, C. A. (2000). Optimal intertemporal consumption under uncertainty. \emph{Review of Economic Dynamics} 3(3), 365--395. \href{https://doi.org/10.1006/redy.2000.0098}{doi:10.1006/redy.2000.0098}.
+\bibitem{dierker} Dierker, E. (1972). Two remarks on the number of equilibria of an economy. \emph{Econometrica} 40(5), 951--953. \href{https://doi.org/10.2307/1912091}{doi:10.2307/1912091}.
 \bibitem{hag} Hagedorn, M. (2026). Local determinacy in incomplete-markets models. \emph{Journal of Economic Dynamics and Control} 190, 105390. \href{https://doi.org/10.1016/j.jedc.2026.105390}{doi:10.1016/j.jedc.2026.105390}. Cited from the working-paper version of 13 November 2023.
+\bibitem{hkk} Haj\l asz, P., Korobkov, M. V. and Kristensen, J. (2017). A bridge between {Dubovitskii}--{Federer} theorems and the coarea formula. \emph{Journal of Functional Analysis} 272(3), 1265--1295. \href{https://doi.org/10.1016/j.jfa.2016.10.031}{doi:10.1016/j.jfa.2016.10.031}.
 \bibitem{hofer} H\"ofer, F. and H\"ofer, F. (2026). Existence of dynamic equilibria in continuous-time heterogeneous-agent economies. \href{https://arxiv.org/abs/2612.06193v1}{arXiv:2612.06193v1}.
 \bibitem{ks} Kubler, F. and Schmedders, K. (2010). Competitive equilibria in semi-algebraic economies. \emph{Journal of Economic Theory} 145(1), 301--330. \href{https://doi.org/10.1016/j.jet.2009.10.004}{doi:10.1016/j.jet.2009.10.004}.
 \bibitem{light} Light, B. (2020). Uniqueness of equilibrium in a {Bewley}--{Aiyagari} model. \emph{Economic Theory} 69(2), 435--450. \href{https://doi.org/10.1007/s00199-018-1167-z}{doi:10.1007/s00199-018-1167-z}.

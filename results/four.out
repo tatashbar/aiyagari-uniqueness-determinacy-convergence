@@ -1,0 +1,19 @@
+$ python3 -B code/four_state/four.py
+Capital, output and consumption increases in percent 51.25442064437635 0.3003001 9.89826986574228
+Steady R (0.039515853220255304, 0.03951585340281433) assets [(0.2645906149971822, 0.26459068572087796), (0.09878205969337654, 0.09878207638051949), (0.37736315762203654, 0.3773631610011521)]
+two-price determinants in wage units (0.00047437019844574177, 0.000474385123361492) (-0.0008885787697013487, -0.0008885787697013487)
+terminal derivative (1.141133397124344, 1.1411334789030745)
+root bracket -1.003 -1.002 signs [-1, 1]
+root bracket 1.536 1.537 signs [-1, 1]
+projection minor (-14.13990390215949, -14.058611873593744)
+terminal derivative (1.029233377703653, 1.029233377703653)
+terminal derivative (1.2449967255475494, 1.2449967255475494)
+root bracket .992 .993 signs [1, -1]
+root bracket 2.409 2.410 signs [-1, 1]
+projection minor (8.615076162718111, 8.63996659411209)
+root bracket .992 .993 signs [1, -1]
+root bracket 2.409 2.410 signs [-1, 1]
+projection minor (15.36359512096934, 15.396823848004475)
+PASS four-state local dynamics and periodic indices
+Reset upper test at 1/2 (0.07063298460226283, 0.07063298581318456)
+PASS invariant regime and two-price determinant bounds

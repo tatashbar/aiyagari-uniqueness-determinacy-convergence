@@ -1,0 +1,2 @@
+$ python3 -B code/tools/sqrt_test.py
+PASS 256 masks and 3280 ordered partitions. Full and empty sets included.

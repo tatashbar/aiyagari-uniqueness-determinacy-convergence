@@ -1,0 +1,2 @@
+$ python3 -B code/tools/sqrt_cover.py code/tools/finite_pair.json 1/10 --stage 1
+{"stage": 1, "additional": [], "exceptional_cover": [["0", "1"]], "sqrt_upper": "1", "remaining_length": "1"}
