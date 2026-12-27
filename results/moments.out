@@ -1,0 +1,18 @@
+$ python3 -B code/certificates/moments.py
+PASS: targets 20 0 /100; states 30 ; centers 439678 656708 /10^6
+PASS: targets 20 30 /100; states 72 ; centers 1030576 776534 /10^6
+PASS: targets 20 60 /100; states 72 ; centers 1030576 894766 /10^6
+PASS: targets 20 90 /100; states 72 ; centers 1030576 984983 /10^6
+PASS: targets 40 0 /100; states 30 ; centers 824815 648876 /10^6
+PASS: targets 40 30 /100; states 72 ; centers 1933357 772777 /10^6
+PASS: targets 40 60 /100; states 72 ; centers 1933357 893634 /10^6
+PASS: targets 40 90 /100; states 72 ; centers 1933357 985270 /10^6
+PASS: targets 21 0 /100; states 30 ; centers 460615 656437 /10^6
+PASS: targets 21 30 /100; states 72 ; centers 1079652 776404 /10^6
+PASS: targets 21 59 /100; states 72 ; centers 1079652 891359 /10^6
+PASS: targets 24 90 /100; states 72 ; centers 1224756 985023 /10^6
+PASS: targets 43 0 /100; states 30 ; centers 875492 647275 /10^6
+PASS: targets 43 28 /100; states 72 ; centers 2052152 761922 /10^6
+PASS: targets 44 58 /100; states 72 ; centers 2090681 886415 /10^6
+PASS: targets 49 89 /100; states 72 ; centers 2275157 982687 /10^6
+PASS: 16 exact moment matches by opposite-face signs and critical slack

@@ -1,0 +1,5 @@
+$ python3 -B code/certificates/audit_sink.py
+Clearing slope in third future capital 697437/4979050
+Infinity norm of J^12 below 1/2
+Stationary residual derivative -47377/400000
+PASS: strict local sink, negative stationary derivative and strict resets

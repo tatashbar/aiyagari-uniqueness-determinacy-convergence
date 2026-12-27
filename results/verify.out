@@ -37,4 +37,129 @@ transient
 1357/100000 254658000306271220961838000290905793930114057/21129413575170586131516833558528000000000000000000000000
 PASS opposite determinant signs and strictly positive leading minor
 
-PASS all six computational checks
+threshold
+PASS full-support signs at R=.96 and R=1 for gamma in [3,5], log sd in [.2,.5], correlation in [0,.9]
+
+moments
+PASS: targets 20 0 /100; states 30 ; centers 439678 656708 /10^6
+PASS: targets 20 30 /100; states 72 ; centers 1030576 776534 /10^6
+PASS: targets 20 60 /100; states 72 ; centers 1030576 894766 /10^6
+PASS: targets 20 90 /100; states 72 ; centers 1030576 984983 /10^6
+PASS: targets 40 0 /100; states 30 ; centers 824815 648876 /10^6
+PASS: targets 40 30 /100; states 72 ; centers 1933357 772777 /10^6
+PASS: targets 40 60 /100; states 72 ; centers 1933357 893634 /10^6
+PASS: targets 40 90 /100; states 72 ; centers 1933357 985270 /10^6
+PASS: targets 21 0 /100; states 30 ; centers 460615 656437 /10^6
+PASS: targets 21 30 /100; states 72 ; centers 1079652 776404 /10^6
+PASS: targets 21 59 /100; states 72 ; centers 1079652 891359 /10^6
+PASS: targets 24 90 /100; states 72 ; centers 1224756 985023 /10^6
+PASS: targets 43 0 /100; states 30 ; centers 875492 647275 /10^6
+PASS: targets 43 28 /100; states 72 ; centers 2052152 761922 /10^6
+PASS: targets 44 58 /100; states 72 ; centers 2090681 886415 /10^6
+PASS: targets 49 89 /100; states 72 ; centers 2275157 982687 /10^6
+PASS: 16 exact moment matches by opposite-face signs and critical slack
+
+level
+Common variance coefficient: 253145025071/3072000000000
+Endpoint correlations: -225227011739101/6328625626775000 357466751552471789591/395539101673437500000
+PASS: all level CV in (0,.5] and lag-one level correlations in [0,.9].
+
+spanned
+D comparison coefficient 299617591000/701801964261
+PASS four-state risky example for all positive depreciation rates through one
+
+partial
+PASS upper bounds for all positive depreciation rates 24893107837843442209/50118542723726637300 370824149545313936923566643/1433447367003654460482150000
+
+sink
+Clearing derivative in x3: 697437/4979050
+C'(1/4), excess derivative: 137/400 -47377/400000
+PASS negative crossing and stable sink
+
+audit_sink
+Clearing slope in third future capital 697437/4979050
+Infinity norm of J^12 below 1/2
+Stationary residual derivative -47377/400000
+PASS: strict local sink, negative stationary derivative and strict resets
+
+stationary_transition
+PASS wages, returns, powers and uniform log estimate
+PASS trapping and reset bounds, stationary and continuation signs
+PASS second-date equation and strict derivative 12209628200972683240372328781497079696863810654614810501/3044795047324763635197199272248822276027296555034738688000000 83328198555451471047729128545708743196570093310028073739170666388197/23066629146399724509069691456430471788085579962384384000000000000000000000 45684827902419281194100377109718539761023715242983939487759731103858302764777183225956867/64073969210370647347423462127037658954946839115357178822656000000000000000000000000000000000000
+PASS J signs + - - + and date-zero H reset
+
+audit_transitions
+x 0.00000025 z in 21.61 21.63 H Euler sign 1
+x 0.00000030 z in 21.61 21.63 H Euler sign -1
+x .156 z in 31.30 31.32 H Euler sign -1
+x .160 z in 31.65 31.67 H Euler sign 1
+PASS: first capital ratio strictly greater than 520000
+PASS: stationary constant or symmetric two-point total wealth for all d
+PASS partial depreciation D, G upper bounds 24893107837843442209/50118542723726637300 370824149545313936923566643/1433447367003654460482150000
+PASS ten-state G aggregate sensitivity below .264
+
+algebraic
+PASS reset cash and consumption bounds: 46661897/125000000 5624/42875
+PASS increasing branch, uniform limiting estimates
+PASS decreasing branch, exact limiting derivative -87577/400000
+PASS global convergence bounds, aggregate coefficient 11004787945300645061/41781923000000000000
+
+det
+bound on alpha*C = 261/256 feedback <= 20/11
+strict scaled D margin >= 151/1408
+PASS: income-independent log comparison constants
+PASS: arbitrary gamma>1 scaled margin >= 716/531
+
+comp
+R in [100,199]/1000: 91 leaves, maximum depth 11
+R in [199,201]/1000: 16 leaves, maximum depth 4
+R in [201,500]/1000: 112 leaves, maximum depth 13
+row 0 shift bound 2434619/125000000000000000000000 row sum bound 308294978348921063/200000000000000000000000
+row 1 shift bound 22213989/1000000000000000000000000 row sum bound 1257349695669692867/1000000000000000000000000
+opposite signs -1.00006 -1.00004
+opposite signs .0298 .0299
+opposite signs 1.0744 1.0745
+remaining sum and product [-100410674411811431184527,-100190674411811431171473]/10^24 [7983065548905903842869,8010760083896694110309]/10^24
+unstable cofactor minor [-2742759497897327741394036,-2741651043774904956181766]/10^24
+opposite signs .000889 .000890
+opposite signs .99979 .99980
+opposite signs 1.15479 1.15480
+remaining sum and product [-5959839615396395550627,-5938839077642503644497]/10^24 [64057385363037401227,64130893005890342210]/10^24
+unstable cofactor [143983493752183056423736,144004810338510138549564]/10^24
+opposite signs .000889 .000890
+opposite signs .99979 .99980
+opposite signs 1.15479 1.15480
+remaining sum and product [-5959839615396395550627,-5938839077642503644497]/10^24 [64057370462217806967,64130907923749650839]/10^24
+unstable cofactor [119536606123211362389135,119557349955175549987160]/10^24
+PASS unique steady state, two-cycle and phase-dependent local dimensions
+
+innovation
+branch 11 reset slack 94393722872852257153386571/69843489555450690928703700
+growth test slack 61961/1679350
+PASS sufficient S and G test
+
+limitsink
+Clearing derivative in x3: 378396/2489525
+C'(1/4), excess derivative: 257/400 -87577/400000
+norm times 10000 rounded up 9
+PASS negative crossing and stable sink
+PASS strict small-discount limit
+
+box
+minimum squared margin 30109/8192000 high-price exclusion margin 359/177200
+PASS: infinite-support example
+
+smallbeta
+Gap lower bound 1/288
+D-1 exceeds 1/1000, comparison below 1/100000
+PASS joint conditions with partial depreciation and curvature two
+
+benchmark_match
+PASS. 72 distinct earnings in (0.718,1.282).
+Target log standard deviation log(3/2)/2, autocorrelation 4/5.
+Lower bounds on signed residuals, by face, scaled by 1000000000000000000000000
+B faces: [41236070915244472162, 41254003914337841855]
+p faces (4 subintervals each): [1381700141127112426756, 1382390393753869513940, 1383080837370576896429, 1383771471997107438367] [1412527305739922279082, 1413240148433227407138, 1413953195241365390802, 1414666446190092439563]
+PASS. Wealth slack exceeds one wage unit.
+
+PASS all twenty-three computational checks

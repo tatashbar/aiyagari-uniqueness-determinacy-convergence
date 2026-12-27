@@ -1,0 +1,4 @@
+$ python3 -B code/certificates/sink.py
+Clearing derivative in x3: 697437/4979050
+C'(1/4), excess derivative: 137/400 -47377/400000
+PASS negative crossing and stable sink

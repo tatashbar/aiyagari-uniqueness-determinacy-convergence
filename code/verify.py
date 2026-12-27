@@ -3,7 +3,8 @@ from pathlib import Path
 import sys, subprocess
 root=Path(__file__).resolve().parent
 if not __debug__: raise RuntimeError("enable assertions")
-for key in ('bounds','unique','cycle','saddle','audit_saddle','transient'):
+for key in ('bounds','unique','cycle','saddle','audit_saddle','transient','threshold','moments','level','spanned',
+            'partial','sink','audit_sink','stationary_transition','audit_transitions','algebraic','det','comp','innovation','limitsink','box','smallbeta','benchmark_match'):
     v=subprocess.run([sys.executable,'-B',str(root/'certificates'/(key+'.py'))],
                      check=True,capture_output=True,text=True)
     print(key)
@@ -11,4 +12,4 @@ for key in ('bounds','unique','cycle','saddle','audit_saddle','transient'):
     if '--record' in sys.argv:
         (root/'logs').mkdir(exist_ok=True)
         (root/'logs'/(key+'.txt')).write_text(v.stdout,encoding='utf-8')
-print('PASS all six computational checks')
+print('PASS all twenty-three computational checks')

@@ -1,0 +1,2 @@
+$ python3 -B code/tools/cover_smoke.py
+PASS outer tests at both lower endpoints, local exclusion and inconclusive stage

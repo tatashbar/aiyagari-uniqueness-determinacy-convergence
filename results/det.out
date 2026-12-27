@@ -1,0 +1,5 @@
+$ python3 -B code/certificates/det.py
+bound on alpha*C = 261/256 feedback <= 20/11
+strict scaled D margin >= 151/1408
+PASS: income-independent log comparison constants
+PASS: arbitrary gamma>1 scaled margin >= 716/531

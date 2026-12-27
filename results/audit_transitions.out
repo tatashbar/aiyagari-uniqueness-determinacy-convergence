@@ -1,0 +1,9 @@
+$ python3 -B code/certificates/audit_transitions.py
+x 0.00000025 z in 21.61 21.63 H Euler sign 1
+x 0.00000030 z in 21.61 21.63 H Euler sign -1
+x .156 z in 31.30 31.32 H Euler sign -1
+x .160 z in 31.65 31.67 H Euler sign 1
+PASS: first capital ratio strictly greater than 520000
+PASS: stationary constant or symmetric two-point total wealth for all d
+PASS partial depreciation D, G upper bounds 24893107837843442209/50118542723726637300 370824149545313936923566643/1433447367003654460482150000
+PASS ten-state G aggregate sensitivity below .264

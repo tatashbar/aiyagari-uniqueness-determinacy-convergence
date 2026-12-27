@@ -1,0 +1,2 @@
+$ python3 -B code/tools/share_cover.py code/tools/finite_pair.json 1/10 --stage 1
+{"stage": 1, "remaining": "1", "certificates": []}

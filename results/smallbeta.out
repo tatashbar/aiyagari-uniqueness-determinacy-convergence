@@ -1,0 +1,4 @@
+$ python3 -B code/certificates/smallbeta.py
+Gap lower bound 1/288
+D-1 exceeds 1/1000, comparison below 1/100000
+PASS joint conditions with partial depreciation and curvature two

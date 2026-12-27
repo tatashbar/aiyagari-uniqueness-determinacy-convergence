@@ -1,0 +1,6 @@
+$ python3 -B code/certificates/limitsink.py
+Clearing derivative in x3: 378396/2489525
+C'(1/4), excess derivative: 257/400 -87577/400000
+norm times 10000 rounded up 9
+PASS negative crossing and stable sink
+PASS strict small-discount limit

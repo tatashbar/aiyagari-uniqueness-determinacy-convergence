@@ -1,0 +1,5 @@
+$ python3 -B code/certificates/algebraic.py
+PASS reset cash and consumption bounds: 46661897/125000000 5624/42875
+PASS increasing branch, uniform limiting estimates
+PASS decreasing branch, exact limiting derivative -87577/400000
+PASS global convergence bounds, aggregate coefficient 11004787945300645061/41781923000000000000

@@ -1,0 +1,2 @@
+$ python3 -B code/tools/benchmark_numeric.py
+independent numerical cross-check [1.04402003 0.95689294] levels 0.7186505210790166 1.281349478920987 mean 1.0000000000000022 log SD 0.20273255405408297 rho 0.8

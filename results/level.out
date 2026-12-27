@@ -1,0 +1,4 @@
+$ python3 -B code/certificates/level.py
+Common variance coefficient: 253145025071/3072000000000
+Endpoint correlations: -225227011739101/6328625626775000 357466751552471789591/395539101673437500000
+PASS: all level CV in (0,.5] and lag-one level correlations in [0,.9].

@@ -1,0 +1,2 @@
+$ python3 -B code/certificates/threshold.py
+PASS full-support signs at R=.96 and R=1 for gamma in [3,5], log sd in [.2,.5], correlation in [0,.9]
