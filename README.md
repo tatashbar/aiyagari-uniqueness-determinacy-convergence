@@ -1,23 +1,27 @@
 # Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model
 
-Tohid Atashbar. Version 1.2, 27 December 2026. Not yet peer reviewed.
-DOI: https://doi.org/10.5281/zenodo.25672814 (all versions). Version 1.2: https://doi.org/10.5281/zenodo.25677461
+Tohid Atashbar. Version 1.3, 27 December 2026. Not yet peer reviewed.
+DOI: https://doi.org/10.5281/zenodo.25672814 (all versions). Version 1.3: (DOI to come)
 
 **Work in progress.** This text is still being revised. The latest version is always in this repository: check here
 for updates.
 
-Uniqueness and Dynamics in the Aiyagari Model, Research Series, Paper 3. The series has three papers, all work in progress; for the most recent version of
+Uniqueness and Dynamics in the Aiyagari Model, Research Series, Paper 3. The series has four papers, all work in progress; for the most recent version of
 each, check its GitHub repository:
 
 - Paper 1: [A Unique Steady State Does Not Guarantee Convergence in the Aiyagari Model](https://github.com/tatashbar/aiyagari-unique-steady-state-no-convergence), https://doi.org/10.5281/zenodo.25672721
 - Paper 2: [A Unique Steady State Does Not Determine the Future in the Aiyagari Model](https://github.com/tatashbar/aiyagari-unique-steady-state-dynamic-multiplicity), https://doi.org/10.5281/zenodo.25672812
 - Paper 3 (this repository): [Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model](https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence), https://doi.org/10.5281/zenodo.25672814
+- Paper 4: [Uniqueness of Transition Paths in the Aiyagari Model](https://github.com/tatashbar/aiyagari-unique-transition-paths)
 
 ## What this is
 
 A paper (`paper/stationary_uniqueness_dynamic_determinacy_and_global_convergence.pdf`, with its LaTeX source,
 one file with the reference list inside), the programs behind its computer-assisted statements (`code/`), and their
 saved outputs (`results/`).
+
+Version 1.2 added Proposition 3 (the four-state economy with two cycles), cycles of any prescribed period above two, the count
+of periodic prices by an index, and the curvature thresholds at the critical capital share. Version 1.3 names Paper 4 of the series and changes nothing else.
 
 ## The question
 
@@ -35,7 +39,7 @@ with the other inputs fixed, we count stationary equilibrium prices outside inte
 arbitrarily small sum. When discounted earnings are predictable, stationary uniqueness at the critical capital share holds below a finite curvature threshold and fails above it. The threshold can be computed to any accuracy, and a possible equality case is unresolved. No fixed finite list of polynomial tests decides
 any of the three properties on all rational inputs. The examples with cycles or several paths use extreme
 parameters and are not calibrations. This is Paper 3 of the series "Uniqueness and Dynamics in the Aiyagari
-Model", which has three papers; the footnote on page 1 lists them with their repositories. The paper has not yet
+Model", which has four papers; the footnote on page 1 lists them with their repositories. The paper has not yet
 been peer reviewed.
 
 ## Results and their status
@@ -200,6 +204,6 @@ Paper, saved outputs and text: CC BY 4.0. Programs: MIT License. See `LICENSE`.
 
 ## How to cite
 
-Atashbar, T. (2026). *Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model.* Version 1.2, 27 December 2026. Zenodo. https://doi.org/10.5281/zenodo.25672814 (all versions); https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence.
+Atashbar, T. (2026). *Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model.* Version 1.3, 27 December 2026. Zenodo. https://doi.org/10.5281/zenodo.25672814 (all versions); https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence.
 
 > This repository is part of the **experiments** I run in [my AI Studio](https://github.com/tatashbar/Economic-Modeling-Studio) using different AI models. I choose each problem, propose an approach, and guide the work step by step. I follow the main reasoning and decide whether to accept it, reject it, or suggest an alternative. I generally review the text and code at a high level, looking more closely when needed. So if you ask me about a specific detail later, I'll probably need to revisit it to refresh my memory. Any errors are mine. The results have not yet been peer reviewed.
