@@ -1,7 +1,7 @@
 # Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model
 
-Tohid Atashbar. Version 1.4, 27 December 2026. Not yet peer reviewed.
-DOI: https://doi.org/10.5281/zenodo.25672814 (all versions). Version 1.4: https://doi.org/10.5281/zenodo.25699952
+Tohid Atashbar. Version 1.5, 28 December 2026. Not yet peer reviewed.
+DOI: https://doi.org/10.5281/zenodo.25672814 (all versions). Version 1.5: (DOI to come)
 
 **Work in progress.** This text is still being revised. The latest version is always in this repository: check here
 for updates.
@@ -22,7 +22,7 @@ saved outputs (`results/`).
 
 Version 1.2 added Proposition 3 (the four-state economy with two cycles), cycles of any prescribed period above two, the count
 of periodic prices by an index, and the curvature thresholds at the critical capital share. Version 1.3 names Paper 4 of the series and changes nothing else. Version 1.4 corrects sentences
-on cited work (Angeletos and Calvet, 2005; Aiyagari, 1994) and brings the sentences on Paper 4 in line with its Version 1.1. No theorem, proof, number or program changed.
+on cited work (Angeletos and Calvet, 2005; Aiyagari, 1994) and brings the sentences on Paper 4 in line with its Version 1.1. No theorem, proof, number or program changed. Version 1.5 shortens the section on how the work was carried out. No result, proof or program changed.
 
 ## The question
 
@@ -181,18 +181,7 @@ stationary prices of Paper 1 (about one minute, needs SymPy; saved as `results/f
 
 ## How this work was carried out
 
-The modeling work in this paper was carried out by the author with the use of three AI systems, Astra 6.3
-(OpenAI), Claude Fable 5.2 and Claude Opus 5.6 (Anthropic), along with his own AI modeling tool, Economic Modeling
-Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and
-step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to
-pursue and set the standards of verification. Under that direction the results, their proofs, the programs and the
-first version of the text were obtained with Astra 6.3. With the Claude systems the twenty-eight checks and the
-four-state programs of this version were run again and gave the same output, the numbers in the text were compared
-with that output, and the proofs and the text, including the statements added in Version 1.2, were checked separately; for the four-state economy both cycles were rebuilt from the primitives with separately written programs. These checks left the
-theorems and the numbers unchanged. They led to corrections of the text: it bounds the region of Theorem 13,
-reports the slow return in the example of Theorem 20, describes earlier work on cycles, determinacy and existence,
-states for which transition matrices each example in the table of Section 1 holds, names the computer-assisted result on which Theorem 38 rests, states the condition on earnings for the curvature threshold at the critical capital share, and says that the price index proves the existence of a second cycle, which the direct enclosure identifies. The author is responsible for the content and for any errors. The results have
-not yet been peer reviewed.
+The results, proofs and programs of this paper were developed with the assistance of AI tools, along with the author's Economic Modeling Studio, under the author's direction. The author is responsible for the content and for any errors.
 
 See the section of that name in the paper.
 
@@ -205,6 +194,6 @@ Paper, saved outputs and text: CC BY 4.0. Programs: MIT License. See `LICENSE`.
 
 ## How to cite
 
-Atashbar, T. (2026). *Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model.* Version 1.4, 27 December 2026. Zenodo. https://doi.org/10.5281/zenodo.25672814 (all versions); https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence.
+Atashbar, T. (2026). *Stationary Uniqueness, Dynamic Determinacy, and Global Convergence in the Aiyagari Model.* Version 1.5, 28 December 2026. Zenodo. https://doi.org/10.5281/zenodo.25672814 (all versions); https://github.com/tatashbar/aiyagari-uniqueness-determinacy-convergence.
 
 > This repository is part of the **experiments** I run in [my AI Studio](https://github.com/tatashbar/Economic-Modeling-Studio) using different AI models. I choose each problem, propose an approach, and guide the work step by step. I follow the main reasoning and decide whether to accept it, reject it, or suggest an alternative. I generally review the text and code at a high level, looking more closely when needed. So if you ask me about a specific detail later, I'll probably need to revisit it to refresh my memory. Any errors are mine. The results have not yet been peer reviewed.
